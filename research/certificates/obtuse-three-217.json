@@ -1,0 +1,19 @@
+{
+  "index": 217,
+  "words": [
+    "00000",
+    "0012221"
+  ],
+  "status": "finished",
+  "counts": {
+    "visit": 13460,
+    "unsupported": 1506,
+    "covered": 667,
+    "rational": 17
+  },
+  "angular": 723,
+  "crowns": 0,
+  "largest": 0,
+  "pending": [],
+  "quotients": []
+}

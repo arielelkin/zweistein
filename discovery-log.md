@@ -1,5 +1,543 @@
 # Current research state for two convex tiles
 
+## 18 December 2026 checkpoint · What survives
+
+**Unresolved.** There is no verified pair forcing aperiodicity and no
+general impossibility proof. Independent reviews in this checkpoint are
+separate project agent checks. They do not establish publication priority
+or external peer review.
+
+* **General obstruction.** If neither convex polygon tiles alone, every
+  tileable pair has [joint rational side-length rank at most eight](research/lemmas/eight-length-rank.md).
+  The [sign bound](research/lemmas/block-sign-variation.md) treats partial
+  contacts. The [audit](research/reviews/block-sign-and-eight-independent.md)
+  checked the unrestricted graph argument. The proposed
+  [five-dimensional projection argument](research/lemmas/five-projected-lengths.md)
+  is an unreviewed draft. Challenge the face extraction and the reassembly
+  of strip ends before relying on it.
+* **Strictly obtuse pentagon and heptagon.** For [one](research/lemmas/unit-census.md),
+  [three](research/lemmas/obtuse-three-final.md), [four](research/lemmas/obtuse-four.md)
+  and [at least five](research/lemmas/unrestricted-obtuse.md) distinct side
+  lengths, every tileable pair has a periodic alternative. **Two lengths**
+  remain. Of 70 shared-length patterns, [seven](research/lemmas/obtuse-two-short.md)
+  and [five more](research/lemmas/obtuse-binary-six.md) are closed.
+  Resume at [the 58 remaining patterns](research/lemmas/obtuse-binary-axis.md).
+  The bounded prefixes do not exclude unvisited solutions.
+* **Other constructions.** The [octagon reduction](research/lemmas/obtuse-octagon.md)
+  requires strict obtuseness and at least five lengths. For a compulsory
+  decomposition, address changing contacts at both ends of a seam in the
+  [A2 routing test](research/searches/a2-routing.md), or allow direction
+  changes beyond the [movable Penrose gate](research/searches/penrose-movable-chord-gate.md).
+  Recutting only bounded neighborhoods of the unmarked Sphinx cannot work.
+  Its [periodic approximants](research/lemmas/sphinx-periodic-approximants.md)
+  reproduce those neighborhoods. Additional matching information must be
+  enforced by the shapes themselves.
+
+The [dashboard build](atlas/README.md) contains 685 verified arrangements
+and 32 experiments. Counts refer to entries, not distinct candidate pairs.
+The following dated notes record the course of the search, including earlier
+provisional statements superseded by these reviews.
+
+### Rank-nine strategy closed · 18 December
+
+[Block sign variation](research/lemmas/block-sign-variation.md) and
+[joint length rank](research/lemmas/eight-length-rank.md) passed
+[independent review](research/reviews/block-sign-and-eight-independent.md).
+For every plane-tileable pair of convex polygons with neither member
+capable of tiling alone, joint rational side-length rank is at most eight.
+This covers arbitrary orientations, hands, side counts and partial contacts.
+Retire the search for rank-nine examples as a route to the target. The
+condition on neither singleton must be proved, not inferred from a failed
+bounded search. Prioritize reductions below rank nine, and the role of
+shared lengths in compulsory contacts.
+
+### Main-goal reset · 18 December
+
+The [one-period source check](research/literature/2026-12-18-one-period-priority.md)
+is closed. No priority claim, outreach or further historical detour. The main
+target remains the unrestricted pair or a general impossibility proof.
+
+[Projection review](research/reviews/unit-projection-independent.md) verifies
+the four concrete equilateral examples. The [multiple-lift proof](research/lemmas/unit-projection-multiple.md)
+has since passed [review](research/reviews/unit-projection-multiple-independent.md).
+The later unit census treats ranks eight and nine. [A2 routing](research/searches/a2-routing.md) is a
+finite test. [Sliding audit](research/reviews/sphinx-slots-independent.md)
+confirms the pentagon singleton exclusions and the periodic escape.
+[Gap support draft](research/lemmas/sphinx-gap-supports.md) extends the
+sector calculations. The portfolio now includes a global block-incidence
+argument, a positive overlapping-cluster search and the equilateral case.
+
+### Sliding pentagons and rank checks · 18 December
+
+[Sliding contact](research/counterexamples/sphinx-sliding-slot.md) gives
+a periodic assembly from two pentagons. Its singleton exclusions and the
+[off-axis](research/lemmas/sphinx-chiral-hubs.md) and
+[multiple-hub](research/lemmas/sphinx-multihub-metric.md) extensions are
+being audited. Atlas `sphinx-sliding-slot`, experiment `sliding-contact`.
+[Acute review](research/reviews/a2-acute-independent.md) and
+[inventory review](research/reviews/unit-planes-independent.md) accept
+their stated domains. Test the changed receive counts and remaining low
+angle dimensions before reopening the same grid.
+
+### A2 angle grid and equal-sided pairs · 18 December
+
+[A2 seam review](research/reviews/a2-seam-chord-independent.md) accepts
+both prior arguments. The [acute change](research/searches/a2-acute.md)
+finds 17,809 angle pairs satisfying bare gap conditions on the stated 15°
+grid but none pass the order-eight junction tests. Seven physical local
+packings for one pair do not extend. Test continuous angles separately.
+[Unit seven audit](research/reviews/unit-seven-independent.md) accepts the
+seven-row branch. The [inventory extension](research/lemmas/unit-planes.md)
+claims a periodic alternative for a positive limiting inventory of rank
+at most seven. Low rational angle dimension remains open.
+
+### Dashboard comprehension audit · 18 December
+
+The visual editor and an independent reviewer assessed the desktop and
+mobile journeys. The gallery now precedes experiment details, and Back
+preserves the position. Results distinguish research consequences from
+precedents, including the general method of periodic approximants prior
+to the six Sphinx matches. Rebuilt snapshot includes 680 verified tilings,
+29 experiments and 129 offline Markdown documents. External primary
+papers and code or certificate links are separate from the local snapshot.
+[Sphinx signal audit](research/reviews/sphinx-signals-independent.md)
+accepts the two restricted sector arguments. [Flat hub draft](research/lemmas/sphinx-flat-hubs.md)
+concerns a further geometric case. [A2 contact proof](research/lemmas/a2-chord-contacts.md)
+is under independent audit.
+
+### Recuts and a higher-sided partner · 18 December
+
+[Full-neighborhood review](research/reviews/sphinx-approximants-equality-review.md)
+accepts eventual equality at each fixed radius and ancestry depth. A
+translation-equivariant local transformation of the unmarked hierarchy
+therefore cannot force aperiodicity. [Octagon audit](research/reviews/obtuse-octagon-hostile.md)
+accepts all four minimum cells and the strictly obtuse five-or-more length
+reduction. [Two triangular registrations](research/lemmas/sphinx-dual-registration.md)
+and [A2 transfer](research/lemmas/a2-seam-exchange.md) use different models
+and need their own checks. The [chord metric data](research/certificates/a2-chord-metrics.json)
+include local assemblies, not plane solutions.
+
+### Clean replay and independent recut audit · 18 December
+
+[Missing replays](research/reviews/obtuse-three-replay-supplement.md)
+completed successfully, including 829,854 and 4,140,618 visits and the
+twelve-face check. The [Sphinx audit](research/reviews/sphinx-approximants-independent.md)
+confirms the fixed-radius obstruction with finitely many ancestor levels.
+It does not cover nonlocal wires. The stronger neighborhood equality
+observation awaits separate review. The [triangular signal proof](research/lemmas/sphinx-sector-subsets.md)
+claims a periodic escape with up to 18 lattice sites when only one face
+registration orbit is available. The [A2 exchange](research/certificates/a2-seam-exchange.json)
+is a separate contact mechanism using a marked source.
+
+### Sources, attribution and Sphinx obstruction · 18 December
+
+[Sources and priority](research/literature/results-priority-2026-12-18.md)
+is embedded in the Results page and downloadable there. No priority claim
+is made. Classical ingredients and preceding statements are identified by
+chapter, separately from the precise claims checked in the repository.
+The 1972 article was not read directly. The book exercise relies on prior OCR.
+[Periodic Sphinx approximants](research/lemmas/sphinx-periodic-approximants.md)
+target any bounded local recut of the unmarked system, by inflating a
+two-Sphinx cell whose six vertex stars occur by translation. Independent
+audit in progress. Test additional matching information of unbounded
+depth and a genuinely enforced source, preserving the five requirements.
+[Octagon proof](research/lemmas/obtuse-octagon.md) awaits review.
+
+### All three-length patterns and compulsory clusters · 18 December
+
+[Three-length synthesis](research/lemmas/obtuse-three-final.md) and
+[hostile review](research/reviews/obtuse_three_final_audit.md) confirm the sharp
+16-face upper bound, with independent checks of all 1,239 palette orbits and
+replay of all 45 terminal branches. The earlier order argument was corrected
+for 217 and [rechecked without the unsupported assumption](research/searches/obtuse_three_217.py).
+The old extension and twelve producer repeats from an inaccessible session
+need a clean replay. [Pentagon–octagon draft](research/lemmas/obtuse-octagon.md)
+reports 3-, 6-, 9- and 12-face cells for strictly obtuse pairs with at least
+five lengths. Review pending.
+
+New priority from Ariel: start with an enforced substitution. Use only convex
+pieces with at least five sides each and test independence, compulsory
+complementary contacts, recognizable clusters, legality of every cluster
+and forced hierarchy. Keep a separate whole-plane existence proof. A fresh
+Sphinx resection sweep and literature priority audit are running.
+
+### Binary and multiplier audits · 18 December
+
+[Junction and binary independent review](research/reviews/junction-binary-independent.md)
+confirms the four-shape arrangement, the restricted seam repair obstruction,
+the new six-face example and the five binary palette proofs. Of the 70
+two-length patterns, 58 still require classification. The 63 prefixes are
+bounded computations. The Results page includes `#results=junctions`.
+Other active investigations are the last three ternary palettes and
+a sweep of strictly obtuse pentagon–octagon pairs.
+
+### Three final ternary cases and binary classification · 18 December
+
+[Three-length continuation](research/lemmas/obtuse-three-completion.md)
+adds 29 cases, bringing the provisional count to 1,236 of 1,239.
+Indices 270,271,272 exceeded branch budgets. Recheck the 29 cases
+and attempt an independent completion. [Binary pilot review](research/reviews/obtuse-two-short-independent.md)
+confirms seven of 70. [Axis](research/lemmas/obtuse-binary-axis.md)
+and [six-face](research/lemmas/obtuse-binary-six.md) proofs claim five
+more, pending review. [Changing row densities](research/searches/multiplier-junctions.md)
+give a four-shape plane arrangement and a potential obstruction for two
+restricted encoding families. One hexagon tiles periodically by itself.
+Review in progress.
+
+### Corrected checks and open targets · 18 December
+
+[Unit-star fresh audit](research/reviews/unit-star-rank-fresh-2026-12-18.md)
+accepts both size-four exclusions with the zero-row guard fixed.
+[Cairo audit](research/reviews/cairo-bank-basis-fresh-2026-12-18.md) checks
+the mixed T subcase and the 84-tile exact seam. The rank-four exception is
+closed in the stated rank-nine setting. [Three-length balance audit](research/reviews/obtuse-three-balance-independent.md)
+confirms 242 additional palettes, hence 1,207 reviewed. A further partial
+sweep needs review separately. [Seven-row unit support](research/lemmas/unit-seven.md)
+awaits audit. New work also tests changing-density strip assemblies and
+binary length palettes.
+
+### Low-length follow-up and bank reviews · 18 December
+
+[Balance extension](research/lemmas/obtuse-three-balance.md) reduces the
+three-length tail to 32 cases, including four explicit metric questions.
+Fresh review and continuation in progress. [Regular classification audit](research/reviews/rank-regular-independent.md)
+confirms the regular-pentagon reduction. A zero-row issue in the secondary
+unit-star check was repaired. Fresh review requested for both affected cases.
+[Resonant seam](research/searches/cairo-resonant-seam.md) demonstrates an
+infinite staggered contact with an 84-face finite window. Do not equate this
+packing with plane coverage. Independent audit of the Cairo charge is pending.
+
+### Remaining low-length and high-rank cases · 18 December
+
+[Three-length independent check](research/reviews/obtuse-three-independent.md)
+confirms the original 965 palettes and the sextic example. The additional
+balance-filtered batches need separate reporting. [Two-length pilot](research/lemmas/obtuse-two-short.md)
+covers seven of 70 palettes, excluding the two timed-out probes. The
+[regular pentagon extension](research/lemmas/regular-multiple.md) and
+[unit star rank](research/lemmas/unit-star-rank.md) are awaiting review.
+[Bank basis audit](research/reviews/bank-basis-independent.md) checks two
+earlier endpoint arguments. [Cairo extension](research/lemmas/bank-basis-cairo.md)
+is a new draft requiring review.
+
+### Three-length checkpoint and completed dashboard · 18 December
+
+[Three lengths](research/lemmas/obtuse-three.md) has replayed 965 of 1,239
+palettes and 2,183 quotients. The [tail](research/certificates/obtuse-three-tail.json)
+contains 274 **untargeted** palettes, not known exclusions. The partial result
+and sextic 16-face example await hostile review. [Independent review](research/reviews/regular-heptagons-independent.md)
+accepts the rooted mixed regular cases and the rational-angle equilateral
+exclusion. The nonregular irrational equilateral case remains open.
+
+The local atlas has seven interactive Results sections, 668 verified plane
+arrangements and 26 experimental records. The oblique-grid failure, period
+controls and 12/16 cells are included. Rebuild as in [atlas README](atlas/README.md).
+The offline snapshot is static.
+
+### Four-length theorem reviewed · 18 December
+
+[Independent verification](research/reviews/obtuse-four-independent.md)
+checks 859,671 angular branches in its own order, all 6,355 palettes and
+3,542 quotients. The 12- and 16-face minima both hold. Thus for strictly
+obtuse pentagon–heptagon pairs, any remaining aperiodic candidate must
+use **at most three** distinct lengths. One, two and three are separate
+investigations. No claim follows for other side counts or a right or acute
+corner. The dashboard Results page now explains the reviewed bounds.
+
+### Four lengths and larger growth sweep · 18 December
+
+[Four-length result](research/lemmas/obtuse-four.md) has internal coverage of
+6,355 palettes with 3,542 quotients and [12](research/certificates/obtuse-four-motif.json)
+and [16](research/certificates/obtuse-four-cubic.json) face minima. The
+consolidated certificate reproduced twice. Independent review is in progress.
+[Regular case](research/lemmas/mixed-regular-heptagons.md) and
+[equilateral rational angles](research/lemmas/rational-equilateral-heptagons.md)
+are independent drafts requiring separate review.
+
+[Oblique large sweep](research/searches/oblique-frontier-large.md) tested
+1,494 pairs, recovered 85 distinct periodic witnesses and ruled out the
+five leading unclassified placements as seeds. Three periodic controls
+reached 180 tiles. For [1,7], only tiles 13,18,22 are needed to force overlap
+at (−9,19/4) in every one of eight first corner fits. No conclusion for
+all placements of those shapes.
+
+### Oblique-grid benchmark and equal-length targets · 18 December
+
+[Growth and matched replays](research/searches/oblique-joint-frontier.md)
+and [independent clipping](research/reviews/oblique-frontier-verify.py).
+The 66-tile pentagon–heptagon example repeats with six tiles. On the
+286-pair stratified sweep the early probe found 23 additional periodic
+pairs, saving 2,139 growth nodes on matched runs without counting probe
+cost. The largest undecided 23-face placement uses **two pentagons**,
+not the calibration shapes. The [gap check](research/searches/oblique-frontier-exact-extension.py)
+at (−7,3) finds angular fits but overlaps for every first placement.
+This refutes the placement only. Follow up its pair, integrate lookahead.
+Strictly obtuse one- and four-length investigations are running separately.
+
+### Sharp eight-face theorem and early period recovery · 18 December
+
+[Theorem](research/lemmas/unrestricted-obtuse.md), [independent review](research/reviews/unrestricted-obtuse-independent.md)
+and [sharp examples](research/certificates/unrestricted-obtuse-motifs.json).
+Strictly obtuse pentagon–heptagon pairs with at least five distinct side lengths
+admit a 4-, 6- or 8-face periodic cell if tileable. Both the upper bound of
+eight lengths and the eight-face cell bound are sharp. No mirror condition.
+The check covers 31,516 palettes, 16,164 adjacent pairs and 1,994 quotients.
+Four lengths are under separate investigation.
+
+[Deformation](research/reviews/bank-length-deformation-independent.md),
+[deletion](research/reviews/bank-slot-deletion-independent.md) and
+[corrected Cairo payment](research/reviews/cairo-one-shared-side-fresh.md)
+passed review. The [high-rank handoff](research/discovery/bank-deformation-handoff.md)
+identifies the unreviewed basis endpoint extensions and remaining gaps.
+
+[Dimer review](research/reviews/dimer-inflation-hostile-2026-12-18.md) accepts
+the scoped finite experiment. A different [oblique growth trial](research/certificates/oblique-joint-frontier.json)
+reaches 66 tiles before a separate six-face repeat rules out the pair.
+Test earlier period recovery on a larger oblique-grid cohort.
+
+### Dimer hierarchy and switching seams · 18 December
+
+[Mirror heptagon audit](research/reviews/mirror-heptagon-independent.md)
+accepts the reversed-mirror result. Test asymmetric pairs in the same angle
+domain before widening length and contact hypotheses.
+
+[Dimer inflation](research/searches/dimer-inflation.md) starts with 67,110
+post-screen pairs, not 68,110. At scales √3, 2 and 3 none of the final 9,366
+tests covered the parent. Whole and partial examples reach eight children.
+The negative computation awaits review. Stepped boundaries can evade the
+straight exposed parent condition.
+
+[Shared connectors](research/searches/cairo-shared-connectors.md) have 1,996
+exact rank-nine choices with long switching banks among 2,016 angular slots.
+[Side deletion](research/lemmas/bank-slot-deletion.md), [Cairo charge](research/lemmas/cairo-one-shared-side.md)
+and the general deformation proof are under independent review.
+
+### Higher-sided and reversed-mirror tests · 18 December
+
+[Pentagon bank review](research/reviews/pentagon-fault-budget-independent.md)
+confirms the rank-nine obstruction for two pentagons when neither tiles alone.
+The general [deformation argument](research/lemmas/bank-length-deformation.md)
+is pending independent review. It attempts to preserve tilings by changing
+positive lengths and rejoining opposite lists of whole sides, including shifts
+in the order of the contacts.
+
+[Mirror pentagon review](research/reviews/mirror-pentagon-heptagon-independent-2026-12-18.md)
+passed. The [mirror heptagon sweep](research/lemmas/mirror-heptagon-pentagon.md)
+reverses the condition and reaches five shared-union length classes, with
+19 periodic alternatives among 20 maximal spaces. One space fails closure.
+Independent review remains due. Two display rows for 00121/3402043 coincide.
+Select only the direct version in the atlas.
+
+### Reviews and new targets · 18 December
+
+[Source review](research/reviews/sphinx-plane-hostile-2026-12-18.md) validates
+both nonperiodic plane examples after correcting the intrinsic anchor.
+[Rotor](research/reviews/irrational-period-hostile-2026-12-18.md),
+[pinwheel](research/reviews/pinwheel-sweep-hostile-2026-12-18.md) and
+[conditional orientation bound](research/reviews/logarithmic-orientation-hostile-2026-12-18.md)
+passed scoped audits. The pinwheel conflict has independent geometric replay.
+
+[Mirror pentagon](research/lemmas/mirror-pentagon-heptagon.md) gives six
+periodic alternatives from 2,140 strictly obtuse candidate palettes in its
+six-or-more-length domain. Review pending. Reverse the mirror condition for
+the next constructive test. [High-rank bank construction](research/searches/fault-bank-words.md)
+has arbitrarily long seams, including a 32-face packing. The proposed
+[pentagon obstruction](research/lemmas/pentagon-fault-budget.md) awaits
+review. Seek a higher-sided partner that avoids the endpoint budget.
+
+### Corrected pinwheel sweep and odd forms · 18 December
+
+[Rotation sweep](research/searches/irrational-rotation.md) and
+[corrected pinwheel report](research/searches/pinwheel-sweep.md).
+The mixed-hand domains produced 682,992 convex subsets. Three domains failed
+pooled coverage. In the other ten, 412,447 pairs miss an atom and the last
+nine force overlaps. Use [spin data](research/certificates/pinwheel-spin.json)
+for the true rotating example, retaining 487,722 only as control. Review queued
+for this, the Sphinx examples and the three four-tile orientation escapes.
+[Independent odd forms review](research/reviews/odd-area-independent.md)
+accepts the stronger necessary tests, including the nonsquare test.
+Look for a mirrored pentagon and asymmetric heptagon with a forced species ratio
+and independent freedom in the handedness ratio.
+
+### Correction to the pinwheel domain · 18 December
+
+The first 487,722 count below concerns a **finite-direction control**.
+The middle diagonal of the historical five-child subdivision reverses all
+children. Do not treat those counts as an irrational-orientation source.
+Recompute all 13 domains with two direct and three reversed children.
+This issue is separate from the direct 275,653-pair orientation sweep.
+
+### Second-round results · 18 December
+
+[Periodic pencil review](research/reviews/periodic-area-pencil-independent.md)
+confirms that if neither shape tiles alone, rational length rank ≥9 precludes
+every period. A positive construction would still need to tile. Test unbounded
+side contacts and the resonance conditions they need. The stronger
+[odd area forms](research/lemmas/odd-area-forms.md) need independent audit
+before the proposed nonsquare reflected-count test can be used.
+
+[Sphinx sweep](research/searches/sphinx-fusion-sweep-2026-12-18.md) enumerated
+29,282 placements. The 326 pair/core records of the split domains have
+singleton escapes. [Triangle–trapezoid refinement](research/lemmas/sphinx-triangle-trapezoid-plane.md)
+gives a specific translation-free plane arrangement subject to review. Both
+shapes admit periodic alternatives.
+
+[Pinwheel sweep data](research/certificates/pinwheel-sweep.json) report
+487,722 piece sets in 13 domains. Each tested cover fails on a protected
+interior. The [orientation-growth bound](research/lemmas/logarithmic-orientation.md)
+needs review. Of 275,653 tested pairs, 11 had nonconstant orientation transport
+before context, eight lose it after context and three have a [common four-tile
+periodic construction](research/searches/irrational-period.md). A local cycle
+of rotations is insufficient for a forced hierarchy.
+
+### Rotation and second construction round · 18 December
+
+[Golden transfer](research/lemmas/golden-hexagon-transfer.md) and
+[review](research/reviews/golden-hexagon-transfer-independent.md) exclude
+the tested deterministic 36-symbol honeycomb recoding. The
+[inverse pilot](research/discovery/staggered-seam-inverse.md) has a four-case
+prefix, one angular failure and three solver unknowns. The [periodic area
+pencil](research/lemmas/periodic-area-pencil.md) is a draft under fresh audit.
+Do not use it to eliminate candidates pending review.
+
+Two fresh constructive sweeps start from Sphinx substitution recomposition
+and orientation propagation respectively. Track effective domains, geometric
+witnesses and complete vs partial coverage. A dedicated mathematics visualization
+editor now curates the dashboard separately from the investigators.
+
+### Structural filters · 18 December
+
+[Staggered audit](research/reviews/staggered-pilot-independent.md) accepts
+the retained geometry only. [Opposite cuts](research/lemmas/opposite-cut-hexagons.md)
+and [audit](research/reviews/opposite-cut-independent.md) close two hexagons
+cut from opposite corners of rectangles with unequal opposite axial sides
+and disjoint horizontal, vertical and slant length pools. All 48 supported
+patterns of 343 admit four-face tori. See atlas `opposite-cut-skew-hexagons`.
+[Recognition](research/discovery/clipped_boxes.py) targets rational coordinates.
+[Area gate](research/discovery/area_signature.py) and
+[example](research/searches/area_signature_example.py) implement a separate
+necessary condition. Test whether removing the cycle restriction on a torus
+yields a rank criterion strong enough to rule out all periods.
+
+### Staggered seams and area restriction · 18 December
+
+[Staggered pilot](research/discovery/staggered-seam-pilot.md) built 24 connected
+patches from 26 joint systems. The [screen](research/reviews/preflight-independent.md)
+identified 13 pentagon singleton matches, five exclusions, three duplicates and
+a hexagon repeat (atlas `staggered-seam-hexagon-alone`). The [two remaining
+six-face placements](research/certificates/staggered-seam-closure-2026-12-18.json)
+fail complete proper-sector expansion in 28 and 33 states. This kills the saved
+placements only. Move the simultaneous-fan condition into generation.
+
+[Area restriction](research/lemmas/area-signature-obstruction.md) and
+[review](research/reviews/area-signature-independent.md). If neither shape
+tiles alone, the dimension of closed side deformations proportional on cycle
+lengths is at most four for a tileable pair. This motivates an early filter
+on sufficiently independent lengths. Verify the singleton assumption before
+using it. The result is a necessary condition, not a classification.
+
+### Crossing golden stripes reviewed · 18 December
+
+[Independent check](research/reviews/golden-stripe-independent.md) accepts
+the nonperiodic plane example and the at-least-three-shapes obstruction for
+the specified geometry and bounded flows. Atlas ID `golden-stripe-hexagons`.
+The [renderer](atlas/golden.js) and [replay](atlas/golden-test.cjs) compare
+400 cells with 67 distinct shapes in that sample. This is a property of a
+particular arrangement. It gives no universal forcing by an unmarked pair.
+Next test whether separate pools of edge lengths force a small periodic
+alternative across the broader clipped-rectangle family.
+[Preflight replay and scope](research/discovery/preflight.md) are now available.
+
+### One period implies a periodic alternative · 18 December
+
+[Proof](research/lemmas/unrestricted-one-to-two-periods.md) and
+[hostile review](research/reviews/unrestricted-one-to-two-periods-review.md).
+For finite convex polygon families, partial contacts included, one translational
+period in any tiling implies existence of some doubly periodic tiling. A complete
+straight-sided tiled strip also suffices. Finite boundary runs give finite relative
+offsets. Long runs either split a strip or lead to the exceptional-line argument,
+leaving repeatable collars. This is an existence reduction. It supplies neither
+a first period nor a universal bound on its size. No priority claim. Seek an
+obstruction for **all** torus sizes, e.g. through directional flows.
+
+Preflight regression: all fourteen previously grown failures were eliminated
+before growth (13 individual side failures, one cyclic). Four archived controls
+were recognized. With archive recognition off, two singleton families and
+two patch-derived mixed periods were recovered. This only tests those controls.
+The rational staggered-seam pilot is next.
+
+### Transverse stripe construction and early filters · 18 December
+
+[Three-role review](research/reviews/penrose-spoke-independent.md) confirms the
+four-neighborhood exclusion. Stop at three roles unless there is a new way to
+constrain the geometric coincidences of distinct ears on one pentagon.
+
+[Crossing golden stripes](research/searches/golden-stripe-hexagons.md) places
+bounded seam displacements on a grid of convex hexagons. Its two binary
+sequences have a common density satisfying x²+x=1. The constructed tiling has
+no translational symmetry, subject to independent review of the geometry.
+Two possible total spans do not suffice for two shapes. The proposed obstruction
+for all allowed flows is under review. No forcing of the rules by bare shapes
+has been established.
+
+[Preflight](research/discovery/preflight.py) targets rational Cartesian input.
+The proposed inverse experiment uses quarter turns and (3+4i)/5, two staggered
+partial-side junctions on a common pentagon–hexagon seam, matched flanks and
+jointly solved endpoint caps. Check simultaneous placement before growth.
+
+### Allowing a second triangle on one shape · 18 December
+
+[Three distinguished roles](research/searches/penrose-three-roles.md) uses the
+same source, counting a pentagon with its distinguished seam up to isometry.
+A local reflected assembly would already give a periodic tiling. Avoiding that
+assembly while satisfying four source neighborhoods gives successive counts
+498,351 → 2,499 → 14 → 4 → 0. This restricted argument awaits independent
+review. It leaves the case of two roles on each shape open.
+The separate stripe construction is testing a coupled density rule against
+the number of distinct convex shapes required to implement it.
+
+### Fixed-ear review · 18 December
+
+[Independent review](research/reviews/penrose-spoke-independent.md) confirms the
+obstruction for the specified edge-to-edge rhomb source. A broader enumeration
+of 861,983 matrices leaves eight, all with the common isosceles triangle.
+Close this restricted construction. Multiple ear roles change the label count
+and are outside this conclusion.
+
+### Penrose cross-seam transfer · first checkpoint, 18 December
+
+[Exact search and geometry](research/searches/penrose-spoke-transfer.md) and
+[certificate](research/certificates/penrose-spoke-transfer.json).
+On a 430-rhomb source the proposed transfer alternates triangular and
+quadrilateral sectors and fuses them across the original edges. With a fixed
+triangle role in each pentagon class, the spoke enumeration leaves only a shared
+isosceles triangle and a periodic escape by either pentagon alone. Author
+cross-check complete, independent review pending. The 815-face finite example
+is a control. Investigate different unit diagonals on congruent pentagons
+before extending the scope of the exclusion.
+
+## 18 December 2026 · Mechanism-first campaign
+
+**Unresolved.** Suspend Q6 metric continuation. Preserve the December classifications
+below as regression cases. A candidate now needs a proposed source of long-range
+order and a connected realization before an expensive individual investigation.
+For each domain, test known equivalences and single-species repeats, local feasibility
+including side contacts, and small mixed repeats as early as the representation permits.
+Look for periods again inside grown patches. A heuristic failure only changes priority.
+A positive repeating cell requires verification. A finite patch only proves finite existence.
+
+* **Active construction.** Inverse geometry from irregular patches or hierarchical
+  sources. Require actual coexistence of proposed joints. Record reasons the shapes
+  could enforce the mechanism, plus unconstrained alternatives.
+* **Independent construction to test.** Interacting irrational spacings. The
+  staggered Fibonacci control still has a vertical period. Require a second
+  transverse constraint and test the possibility of periodic rearrangement.
+* **Independent obstruction to test.** Seek an argument covering whole families
+  without assuming edge matching or compulsory use of both shapes. Check against
+  the existing family exclusions before extending one.
+* **Evidence.** Historical finite patches and their outcomes are being indexed
+  separately from verified plane tilings. Preserve source, scope and measured
+  geometry for new experiments in the same format.
+
 ## Overnight convex-pair search — 2026-12-01/02
 
 The run ended at 05:00 Madrid on 2 December. The unrestricted problem remains open.

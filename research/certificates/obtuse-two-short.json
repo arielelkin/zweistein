@@ -1,0 +1,82 @@
+[
+  {
+    "words": [
+      "00101",
+      "0010101"
+    ],
+    "pairs": 0,
+    "counts": {}
+  },
+  {
+    "words": [
+      "00001",
+      "1111111"
+    ],
+    "pairs": 143360,
+    "counts": {
+      "covered": 500,
+      "unsupported": 504,
+      "visit": 3238
+    }
+  },
+  {
+    "words": [
+      "00101",
+      "0101011"
+    ],
+    "pairs": 2293760,
+    "counts": {
+      "covered": 1070,
+      "unsupported": 1070,
+      "visit": 9731
+    }
+  },
+  {
+    "words": [
+      "00000",
+      "0111111"
+    ],
+    "pairs": 6246400,
+    "counts": {
+      "covered": 2517,
+      "unsupported": 29683,
+      "visit": 45775
+    }
+  },
+  {
+    "words": [
+      "00101",
+      "1111111"
+    ],
+    "pairs": 66060288,
+    "counts": {
+      "covered": 4,
+      "unsupported": 12,
+      "visit": 1381
+    }
+  },
+  {
+    "words": [
+      "00000",
+      "0101111"
+    ],
+    "pairs": 97648640,
+    "counts": {
+      "covered": 3156,
+      "unsupported": 4222,
+      "visit": 15982
+    }
+  },
+  {
+    "words": [
+      "00000",
+      "0110111"
+    ],
+    "pairs": 104857600,
+    "counts": {
+      "covered": 8256,
+      "unsupported": 30813,
+      "visit": 88475
+    }
+  }
+]

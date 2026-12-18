@@ -1,0 +1,77 @@
+[
+  {
+    "id": "staggered-seam-hexagon-alone",
+    "name": "Staggered seam · hexagon alone",
+    "group": "Hexagon only",
+    "doc": "research/discovery/staggered-seam-pilot.md#initial-run",
+    "basis": [
+      [
+        45047800,
+        -20205822
+      ],
+      [
+        29629152,
+        39505536
+      ]
+    ],
+    "faces": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1948100,
+          -1461075
+        ],
+        [
+          43099700,
+          -1461075
+        ],
+        [
+          31577252,
+          38044461
+        ],
+        [
+          29629152,
+          39505536
+        ],
+        [
+          0,
+          17283672
+        ]
+      ],
+      [
+        [
+          1948100,
+          -1461075
+        ],
+        [
+          13470548,
+          -40966611
+        ],
+        [
+          15418648,
+          -42427686
+        ],
+        [
+          45047800,
+          -20205822
+        ],
+        [
+          45047800,
+          -2922150
+        ],
+        [
+          43099700,
+          -1461075
+        ]
+      ]
+    ],
+    "kinds": [
+      0,
+      0
+    ],
+    "details": "The staggered-seam experiment also fits pentagons locally. This exact two-face repeat uses only the hexagon of sample 011."
+  }
+]

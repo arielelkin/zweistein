@@ -1,0 +1,50 @@
+[
+  {
+    "basis": [
+      [
+        1.618033988749895,
+        -0.7861513777574234
+      ],
+      [
+        -0.6180339887498949,
+        2.0581710272714924
+      ]
+    ],
+    "details": "One small golden bee repeats by translation. The two A2 sizes give the same repeat up to scale. This tiling omits the matching marks.",
+    "doc": "research/lemmas/a2-seam-exchange.md",
+    "faces": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1.618033988749895,
+          0
+        ],
+        [
+          1.618033988749895,
+          1.272019649514069
+        ],
+        [
+          1,
+          1.272019649514069
+        ],
+        [
+          1,
+          2.0581710272714924
+        ],
+        [
+          0,
+          2.0581710272714924
+        ]
+      ]
+    ],
+    "group": "Ammann A2",
+    "id": "golden-bee-unmarked",
+    "kinds": [
+      0
+    ],
+    "name": "Golden bee \u00b7 unmarked repeat"
+  }
+]

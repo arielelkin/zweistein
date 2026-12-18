@@ -39,12 +39,15 @@ def examine(polygons):
     return examine_sides(sides, together, at_split, overhang, compatible)
 
 
-def examine_sides(sides, together, at_split, overhang, compatible):
+def examine_sides(sides, together, at_split, overhang, compatible, *, node_cap=None):
     '''Evaluate cyclic covers for exact lengths and precomputed angle relations.'''
     choices = {pose for group in sides for length, a, b in group
                for pose in ((length, a, b), (length, b, a))}
 
+    nodes = 0
+
     def endpoint_options(host, left, right):
+        nonlocal nodes
         result, stack, seen = set(), [], set()
 
         def advance(lo, hi, size, first, last):
@@ -68,6 +71,9 @@ def examine_sides(sides, together, at_split, overhang, compatible):
             seen.add(state)
             lo, hi, first, last = state
             for size, x, y in choices:
+                if nodes == node_cap:
+                    raise TimeoutError("cyclic side-cover node budget")
+                nodes += 1
                 if (last, x) in at_split:
                     advance(lo, hi, size, first, y)
         return result

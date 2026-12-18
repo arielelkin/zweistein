@@ -20,6 +20,8 @@ jobs:
       - run: python -m pip install numpy==2.2.6
       - run: python atlas/build.py
       - run: node atlas/fibonacci-test.cjs
+      - run: node atlas/golden-test.cjs
+      - run: node atlas/dashboard-test.cjs
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:

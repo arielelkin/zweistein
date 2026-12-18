@@ -1,0 +1,4206 @@
+{
+  "counts": {
+    "deletion fails": 432,
+    "excluded by deletion": 1188,
+    "parallel after deletion": 376,
+    "forced lower rank": 20
+  },
+  "catalog": [
+    [
+      7,
+      8,
+      9,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      8,
+      9,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      9,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      9,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      9,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      9,
+      5,
+      "deletion fails"
+    ],
+    [
+      7,
+      8,
+      10,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      8,
+      10,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      10,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      10,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      10,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      10,
+      5,
+      "deletion fails"
+    ],
+    [
+      7,
+      8,
+      11,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      8,
+      11,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      11,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      11,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      11,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      11,
+      5,
+      "deletion fails"
+    ],
+    [
+      7,
+      8,
+      12,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      8,
+      12,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      8,
+      12,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      8,
+      12,
+      3,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      8,
+      12,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      12,
+      5,
+      "deletion fails"
+    ],
+    [
+      7,
+      8,
+      13,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      8,
+      13,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      13,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      13,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      13,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      13,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      14,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      8,
+      14,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      14,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      14,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      14,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      14,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      8,
+      15,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      15,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      8,
+      15,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      10,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      9,
+      10,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      10,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      10,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      10,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      10,
+      5,
+      "deletion fails"
+    ],
+    [
+      7,
+      9,
+      11,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      9,
+      11,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      11,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      11,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      11,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      11,
+      5,
+      "deletion fails"
+    ],
+    [
+      7,
+      9,
+      12,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      9,
+      12,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      9,
+      12,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      9,
+      12,
+      3,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      9,
+      12,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      12,
+      5,
+      "deletion fails"
+    ],
+    [
+      7,
+      9,
+      13,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      9,
+      13,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      13,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      13,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      13,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      13,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      14,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      9,
+      14,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      14,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      14,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      14,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      14,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      9,
+      15,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      15,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      9,
+      15,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      10,
+      11,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      10,
+      11,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      10,
+      11,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      10,
+      11,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      10,
+      11,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      10,
+      11,
+      5,
+      "deletion fails"
+    ],
+    [
+      7,
+      10,
+      12,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      10,
+      12,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      10,
+      12,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      10,
+      12,
+      3,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      10,
+      12,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      10,
+      12,
+      5,
+      "deletion fails"
+    ],
+    [
+      7,
+      10,
+      13,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      10,
+      13,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      10,
+      13,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      10,
+      13,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      10,
+      13,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      10,
+      13,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      10,
+      14,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      10,
+      14,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      10,
+      14,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      10,
+      14,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      10,
+      14,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      10,
+      14,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      10,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      10,
+      15,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      10,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      10,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      10,
+      15,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      10,
+      15,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      11,
+      12,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      11,
+      12,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      11,
+      12,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      11,
+      12,
+      3,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      11,
+      12,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      11,
+      12,
+      5,
+      "deletion fails"
+    ],
+    [
+      7,
+      11,
+      13,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      11,
+      13,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      11,
+      13,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      11,
+      13,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      11,
+      13,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      11,
+      13,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      11,
+      14,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      11,
+      14,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      11,
+      14,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      11,
+      14,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      11,
+      14,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      11,
+      14,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      11,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      11,
+      15,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      11,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      11,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      11,
+      15,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      11,
+      15,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      12,
+      13,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      12,
+      13,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      12,
+      13,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      12,
+      13,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      12,
+      13,
+      4,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      12,
+      13,
+      5,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      12,
+      14,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      12,
+      14,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      12,
+      14,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      12,
+      14,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      12,
+      14,
+      4,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      12,
+      14,
+      5,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      12,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      12,
+      15,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      12,
+      15,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      12,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      12,
+      15,
+      4,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      12,
+      15,
+      5,
+      "parallel after deletion"
+    ],
+    [
+      7,
+      13,
+      14,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      13,
+      14,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      13,
+      14,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      13,
+      14,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      13,
+      14,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      13,
+      14,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      13,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      13,
+      15,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      13,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      13,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      13,
+      15,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      13,
+      15,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      14,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      7,
+      14,
+      15,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      14,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      14,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      14,
+      15,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      7,
+      14,
+      15,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      10,
+      0,
+      "deletion fails"
+    ],
+    [
+      8,
+      9,
+      10,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      10,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      10,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      10,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      10,
+      5,
+      "deletion fails"
+    ],
+    [
+      8,
+      9,
+      11,
+      0,
+      "deletion fails"
+    ],
+    [
+      8,
+      9,
+      11,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      11,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      11,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      11,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      11,
+      5,
+      "deletion fails"
+    ],
+    [
+      8,
+      9,
+      12,
+      0,
+      "deletion fails"
+    ],
+    [
+      8,
+      9,
+      12,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      8,
+      9,
+      12,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      8,
+      9,
+      12,
+      3,
+      "parallel after deletion"
+    ],
+    [
+      8,
+      9,
+      12,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      12,
+      5,
+      "deletion fails"
+    ],
+    [
+      8,
+      9,
+      13,
+      0,
+      "deletion fails"
+    ],
+    [
+      8,
+      9,
+      13,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      13,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      13,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      13,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      13,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      14,
+      0,
+      "deletion fails"
+    ],
+    [
+      8,
+      9,
+      14,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      14,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      14,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      14,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      14,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      8,
+      9,
+      15,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      15,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      9,
+      15,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      10,
+      11,
+      0,
+      "deletion fails"
+    ],
+    [
+      8,
+      10,
+      11,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      10,
+      11,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      10,
+      11,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      10,
+      11,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      10,
+      11,
+      5,
+      "deletion fails"
+    ],
+    [
+      8,
+      10,
+      12,
+      0,
+      "deletion fails"
+    ],
+    [
+      8,
+      10,
+      12,
+      1,
+      "forced lower rank"
+    ],
+    [
+      8,
+      10,
+      12,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      8,
+      10,
+      12,
+      3,
+      "forced lower rank"
+    ],
+    [
+      8,
+      10,
+      12,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      10,
+      12,
+      5,
+      "deletion fails"
+    ],
+    [
+      8,
+      10,
+      13,
+      0,
+      "deletion fails"
+    ],
+    [
+      8,
+      10,
+      13,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      10,
+      13,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      10,
+      13,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      10,
+      13,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      10,
+      13,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      10,
+      14,
+      0,
+      "deletion fails"
+    ],
+    [
+      8,
+      10,
+      14,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      10,
+      14,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      10,
+      14,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      10,
+      14,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      10,
+      14,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      10,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      8,
+      10,
+      15,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      10,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      10,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      10,
+      15,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      10,
+      15,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      11,
+      12,
+      0,
+      "deletion fails"
+    ],
+    [
+      8,
+      11,
+      12,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      8,
+      11,
+      12,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      8,
+      11,
+      12,
+      3,
+      "parallel after deletion"
+    ],
+    [
+      8,
+      11,
+      12,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      11,
+      12,
+      5,
+      "deletion fails"
+    ],
+    [
+      8,
+      11,
+      13,
+      0,
+      "deletion fails"
+    ],
+    [
+      8,
+      11,
+      13,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      11,
+      13,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      11,
+      13,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      11,
+      13,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      11,
+      13,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      11,
+      14,
+      0,
+      "deletion fails"
+    ],
+    [
+      8,
+      11,
+      14,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      11,
+      14,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      11,
+      14,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      11,
+      14,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      11,
+      14,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      11,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      8,
+      11,
+      15,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      11,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      11,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      11,
+      15,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      11,
+      15,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      12,
+      13,
+      0,
+      "deletion fails"
+    ],
+    [
+      8,
+      12,
+      13,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      8,
+      12,
+      13,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      8,
+      12,
+      13,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      12,
+      13,
+      4,
+      "parallel after deletion"
+    ],
+    [
+      8,
+      12,
+      13,
+      5,
+      "parallel after deletion"
+    ],
+    [
+      8,
+      12,
+      14,
+      0,
+      "deletion fails"
+    ],
+    [
+      8,
+      12,
+      14,
+      1,
+      "forced lower rank"
+    ],
+    [
+      8,
+      12,
+      14,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      8,
+      12,
+      14,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      12,
+      14,
+      4,
+      "forced lower rank"
+    ],
+    [
+      8,
+      12,
+      14,
+      5,
+      "parallel after deletion"
+    ],
+    [
+      8,
+      12,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      8,
+      12,
+      15,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      8,
+      12,
+      15,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      8,
+      12,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      12,
+      15,
+      4,
+      "parallel after deletion"
+    ],
+    [
+      8,
+      12,
+      15,
+      5,
+      "parallel after deletion"
+    ],
+    [
+      8,
+      13,
+      14,
+      0,
+      "deletion fails"
+    ],
+    [
+      8,
+      13,
+      14,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      13,
+      14,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      13,
+      14,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      13,
+      14,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      13,
+      14,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      13,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      8,
+      13,
+      15,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      13,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      13,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      13,
+      15,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      13,
+      15,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      14,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      8,
+      14,
+      15,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      14,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      14,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      14,
+      15,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      8,
+      14,
+      15,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      10,
+      11,
+      0,
+      "deletion fails"
+    ],
+    [
+      9,
+      10,
+      11,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      10,
+      11,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      10,
+      11,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      10,
+      11,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      10,
+      11,
+      5,
+      "deletion fails"
+    ],
+    [
+      9,
+      10,
+      12,
+      0,
+      "deletion fails"
+    ],
+    [
+      9,
+      10,
+      12,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      9,
+      10,
+      12,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      9,
+      10,
+      12,
+      3,
+      "parallel after deletion"
+    ],
+    [
+      9,
+      10,
+      12,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      10,
+      12,
+      5,
+      "deletion fails"
+    ],
+    [
+      9,
+      10,
+      13,
+      0,
+      "deletion fails"
+    ],
+    [
+      9,
+      10,
+      13,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      10,
+      13,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      10,
+      13,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      10,
+      13,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      10,
+      13,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      10,
+      14,
+      0,
+      "deletion fails"
+    ],
+    [
+      9,
+      10,
+      14,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      10,
+      14,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      10,
+      14,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      10,
+      14,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      10,
+      14,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      10,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      9,
+      10,
+      15,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      10,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      10,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      10,
+      15,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      10,
+      15,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      11,
+      12,
+      0,
+      "deletion fails"
+    ],
+    [
+      9,
+      11,
+      12,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      9,
+      11,
+      12,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      9,
+      11,
+      12,
+      3,
+      "parallel after deletion"
+    ],
+    [
+      9,
+      11,
+      12,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      11,
+      12,
+      5,
+      "deletion fails"
+    ],
+    [
+      9,
+      11,
+      13,
+      0,
+      "deletion fails"
+    ],
+    [
+      9,
+      11,
+      13,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      11,
+      13,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      11,
+      13,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      11,
+      13,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      11,
+      13,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      11,
+      14,
+      0,
+      "deletion fails"
+    ],
+    [
+      9,
+      11,
+      14,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      11,
+      14,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      11,
+      14,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      11,
+      14,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      11,
+      14,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      11,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      9,
+      11,
+      15,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      11,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      11,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      11,
+      15,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      11,
+      15,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      12,
+      13,
+      0,
+      "deletion fails"
+    ],
+    [
+      9,
+      12,
+      13,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      9,
+      12,
+      13,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      9,
+      12,
+      13,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      12,
+      13,
+      4,
+      "parallel after deletion"
+    ],
+    [
+      9,
+      12,
+      13,
+      5,
+      "parallel after deletion"
+    ],
+    [
+      9,
+      12,
+      14,
+      0,
+      "deletion fails"
+    ],
+    [
+      9,
+      12,
+      14,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      9,
+      12,
+      14,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      9,
+      12,
+      14,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      12,
+      14,
+      4,
+      "parallel after deletion"
+    ],
+    [
+      9,
+      12,
+      14,
+      5,
+      "parallel after deletion"
+    ],
+    [
+      9,
+      12,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      9,
+      12,
+      15,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      9,
+      12,
+      15,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      9,
+      12,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      12,
+      15,
+      4,
+      "parallel after deletion"
+    ],
+    [
+      9,
+      12,
+      15,
+      5,
+      "parallel after deletion"
+    ],
+    [
+      9,
+      13,
+      14,
+      0,
+      "deletion fails"
+    ],
+    [
+      9,
+      13,
+      14,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      13,
+      14,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      13,
+      14,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      13,
+      14,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      13,
+      14,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      13,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      9,
+      13,
+      15,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      13,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      13,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      13,
+      15,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      13,
+      15,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      14,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      9,
+      14,
+      15,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      14,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      14,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      14,
+      15,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      9,
+      14,
+      15,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      11,
+      12,
+      0,
+      "deletion fails"
+    ],
+    [
+      10,
+      11,
+      12,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      10,
+      11,
+      12,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      10,
+      11,
+      12,
+      3,
+      "parallel after deletion"
+    ],
+    [
+      10,
+      11,
+      12,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      11,
+      12,
+      5,
+      "deletion fails"
+    ],
+    [
+      10,
+      11,
+      13,
+      0,
+      "deletion fails"
+    ],
+    [
+      10,
+      11,
+      13,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      11,
+      13,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      11,
+      13,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      11,
+      13,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      11,
+      13,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      11,
+      14,
+      0,
+      "deletion fails"
+    ],
+    [
+      10,
+      11,
+      14,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      11,
+      14,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      11,
+      14,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      11,
+      14,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      11,
+      14,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      11,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      10,
+      11,
+      15,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      11,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      11,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      11,
+      15,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      11,
+      15,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      12,
+      13,
+      0,
+      "deletion fails"
+    ],
+    [
+      10,
+      12,
+      13,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      10,
+      12,
+      13,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      10,
+      12,
+      13,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      12,
+      13,
+      4,
+      "parallel after deletion"
+    ],
+    [
+      10,
+      12,
+      13,
+      5,
+      "parallel after deletion"
+    ],
+    [
+      10,
+      12,
+      14,
+      0,
+      "deletion fails"
+    ],
+    [
+      10,
+      12,
+      14,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      10,
+      12,
+      14,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      10,
+      12,
+      14,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      12,
+      14,
+      4,
+      "parallel after deletion"
+    ],
+    [
+      10,
+      12,
+      14,
+      5,
+      "forced lower rank"
+    ],
+    [
+      10,
+      12,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      10,
+      12,
+      15,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      10,
+      12,
+      15,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      10,
+      12,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      12,
+      15,
+      4,
+      "parallel after deletion"
+    ],
+    [
+      10,
+      12,
+      15,
+      5,
+      "parallel after deletion"
+    ],
+    [
+      10,
+      13,
+      14,
+      0,
+      "deletion fails"
+    ],
+    [
+      10,
+      13,
+      14,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      13,
+      14,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      13,
+      14,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      13,
+      14,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      13,
+      14,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      13,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      10,
+      13,
+      15,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      13,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      13,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      13,
+      15,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      13,
+      15,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      14,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      10,
+      14,
+      15,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      14,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      14,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      14,
+      15,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      10,
+      14,
+      15,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      11,
+      12,
+      13,
+      0,
+      "deletion fails"
+    ],
+    [
+      11,
+      12,
+      13,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      11,
+      12,
+      13,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      11,
+      12,
+      13,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      11,
+      12,
+      13,
+      4,
+      "parallel after deletion"
+    ],
+    [
+      11,
+      12,
+      13,
+      5,
+      "parallel after deletion"
+    ],
+    [
+      11,
+      12,
+      14,
+      0,
+      "deletion fails"
+    ],
+    [
+      11,
+      12,
+      14,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      11,
+      12,
+      14,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      11,
+      12,
+      14,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      11,
+      12,
+      14,
+      4,
+      "parallel after deletion"
+    ],
+    [
+      11,
+      12,
+      14,
+      5,
+      "parallel after deletion"
+    ],
+    [
+      11,
+      12,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      11,
+      12,
+      15,
+      1,
+      "parallel after deletion"
+    ],
+    [
+      11,
+      12,
+      15,
+      2,
+      "parallel after deletion"
+    ],
+    [
+      11,
+      12,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      11,
+      12,
+      15,
+      4,
+      "parallel after deletion"
+    ],
+    [
+      11,
+      12,
+      15,
+      5,
+      "parallel after deletion"
+    ],
+    [
+      11,
+      13,
+      14,
+      0,
+      "deletion fails"
+    ],
+    [
+      11,
+      13,
+      14,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      11,
+      13,
+      14,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      11,
+      13,
+      14,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      11,
+      13,
+      14,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      11,
+      13,
+      14,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      11,
+      13,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      11,
+      13,
+      15,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      11,
+      13,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      11,
+      13,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      11,
+      13,
+      15,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      11,
+      13,
+      15,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      11,
+      14,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      11,
+      14,
+      15,
+      1,
+      "excluded by deletion"
+    ],
+    [
+      11,
+      14,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      11,
+      14,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      11,
+      14,
+      15,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      11,
+      14,
+      15,
+      5,
+      "excluded by deletion"
+    ],
+    [
+      12,
+      13,
+      14,
+      0,
+      "deletion fails"
+    ],
+    [
+      12,
+      13,
+      14,
+      1,
+      "deletion fails"
+    ],
+    [
+      12,
+      13,
+      14,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      12,
+      13,
+      14,
+      3,
+      "parallel after deletion"
+    ],
+    [
+      12,
+      13,
+      14,
+      4,
+      "parallel after deletion"
+    ],
+    [
+      12,
+      13,
+      14,
+      5,
+      "parallel after deletion"
+    ],
+    [
+      12,
+      13,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      12,
+      13,
+      15,
+      1,
+      "deletion fails"
+    ],
+    [
+      12,
+      13,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      12,
+      13,
+      15,
+      3,
+      "parallel after deletion"
+    ],
+    [
+      12,
+      13,
+      15,
+      4,
+      "parallel after deletion"
+    ],
+    [
+      12,
+      13,
+      15,
+      5,
+      "parallel after deletion"
+    ],
+    [
+      12,
+      14,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      12,
+      14,
+      15,
+      1,
+      "deletion fails"
+    ],
+    [
+      12,
+      14,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      12,
+      14,
+      15,
+      3,
+      "parallel after deletion"
+    ],
+    [
+      12,
+      14,
+      15,
+      4,
+      "parallel after deletion"
+    ],
+    [
+      12,
+      14,
+      15,
+      5,
+      "parallel after deletion"
+    ],
+    [
+      13,
+      14,
+      15,
+      0,
+      "deletion fails"
+    ],
+    [
+      13,
+      14,
+      15,
+      1,
+      "deletion fails"
+    ],
+    [
+      13,
+      14,
+      15,
+      2,
+      "excluded by deletion"
+    ],
+    [
+      13,
+      14,
+      15,
+      3,
+      "excluded by deletion"
+    ],
+    [
+      13,
+      14,
+      15,
+      4,
+      "excluded by deletion"
+    ],
+    [
+      13,
+      14,
+      15,
+      5,
+      "excluded by deletion"
+    ]
+  ],
+  "drawing": {
+    "directions": [
+      0,
+      90,
+      120,
+      165,
+      210,
+      240
+    ],
+    "slot": 0,
+    "shared": "w",
+    "words": [
+      "000111",
+      "111000"
+    ],
+    "polygons": [
+      {
+        "type": "A0",
+        "vertices": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.5,
+            0.8660254
+          ],
+          [
+            1.14627711,
+            1.47869142
+          ],
+          [
+            0.0,
+            0.81688802
+          ]
+        ]
+      },
+      {
+        "type": "B",
+        "vertices": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            2.3236068,
+            0.0
+          ],
+          [
+            2.3236068,
+            0.68806683
+          ],
+          [
+            2.15158562,
+            0.98601625
+          ],
+          [
+            1.81926421,
+            1.07506151
+          ],
+          [
+            1.52139847,
+            0.90308865
+          ]
+        ]
+      },
+      {
+        "type": "A0",
+        "vertices": [
+          [
+            2.3236068,
+            0.0
+          ],
+          [
+            3.3236068,
+            0.0
+          ],
+          [
+            3.8236068,
+            0.8660254
+          ],
+          [
+            3.46988391,
+            1.47869142
+          ],
+          [
+            2.3236068,
+            0.81688802
+          ]
+        ]
+      },
+      {
+        "type": "B",
+        "vertices": [
+          [
+            3.3236068,
+            0.0
+          ],
+          [
+            4.6472136,
+            0.0
+          ],
+          [
+            4.6472136,
+            0.68806683
+          ],
+          [
+            4.47519242,
+            0.98601625
+          ],
+          [
+            4.142871,
+            1.07506151
+          ],
+          [
+            3.84500527,
+            0.90308865
+          ]
+        ]
+      },
+      {
+        "type": "A0",
+        "vertices": [
+          [
+            4.6472136,
+            0.0
+          ],
+          [
+            5.6472136,
+            0.0
+          ],
+          [
+            6.1472136,
+            0.8660254
+          ],
+          [
+            5.79349071,
+            1.47869142
+          ],
+          [
+            4.6472136,
+            0.81688802
+          ]
+        ]
+      },
+      {
+        "type": "B",
+        "vertices": [
+          [
+            5.6472136,
+            0.0
+          ],
+          [
+            6.97082039,
+            0.0
+          ],
+          [
+            6.97082039,
+            0.68806683
+          ],
+          [
+            6.79879921,
+            0.98601625
+          ],
+          [
+            6.4664778,
+            1.07506151
+          ],
+          [
+            6.16861207,
+            0.90308865
+          ]
+        ]
+      },
+      {
+        "type": "A1",
+        "vertices": [
+          [
+            7.67826617,
+            1.73205081
+          ],
+          [
+            8.17826617,
+            0.8660254
+          ],
+          [
+            7.67826617,
+            0.0
+          ],
+          [
+            6.97082039,
+            0.0
+          ],
+          [
+            6.97082039,
+            1.3236068
+          ]
+        ]
+      },
+      {
+        "type": "B",
+        "vertices": [
+          [
+            7.67826617,
+            0.0
+          ],
+          [
+            9.00187297,
+            0.0
+          ],
+          [
+            9.00187297,
+            0.68806683
+          ],
+          [
+            8.82985179,
+            0.98601625
+          ],
+          [
+            8.49753038,
+            1.07506151
+          ],
+          [
+            8.19966464,
+            0.90308865
+          ]
+        ]
+      },
+      {
+        "type": "A1",
+        "vertices": [
+          [
+            9.70931875,
+            1.73205081
+          ],
+          [
+            10.20931875,
+            0.8660254
+          ],
+          [
+            9.70931875,
+            0.0
+          ],
+          [
+            9.00187297,
+            0.0
+          ],
+          [
+            9.00187297,
+            1.3236068
+          ]
+        ]
+      },
+      {
+        "type": "B",
+        "vertices": [
+          [
+            9.70931875,
+            0.0
+          ],
+          [
+            11.03292554,
+            0.0
+          ],
+          [
+            11.03292554,
+            0.68806683
+          ],
+          [
+            10.86090436,
+            0.98601625
+          ],
+          [
+            10.52858295,
+            1.07506151
+          ],
+          [
+            10.23071722,
+            0.90308865
+          ]
+        ]
+      },
+      {
+        "type": "A1",
+        "vertices": [
+          [
+            11.74037132,
+            1.73205081
+          ],
+          [
+            12.24037132,
+            0.8660254
+          ],
+          [
+            11.74037132,
+            0.0
+          ],
+          [
+            11.03292554,
+            0.0
+          ],
+          [
+            11.03292554,
+            1.3236068
+          ]
+        ]
+      },
+      {
+        "type": "B",
+        "vertices": [
+          [
+            11.74037132,
+            0.0
+          ],
+          [
+            13.06397812,
+            0.0
+          ],
+          [
+            13.06397812,
+            0.68806683
+          ],
+          [
+            12.89195694,
+            0.98601625
+          ],
+          [
+            12.55963553,
+            1.07506151
+          ],
+          [
+            12.26176979,
+            0.90308865
+          ]
+        ]
+      },
+      {
+        "type": "A1",
+        "vertices": [
+          [
+            0.70744578,
+            -1.73205081
+          ],
+          [
+            1.20744578,
+            -0.8660254
+          ],
+          [
+            0.70744578,
+            -0.0
+          ],
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            0.0,
+            -1.3236068
+          ]
+        ]
+      },
+      {
+        "type": "B",
+        "vertices": [
+          [
+            0.70744578,
+            -0.0
+          ],
+          [
+            2.03105257,
+            -0.0
+          ],
+          [
+            2.03105257,
+            -0.68806683
+          ],
+          [
+            1.85903139,
+            -0.98601625
+          ],
+          [
+            1.52670998,
+            -1.07506151
+          ],
+          [
+            1.22884425,
+            -0.90308865
+          ]
+        ]
+      },
+      {
+        "type": "A1",
+        "vertices": [
+          [
+            2.73849835,
+            -1.73205081
+          ],
+          [
+            3.23849835,
+            -0.8660254
+          ],
+          [
+            2.73849835,
+            -0.0
+          ],
+          [
+            2.03105257,
+            -0.0
+          ],
+          [
+            2.03105257,
+            -1.3236068
+          ]
+        ]
+      },
+      {
+        "type": "B",
+        "vertices": [
+          [
+            2.73849835,
+            -0.0
+          ],
+          [
+            4.06210515,
+            -0.0
+          ],
+          [
+            4.06210515,
+            -0.68806683
+          ],
+          [
+            3.89008397,
+            -0.98601625
+          ],
+          [
+            3.55776256,
+            -1.07506151
+          ],
+          [
+            3.25989682,
+            -0.90308865
+          ]
+        ]
+      },
+      {
+        "type": "A1",
+        "vertices": [
+          [
+            4.76955093,
+            -1.73205081
+          ],
+          [
+            5.26955093,
+            -0.8660254
+          ],
+          [
+            4.76955093,
+            -0.0
+          ],
+          [
+            4.06210515,
+            -0.0
+          ],
+          [
+            4.06210515,
+            -1.3236068
+          ]
+        ]
+      },
+      {
+        "type": "B",
+        "vertices": [
+          [
+            4.76955093,
+            -0.0
+          ],
+          [
+            6.09315772,
+            -0.0
+          ],
+          [
+            6.09315772,
+            -0.68806683
+          ],
+          [
+            5.92113654,
+            -0.98601625
+          ],
+          [
+            5.58881513,
+            -1.07506151
+          ],
+          [
+            5.2909494,
+            -0.90308865
+          ]
+        ]
+      },
+      {
+        "type": "A0",
+        "vertices": [
+          [
+            6.09315772,
+            -0.0
+          ],
+          [
+            7.09315772,
+            -0.0
+          ],
+          [
+            7.59315772,
+            -0.8660254
+          ],
+          [
+            7.23943484,
+            -1.47869142
+          ],
+          [
+            6.09315772,
+            -0.81688802
+          ]
+        ]
+      },
+      {
+        "type": "B",
+        "vertices": [
+          [
+            7.09315772,
+            -0.0
+          ],
+          [
+            8.41676452,
+            -0.0
+          ],
+          [
+            8.41676452,
+            -0.68806683
+          ],
+          [
+            8.24474334,
+            -0.98601625
+          ],
+          [
+            7.91242193,
+            -1.07506151
+          ],
+          [
+            7.6145562,
+            -0.90308865
+          ]
+        ]
+      },
+      {
+        "type": "A0",
+        "vertices": [
+          [
+            8.41676452,
+            -0.0
+          ],
+          [
+            9.41676452,
+            -0.0
+          ],
+          [
+            9.91676452,
+            -0.8660254
+          ],
+          [
+            9.56304163,
+            -1.47869142
+          ],
+          [
+            8.41676452,
+            -0.81688802
+          ]
+        ]
+      },
+      {
+        "type": "B",
+        "vertices": [
+          [
+            9.41676452,
+            -0.0
+          ],
+          [
+            10.74037132,
+            -0.0
+          ],
+          [
+            10.74037132,
+            -0.68806683
+          ],
+          [
+            10.56835014,
+            -0.98601625
+          ],
+          [
+            10.23602873,
+            -1.07506151
+          ],
+          [
+            9.93816299,
+            -0.90308865
+          ]
+        ]
+      },
+      {
+        "type": "A0",
+        "vertices": [
+          [
+            10.74037132,
+            -0.0
+          ],
+          [
+            11.74037132,
+            -0.0
+          ],
+          [
+            12.24037132,
+            -0.8660254
+          ],
+          [
+            11.88664843,
+            -1.47869142
+          ],
+          [
+            10.74037132,
+            -0.81688802
+          ]
+        ]
+      },
+      {
+        "type": "B",
+        "vertices": [
+          [
+            11.74037132,
+            -0.0
+          ],
+          [
+            13.06397812,
+            -0.0
+          ],
+          [
+            13.06397812,
+            -0.68806683
+          ],
+          [
+            12.89195694,
+            -0.98601625
+          ],
+          [
+            12.55963553,
+            -1.07506151
+          ],
+          [
+            12.26176979,
+            -0.90308865
+          ]
+        ]
+      }
+    ],
+    "certificate": "cairo-shared-connectors.md",
+    "status": "Finite packing only. Display coordinates rounded to eight decimals."
+  }
+}

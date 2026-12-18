@@ -2,7 +2,31 @@
 
 An autonomous attempt to construct two unmarked convex polygons that tile the plane only aperiodically, or prove that no such pair exists.
 
-[Things Found While Searching for an Aperiodic Convex Pair](https://arisearch.arivibes.com/) or [add a verified tiling](atlas/README.md).
+The two-shape question remains open. One [reviewed result](research/lemmas/eight-length-rank.md)
+limits the possible pairs. If two convex polygons tile together and neither
+can tile alone, their side lengths span a space of dimension at most eight
+over the rational numbers. The bound allows reflections and partial side
+contacts. Nine distinct lengths can still satisfy it if some depend on the
+others. The [review](research/reviews/block-sign-and-eight-independent.md)
+and other independent checks in this repository are internal project
+reviews by separate research agents. External peer review and priority
+are separate questions.
+
+## Explore the dashboard
+
+Start with the [overview](https://arisearch.arivibes.com/#overview), read
+the [length bound](https://arisearch.arivibes.com/#results=rank) or the
+[one-period theorem](https://arisearch.arivibes.com/#results=period), and
+compare [finite experiments](https://arisearch.arivibes.com/#experiments)
+with [verified plane tilings](https://arisearch.arivibes.com/#tiling).
+
+For offline use, follow the [atlas build instructions](atlas/README.md)
+and open `dist/index.html`. The drawings and the Results proof reader work
+offline. Code, certificates and external references linked on the web
+require a connection. Building the page reads saved evidence without
+rerunning the research.
+
+## Set up the research environment
 
 Use native Linux x86-64 (including WSL2 or a Linux VM), with host-installed
 [mise](https://mise.jdx.dev/) and [uv](https://docs.astral.sh/uv/).
@@ -54,8 +78,8 @@ The bounded discovery experiments have their own
 and fresh replays are `mise run discovery-checkpoint` and
 `mise run discovery-replay`; these are separate from the historical registry
 below. The checkpoint records zero live leads and the next proposed generation
-experiment. The [pre-commit review](research/discovery/commit-review-2026-10-25.md)
-records the latest fixes, validation and file-retention audit.
+experiment. The [October checkpoint review](research/discovery/commit-review-2026-10-25.md)
+records the fixes, validation and file-retention audit for that snapshot.
 
 Run the registered certificate replays and independent checks without
 overwriting retained certificates (the registry does not cover every search):

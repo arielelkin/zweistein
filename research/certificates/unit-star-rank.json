@@ -1,0 +1,98 @@
+{
+  "6": {
+    "counts": {
+      "systems": 702,
+      "placed": 117366,
+      "endpoint": 33,
+      "reduced": 25,
+      "crowns": 25,
+      "6": 1,
+      "8": 3,
+      "4": 11,
+      "reuse": 10
+    },
+    "quotients": [
+      "+++---.CRAiGAoOHhsRAAQXFB8FIwEIGiAMFhULAyESBx0cBg0TGQIP",
+      "++--++--.BRcnGh8AHi4hGCsiFSUTJCkcLA4mDCgBCSADLREvBgQZCAsqDw0UAhYQIwoSGwcd",
+      "++--.BRcOEwoAEBUMEQQSCBQCFgYJCwMNBw8B",
+      "+-+-.CAsVDhEQEwwAFxYBBxIDFAUEDQYPAgoJ",
+      "++++.BQoHFxIAEQIQCwEJDxQVDAgGBBYNDhMD",
+      "++--.BRAHFhEAFwIPCgkOExQLCAEEFQwNEgMG",
+      "++++.BQoMCBIAERMDCwEJAhAVFg0GBAcXDg8U",
+      "++--.BQwHEhQAEwILDQ4IAQkKFhcVAwYEEQ8Q",
+      "++--.DxQHDBEWDQITCgkSAwYVABcECwgBDgUQ",
+      "++++.EBUMCBIXDhMDCxEJAhQGFgAKBAcNAQ8F",
+      "++--++--.JRUhCBksHBoDICMQKScXKgsiLh4bASQOJgQHFAYrEy0JAhEKFgAYDS8MDx0FHxIo",
+      "+-++.BwoJFxIQCwARAgEGDxQVDAUIBBYNDhMD",
+      "+-+-.CgwFFgcCCwQVFwAGARASEw0UDg8RCAMJ",
+      "++--++--.Gh8uCCYhGCcDLR0QFSQpFgscKyIlDA8oBiAALBEKLwEZBRMqDRQEBxcOIxIbCQIe",
+      "++--.DBEPCBUTChYDDgYSABQJAhcBCwUNBAcQ"
+    ],
+    "pending": []
+  },
+  "5": {
+    "counts": {
+      "systems": 1095,
+      "placed": 643860,
+      "endpoint": 33,
+      "reduced": 32,
+      "crowns": 32,
+      "8": 4,
+      "4": 7,
+      "reuse": 15
+    },
+    "quotients": [
+      "++--++--.GgYgJRwhARksFS4XKhIiJx4jDSkbCSsLLQcAFAQkECYCBQ4RHQMfDy8TDBYIGAoo",
+      "++--++--.GgYgFychARkeLhwsIxIpFSUqDSImDygDHwcALQovCBgCBRMMKxAUBBYOESQLGwkd",
+      "++--.DxQHDBEWDQITCgkSAwYVABcECwgBDgUQ",
+      "++++.EBUHDRIXDgIUCxEJEwMGFgAKBAwIAQ8F",
+      "+++-.EBQHDREWDgITCxcJEgMGFQAEDAgBDwUK",
+      "+++-.FwcQCwUECgEWEQYDDxMUDAIJFQ0OEggA",
+      "++--.BRAVDBEAFw4TCgkSAxQHFgEECwgNAg8G",
+      "++++.BRAVDBEAFw4TCgkSAxQHFgEECwgNAg8G",
+      "++++.BRALCBEAFxIDCgkCDxQVDAEEBxYNDhMG",
+      "++--++--.BRokFhsAISsdFC8mGCITKC0fKQ4JHAMjDCUBBBUIKhEsBg0XAhkLLg8SHgcgECcK",
+      "++--++--.BRomKxsAIS0kFC8fFiITKBgdKQ4JIwweECcBBCoRFwsuBg0VCCwCGQ8SHAMlByAK"
+    ],
+    "pending": []
+  },
+  "4": {
+    "counts": {
+      "systems": 2737,
+      "placed": 432446,
+      "endpoint": 747,
+      "reduced": 490,
+      "crowns": 485,
+      "4": 17,
+      "8": 7,
+      "reuse": 458
+    },
+    "quotients": [
+      "++--.BRAHFhEAFwIPCgkOExQLCAEEFQwNEgMG",
+      "++--.BRAVDBEAFw4TCgkSAxQHFgEECwgNAg8G",
+      "++--++--.BSgtGCkALyYfIiEkHRQTGisWGw4NHBEqAywPEhUMIwglCgkeCyAHLgEEFxAZAicG",
+      "++--++--.BSgYHSkALx8WIiEtJBQTGiYrGw4NIwgeAicPEioDFwcuCgkVDCwQGQEEHBElCyAG",
+      "+-+-.BwoJFhEQCwAXAgEGDxMUDAUEFQ0OEgMI",
+      "++--++++.BRofJhsAIRgtFC8WKyITKB0kKQ4JLAsuByABBCUQJwIZBg0qERwDHg8SIwwVCBcK",
+      "++--++--.BRQsIxwAGyUqFS4ZHigTJyAXLw4BCSkRHwstBgQiDBgQJh0DKwchDw0WCCQCGgoS",
+      "++--.BRALCBEAFxIDCgkCDxQVDAEEBxYNDhMG",
+      "++--++--.BRofJhsAIRgtFC8WKyITKB0kKQ4JLAsuByABBCUQJwIZBg0qERwDHg8SIwwVCBcK",
+      "++++.BRcSCAoAEAsDEQQHDxQVDAYJAhYNDhMB",
+      "++--.DwYVDBEWAQ4TCgkSAxQHABcECwgNAgUQ",
+      "++--++--.BSgWJCkALx0rIiEYJhQTGh8tGw4NJQInCyAPEiwHLhAZCgkqAxUMFwEEIwgcER4G",
+      "+-+-.Fw8GFAwVAg4SCgkRBBMHARYLCA0DBRAA",
+      "+-+-.EBYGDRMOAhULERIIFAMFFwAJCgQMBwEP",
+      "++++.BRAVDBEAFw4TCgkSAxQHFgEECwgNAg8G",
+      "+-+-.FwUQCwgBFhEECgkDDxMUDAIHFQ0OEgYA",
+      "++++.DxQHDBEWDQITCgkSAwYVABcECwgBDgUQ",
+      "+++-.CgkWEQcQCwQXAQAGDxMUDAUDFQ0OEgII",
+      "++--++--.FAohLSQvHxYiEgEaJisbGB0pCSgAIwceDycLDioQFwYuAggVBCwMGRMRHA0lAyAF",
+      "+-+-.EAsFFwcCCgQWEQYBDxMUDAAJFQ0OEggD",
+      "+-+-.CgwFFgcCCwQVFwAGARASEw0UDg8RCAMJ",
+      "+-+-.EQYKCBYLARcDEAIFDxMUDAkAFQ0OEgQH",
+      "+-+-.FwYLCBUMARYDCgkCBRASEw0UDg8RBAcA",
+      "++--.FwYPFAsQARYNEhEEEwgVAgUKCQwDDgcA"
+    ],
+    "pending": []
+  }
+}

@@ -1,0 +1,396 @@
+[
+  {
+    "id": "regular-pentagon-deep-crown",
+    "name": "A crown grown from one contact",
+    "caption": "A 161-tile patch reached 3.946 diameters before a four-tile repeat retired the pair.",
+    "mechanism": "Contact growth",
+    "date": "2026-12-01",
+    "status": "periodic-escape",
+    "evidence": "exact",
+    "summary": "The original experiment tried to surround a regular pentagon with five copies of the hexagon. Starting from a single contact instead allowed 161 tiles to fit.",
+    "outcome": "The five-hexagon crown cannot occur in a plane tiling at this metric. The single-contact start bypasses that obstruction. A separate exact construction tiles the plane by repeating two pentagons and two hexagons.",
+    "depth": "3.946 tile diameters about the root.",
+    "diversity": "85 pentagons and 76 hexagons. The root meets four hexagons and one pentagon.",
+    "symmetry": "The extracted plane tiling has two independent translations.",
+    "related": "crown-4",
+    "sources": [
+      {
+        "label": "Saved placements",
+        "path": "research/certificates/regular-pentagon-three-length-base-4.json"
+      },
+      {
+        "label": "Independent review",
+        "path": "research/reviews/slot-003-crown-and-dimer-hostile-2026-12-01.md"
+      },
+      {
+        "label": "Exact four-tile repeat",
+        "path": "research/counterexamples/regular-pentagon-fourth-crown-mixed-period-2026-12-01.md"
+      }
+    ]
+  },
+  {
+    "id": "voronoi-sliding-pentagons",
+    "name": "Sliding-seam pentagons",
+    "caption": "Twenty-three tiles fit locally. Forced six-tile parents rule out a plane tiling at the saved metric.",
+    "mechanism": "Voronoi seam deformation",
+    "date": "2026-12-01",
+    "status": "retired",
+    "evidence": "exact",
+    "summary": "Sliding a seam in a Voronoi-derived pair supported a 23-tile patch. Every exposed gap in the saved patch admits a local angle sum.",
+    "outcome": "The reciprocal side-cover proof forces both species into six-tile parents. Their hexagonal boundaries have alternating lengths 6 and 101/17, which cannot match around the required three-parent vertices.",
+    "depth": "About 1.060 tile diameters of root clearance. Eight tiles are surrounded along every edge.",
+    "diversity": "Two pentagon species, each represented among the seven tiles with closed corner stars.",
+    "symmetry": "The forced parent has a threefold arrangement with alternating boundary lengths.",
+    "sources": [
+      {
+        "label": "23-tile certificate",
+        "path": "research/certificates/voronoi-sliding-seam-angular-growth-2026-12-01.json"
+      },
+      {
+        "label": "Two-parent certificate",
+        "path": "research/certificates/voronoi-sliding-macro-seam-2026-12-01.json"
+      },
+      {
+        "label": "Exact forced-parent obstruction",
+        "path": "research/searches/sliding-pentagon-reciprocal-covers-2026-12-01.py"
+      }
+    ]
+  },
+  {
+    "id": "smith-hat-control",
+    "name": "The Hat in a blind growth test",
+    "mechanism": "Growth and period search",
+    "date": "2026-12-01",
+    "status": "control",
+    "evidence": "mixed",
+    "summary": "The pilot gave the solver an unlabelled kite-mesh mask. The Hat ranked first among eleven related controls for demonstrated depth after screening for small periods.",
+    "outcome": "Exact mesh cover produced 49 tiles. The period search found no mesh quotient up to twelve tiles. The benchmark measures performance on this mesh and uses the Hat as a known aperiodic control.",
+    "depth": "2.006 tile diameters of demonstrated clearance.",
+    "diversity": "One nonconvex shape on the kite mesh.",
+    "symmetry": "The search allowed mesh rotations and reflections.",
+    "sources": [
+      {
+        "label": "Calibration report",
+        "path": "research/discovery/smith-pilot-2026-12-01.md"
+      },
+      {
+        "label": "Saved masks and patches",
+        "path": "research/discovery/runs/smith-pilot-2026-12-01/blind.json"
+      }
+    ]
+  },
+  {
+    "id": "smith-hat-neighbors",
+    "name": "Two one-kite additions to the Hat",
+    "mechanism": "Growth and period search",
+    "date": "2026-12-01",
+    "status": "control",
+    "evidence": "exact",
+    "summary": "The pilot tested two of the Hat’s neighboring outlines by adding one kite. Both covered the largest requested mesh neighborhood.",
+    "outcome": "The independent period search found a six-tile repeat for the 46-tile patch’s shape and a four-tile repeat for the other. The exact repeats explain why deep growth alone gave two positive signals.",
+    "depth": "1.887 and 1.561 tile diameters.",
+    "diversity": "Two distinct one-kite additions, each grown separately as a single shape.",
+    "related": "hat-neighbor-1b6320",
+    "sources": [
+      {
+        "label": "Calibration report",
+        "path": "research/discovery/smith-pilot-2026-12-01.md"
+      },
+      {
+        "label": "Mesh patches and periods",
+        "path": "research/discovery/runs/smith-pilot-2026-12-01/blind.json"
+      }
+    ]
+  },
+  {
+    "id": "smith-convex-hull-3638",
+    "name": "A convex hull pair that stalled",
+    "mechanism": "Growth and period search",
+    "date": "2026-12-01",
+    "status": "retired",
+    "evidence": "mixed",
+    "summary": "Pair free-0-3638 survived the joint corner screen and failed both singleton tests. Of fourteen such pairs, it was the only one promoted to a second round in the initial pilot.",
+    "outcome": "Sampled contacts produced a shallow patch. The later exact arbitrary-overhang side test excluded this metric and twelve of the other thirteen earlier pairs. A cyclic endpoint test excluded the last pair separately.",
+    "depth": "About 0.406 tile diameters in the initial pilot.",
+    "diversity": "The two-second-round strategies found ten observed contact profiles. Complete geometric neighborhood recurrence was absent across those trial seeds.",
+    "symmetry": "The rational placement search allowed reflection.",
+    "sources": [
+      {
+        "label": "Pilot and replay",
+        "path": "research/discovery/smith-pilot-2026-12-01.md"
+      },
+      {
+        "label": "Saved Cartesian placements",
+        "path": "research/discovery/runs/smith-pilot-2026-12-01/candidates.json"
+      },
+      {
+        "label": "Exact side-cover proof",
+        "path": "research/lemmas/native-side-cover-with-arbitrary-overhangs-2026-12-01.md"
+      }
+    ]
+  },
+  {
+    "id": "pinwheel-incenter-voronoi",
+    "name": "The pinwheel incenter Voronoi patch",
+    "mechanism": "Voronoi and power diagrams",
+    "date": "2026-10-19",
+    "status": "retired",
+    "evidence": "exact",
+    "summary": "Using the incenter of each source triangle as a site gives 76 fully interior Voronoi cells on the specified pinwheel patch.",
+    "outcome": "An exact clipping calculation certifies eleven congruence classes. Sixty-five cells collectively preserve all eleven classes against sites outside this source triangle. That excludes the fixed two-class rule for any infinite source containing this patch.",
+    "depth": "Three source inflation steps and 125 source triangles.",
+    "diversity": "20 quadrilaterals, 32 hexagons and 24 heptagons among the 76 cells shown.",
+    "symmetry": "The class census identifies congruent reflected cells.",
+    "related": "pinwheel-incenter-quadrilateral-only",
+    "sources": [
+      {
+        "label": "Incenter gate",
+        "path": "research/searches/pinwheel-incenter-voronoi-sol-2026-10-19.md"
+      },
+      {
+        "label": "Exact cell coordinates",
+        "path": "research/searches/pinwheel-incenter-voronoi-sol-2026-10-19.json"
+      },
+      {
+        "label": "Independent review",
+        "path": "research/reviews/pinwheel-incenter-voronoi-hostile-sol-2026-10-19.md"
+      }
+    ]
+  },
+  {
+    "id": "penrose-kite-dart-recomposition",
+    "name": "Cutting across Penrose kite and dart edges",
+    "mechanism": "Source recomposition",
+    "date": "2026-10-12",
+    "status": "retired",
+    "evidence": "exact",
+    "summary": "The source-patch search tried shared seam endpoints and corner spokes from one interior center per source type. The drawing shows the exact source for the bounded search.",
+    "outcome": "The 706 tested recipes reduced to two survivor topologies with six generic classes each. The independent review found both infeasible even with weaker convexity constraints and excluded a further 2,000 chord extensions within a defined domain.",
+    "depth": "Four deflations of a five-kite sun.",
+    "diversity": "165 kites and 100 darts in the complete source faces.",
+    "symmetry": "The source seed has fivefold rotational symmetry.",
+    "sources": [
+      {
+        "label": "Depth-four source coordinates",
+        "path": "research/certificates/penrose-kite-dart-patch4.json"
+      },
+      {
+        "label": "Cross-seam recipe census",
+        "path": "research/certificates/penrose-kite-dart-edge-stars-patch4-summary.json"
+      },
+      {
+        "label": "Source construction replay",
+        "path": "research/searches/penrose-kite-dart-patch.py"
+      },
+      {
+        "label": "Independent attachment audit",
+        "path": "research/reviews/kite-dart-edge-attachment-audit.md"
+      }
+    ]
+  },
+  {
+    "id": "hexagon-corona-fifty-nine",
+    "name": "Corona 59 around a hexagon dimer",
+    "mechanism": "Contact growth",
+    "date": "2026-10-19",
+    "status": "open",
+    "evidence": "exact",
+    "summary": "Correcting the corner indexing turned a formal side-word corona into a geometric ten-tile patch. The drawing shows the certified limiting embedding.",
+    "outcome": "The local embedding persists for sufficiently small positive perturbations. Plane extension and exclusion of periodic mixed tilings remain open for the corrected family.",
+    "depth": "One complete collar of eight exterior tiles around two adjoining hexagons.",
+    "diversity": "Two native side words whose shapes coincide at the displayed limit.",
+    "symmetry": "The patch prescribes both orientations of handedness.",
+    "sources": [
+      {
+        "label": "Local persistence proof",
+        "path": "research/lemmas/hexagon-thirtytwo-corona59-local-patch-sol-2026-10-19.md"
+      },
+      {
+        "label": "Base embedding certificate",
+        "path": "research/certificates/hexagon-thirtytwo-corona59-base-patch-sol-2026-10-19.json"
+      },
+      {
+        "label": "Independent review",
+        "path": "research/reviews/hexagon-thirtytwo-corona59-local-patch-hostile-sol-2026-10-19.md"
+      }
+    ]
+  },
+  {
+    "id": "q6-changed-angle-collars",
+    "name": "Two Q6 pentagon–heptagon collars",
+    "caption": "Two finite collars helped expose an eight-face repeat. All 45 saved metrics were eventually settled.",
+    "mechanism": "Hosted junctions",
+    "date": "2026-12-02",
+    "status": "periodic-escape",
+    "evidence": "exact",
+    "summary": "One trial enclosed two adjacent pentagons in nine tiles at a tied-side metric. Another enclosed a pentagon in six tiles at saved metric row 10.",
+    "outcome": "Row 10 admits an eight-face repeat. A later exact census settled all 45 saved metrics: 39 cannot tile the plane and six admit a doubly periodic tiling. Other lengths that permit a double-length host side still fall outside that census.",
+    "depth": "Five whole sides and five complete vertex disks around the root of row 10.",
+    "diversity": "A pentagon and heptagon with different native side lengths across metrics.",
+    "symmetry": "An oriented edge development gives two independent translations for row 10.",
+    "related": "record-10",
+    "sources": [
+      {
+        "label": "Row 10 collar and repeat certificate",
+        "path": "research/certificates/changed-angle-q6-row10-collar.json"
+      },
+      {
+        "label": "Nine-tile tied-side placements",
+        "path": "research/certificates/changed-angle-q6-adjacent-interiors.json"
+      },
+      {
+        "label": "Final 45-record review",
+        "path": "research/reviews/slot-034-q6-row10-and-triple-cut-hostile.md"
+      }
+    ]
+  },
+  {
+    "id": "resonant-dimer-overlap",
+    "name": "Two ways to bury a reflected dimer seam",
+    "mechanism": "Voronoi seam deformation",
+    "date": "2026-12-01",
+    "status": "periodic-escape",
+    "evidence": "exact",
+    "summary": "Two exact patches bury the initial dimer pair along with the endpoints of its common seam. They take different successor contacts at the same metric.",
+    "outcome": "Repeating the reflected successor allows a four-dimer translation cell. In the direct-successor patch, the corresponding axial overlap check gave 18 ordered conflicts in 102 checks.",
+    "depth": "Both starting dimers are interior in patches of 10 and 11 dimers.",
+    "diversity": "Every dimer comprises one pentagon of each species. Both patches preserve the constituent seams.",
+    "symmetry": "Squaring the reflected glide gives one of the cell translations.",
+    "related": "reflected-dimer",
+    "sources": [
+      {
+        "label": "Both exact patch pose lists",
+        "path": "research/certificates/resonant-dimer-reflected-two-bank.json"
+      },
+      {
+        "label": "Verified four-dimer plane cell",
+        "path": "research/counterexamples/resonant-dimer-reflected-plane-cell.md"
+      }
+    ]
+  },
+  {
+    "id": "sturmian-chord-resections",
+    "name": "A four-cell Sturmian cut obstruction",
+    "mechanism": "Source recomposition",
+    "date": "2026-11-21",
+    "status": "retired",
+    "evidence": "exact",
+    "summary": "The recurring short–short–medium–long source patch has zero total charge in the Sturmian cell count.",
+    "outcome": "Chord-only cuts either leave a nonconvex piece or force a triangle or quadrilateral. Seam forests that attach only to the same four reflex vertices also fail the documented gate.",
+    "depth": "Four source cells in one connected path.",
+    "diversity": "Two short cells, one medium cell and one long cell.",
+    "symmetry": "The marked macro recurs by translation within the chosen source.",
+    "sources": [
+      {
+        "label": "Exact coordinates and obstruction",
+        "path": "research/searches/sturmian-four-cell-chord-gate-2026-11-21.md"
+      },
+      {
+        "label": "Construction replay",
+        "path": "research/searches/sturmian-four-cell-chord-gate-2026-11-21.sage"
+      }
+    ]
+  },
+  {
+    "id": "directed-four-right-crosses",
+    "name": "A fourteen-tile directed cross",
+    "caption": "Two completed four-right crosses share two heptagons. Any plane tiling would inherit a translation from the heptagon chains.",
+    "mechanism": "Directed contacts",
+    "date": "2026-11-21",
+    "status": "retired",
+    "evidence": "exact",
+    "summary": "Four pentagons meet at right angles to define two perpendicular contact axes. In the exact cross-index fixture, aligning the heptagon chains allowed two capped crosses to meet.",
+    "outcome": "Every plane extension would force parallel reflected heptagon chains with a common nonzero translation. Whole-side attachment propagates that translation to the pentagons. Plane existence remains unresolved for these shapes.",
+    "depth": "Four completed arms around each of two crosses. The crosses share two heptagons.",
+    "diversity": "Eight pentagons and six heptagons in the fourteen-tile witness. A single cross admits sixteen exact cap assignments before imposing a shared chain axis.",
+    "symmetry": "The unique reflected heptagon join squares to a nonzero translation.",
+    "sources": [
+      {
+        "label": "Directed-contact report and proof",
+        "path": "research/searches/p5q7-four-right-cross-return-2026-11-21.md"
+      },
+      {
+        "label": "Exact aligned-patch replay",
+        "path": "research/searches/p5q7-four-right-cross-return-2026-11-21.sage"
+      },
+      {
+        "label": "Twelve-face period screen",
+        "path": "research/searches/p5q7-cross-index-12-face-gate-2026-11-21.py"
+      }
+    ]
+  },
+  {
+    "id": "hosted-three-pentagon-caps",
+    "name": "Three compulsory pentagon caps",
+    "caption": "Two outward continuations fit individually. Every simultaneous cap assignment fails.",
+    "mechanism": "Hosted junctions",
+    "date": "2026-11-21",
+    "status": "retired",
+    "evidence": "exact",
+    "summary": "A heptagon hosts two right-angle pentagons along one side. This produces three open 110° sectors, each forced to take a pentagon cap.",
+    "outcome": "Eight of the 64 cap assignments have at least one potential tile at each of their six outward sites. Each of those eight has two outward sites whose possible tiles cannot coexist. The fixed metric therefore cannot tile the plane.",
+    "depth": "Both saved seven-tile patches close the three initial cap sites and one additional outward site.",
+    "diversity": "The two witnesses differ in whether the same outward site takes a pentagon or a heptagon.",
+    "symmetry": "The underlying pentagon pair is related by reflection. The extension search checks both hands at each cap site.",
+    "sources": [
+      {
+        "label": "Placements and simultaneous-cap proof",
+        "path": "research/searches/p5q7-hosted-three-pentagon-cap-gate-2026-11-21.md"
+      },
+      {
+        "label": "Exact replay",
+        "path": "research/searches/p5q7-hosted-three-pentagon-cap-gate-2026-11-21.sage"
+      }
+    ]
+  },
+  {
+    "id": "equiangular-fourteen-gon-rings",
+    "name": "Pentagon dimers around a 14-gon",
+    "mechanism": "Contact growth",
+    "date": "2026-10-14",
+    "status": "retired",
+    "evidence": "exact",
+    "summary": "A pentagon with one 5π/7 corner forces a reflected dimer. Four twenty-one-tile rings passed every local contact check for the illustrated 14-gon boundary word.",
+    "outcome": "A forced-neighbor argument eventually excluded every surviving ring across the full 35-word palette, proving that this fixed pentagon cannot tile with any equiangular 14-gon.",
+    "depth": "One central 14-gon with every side matched and every required dimer mate present.",
+    "diversity": "Twenty pentagons and one 14-gon in each pictured ring. The contact screen retained 28 rings across seven indexed boundary words.",
+    "symmetry": "Length counting and cyclotomic closure force opposite sides of every eligible 14-gon to be equal.",
+    "sources": [
+      {
+        "label": "Ring census",
+        "path": "research/searches/contact-pentagon-5pi7-q14-exact.md"
+      },
+      {
+        "label": "Forced-neighbor exclusion",
+        "path": "research/proofs/p5q14-orientation-transition-2026-10-14-untileability.md"
+      },
+      {
+        "label": "Original patch illustration",
+        "path": "research/figures/contact-pentagon-5pi7-q14-dimer-patches.svg"
+      }
+    ]
+  },
+  {
+    "id": "resonant-square-hole-macro-shells",
+    "name": "Two shells around the square-hole dimer",
+    "mechanism": "Voronoi seam deformation",
+    "date": "2026-12-01",
+    "status": "retired",
+    "evidence": "exact",
+    "summary": "At the parameter where the four-dimer square hole closes, three copies of that macro fit around the short edges of a three-dimer hexagon.",
+    "outcome": "Both 30-pentagon shells pass the current angular tests. In either shell the next forced hexagons overlap. A separate short-edge argument excludes the occurrence of the three-dimer hexagon in any plane tiling built solely from these two macrotiles.",
+    "depth": "One complete three-neighbor shell around the central H macro.",
+    "diversity": "One H and three T macrotiles, comprising fifteen dimers and thirty constituent pentagons.",
+    "symmetry": "The specified hexagon has exactly two nonoverlapping triples of short-side mates at its fixed pose.",
+    "sources": [
+      {
+        "label": "Shells and forced overlaps certificate",
+        "path": "research/certificates/voronoi-regularized-mixed-macros-2026-12-01.json"
+      },
+      {
+        "label": "Exact macro geometry replay",
+        "path": "research/searches/voronoi-regularized-mixed-macros-2026-12-01.py"
+      }
+    ]
+  }
+]

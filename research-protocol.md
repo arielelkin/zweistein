@@ -67,6 +67,14 @@ Use available agent delegation aggressively and dynamically when tasks can be ma
 
 Do not use a fixed allocation such as a predetermined number of agents for each approach.
 
+Give each investigator a specific mechanism, test or review and a concrete
+handoff point. Retire investigators once they have explored that direction.
+Use a fresh context for independent review and new construction strategies.
+Choose model and reasoning effort for the work. Run distinct construction
+strategies concurrently where possible. Include regular automated sweeps
+with stated domains, early rejection tests and retained, replayable outcomes.
+Use the failure patterns to guide the next construction round.
+
 ### 4.1 Independent initial portfolio
 
 Begin with genuinely different mathematical mechanisms. Choose families appropriate to the problem, which may include:
@@ -582,6 +590,14 @@ Mathematics comes before application integration. Until a candidate has passed t
 Do not build presentation software merely to leave visible evidence of activity.
 
 ## 15. Visualization policy
+
+Assign a fresh Astra 6.3 Medium subagent specializing in mathematics
+education and visualization as the sole dashboard editor. Its role is
+exclusively visual communication. It collects results from the research
+agents, decides what merits inclusion and how to explain it, and checks
+the rendered dashboard. Researchers provide evidence, drawing geometry,
+status and limitations at handoff. Coordinate the editor’s work so all
+new verified plane tilings still enter the atlas in the same change.
 
 Use visualization to expose mathematical structure and failure modes.
 

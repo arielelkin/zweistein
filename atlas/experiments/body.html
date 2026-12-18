@@ -1,0 +1,48 @@
+<section id="experiment-intro" class="experiment-intro" aria-labelledby="experiment-heading">
+  <h1 id="experiment-heading">Experiments</h1>
+  <p>Browse the search by outcome. A finite patch shows what fits locally. Open it to see what happened next.</p>
+</section>
+<nav id="experiment-nav" hidden aria-label="Experiment navigation">
+  <a id="experiment-back">← Collection</a>
+  <span id="experiment-position"></span>
+  <a id="experiment-prev">Previous</a><a id="experiment-next">Next →</a>
+</nav>
+<section class="experiment-detail" id="experiment-detail" aria-labelledby="experiment-title" hidden>
+  <div class="experiment-figure">
+    <div class="experiment-plot" id="experiment-plot" tabindex="0" aria-label="Patch drawing. Use arrow keys to pan and plus or minus to zoom."></div>
+    <div class="experiment-tools">
+      <label id="experiment-patch-field">Drawing <select id="experiment-patch"></select></label>
+      <span class="experiment-patch-name" id="experiment-patch-name"></span>
+      <div class="experiment-zoom">
+        <button id="experiment-minus" aria-label="Zoom out">−</button>
+        <output id="experiment-scale" aria-label="Zoom level">100%</output>
+        <button id="experiment-plus" aria-label="Zoom in">+</button>
+        <button id="experiment-reset">Reset</button>
+      </div>
+    </div>
+    <div id="experiment-layers" role="group" aria-label="Show tiles" hidden></div>
+    <div id="experiment-key"></div>
+    <p id="experiment-patch-note" aria-live="polite"></p>
+  </div>
+  <article class="experiment-text">
+    <div class="experiment-meta" id="experiment-meta"></div>
+    <h2 id="experiment-title" tabindex="-1"></h2>
+    <p id="experiment-summary"></p>
+    <div class="experiment-outcome"><h3>Outcome</h3><p id="experiment-outcome"></p></div>
+    <dl id="experiment-facts"></dl>
+    <ul class="experiment-sources" id="experiment-sources"></ul>
+  </article>
+</section>
+<section id="experiment-gallery" aria-labelledby="experiment-collection-heading" class="experiment-collection">
+  <div class="experiment-filter-bar">
+    <h2 class="visually-hidden" id="experiment-collection-heading">Patch collection</h2>
+    <div class="experiment-filters">
+      <label>Search <input id="experiment-search" type="search" placeholder="Search experiments"></label>
+      <label>Topic <select id="experiment-mechanism"><option value="">All topics</option></select></label>
+      <label>Outcome <select id="experiment-status"><option value="">All outcomes</option></select></label>
+      <button id="experiment-clear">Clear filters</button>
+    </div>
+  </div>
+  <p class="experiment-count" id="experiment-count" aria-live="polite"></p>
+  <div class="experiment-grid" id="experiment-cards"></div>
+</section>

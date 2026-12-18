@@ -1,0 +1,215 @@
+:root {
+  --ink: #172e29;
+  --forest: #215746;
+  --faint: #c1ccbd;
+  --paper: #fffdf5;
+}
+[hidden] {display: none !important}
+a {color: var(--forest); text-underline-offset: .21em}
+.masthead, .brand, .masthead nav, .masthead nav a, .section-head {
+  display: flex;
+  align-items: center;
+}
+.masthead {
+  justify-content: space-between;
+  border-bottom: 1px solid #aebdae;
+  gap: 20px;
+}
+.masthead a {color: inherit; text-decoration: none}
+.masthead a:hover, .section-head a:hover {color: #874018}
+.brand {gap: 9px; font: bold 26px Georgia, serif; letter-spacing: -.05em}
+.repo {font-size: 14px}
+.masthead nav {gap: clamp(17px, 3vw, 42px)}
+.masthead nav a {
+  gap: 6px;
+  padding: 23px 0 20px;
+  border-bottom: 3px solid transparent;
+  font-size: 14px;
+}
+.masthead nav a[aria-current] {border-color: var(--forest); font-weight: bold}
+.masthead nav span {font: 12px ui-monospace, monospace; color: #53675c}
+#overview p {color: #43574f; margin: .55em 0 0; text-wrap: pretty}
+#overview strong {color: var(--ink)}
+#overview h1, #overview h3 {font-family: Georgia, serif; font-weight: normal; text-wrap: balance}
+#overview h1 {
+  font-size: clamp(38px, 4.1vw, 54px);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  margin: 14px 0 17px;
+}
+#overview h3 {
+  font-size: clamp(21px, 2vw, 25px);
+  line-height: 1.13;
+  letter-spacing: -.035em;
+  margin: 0;
+}
+#overview .label {color: #705030}
+.lead, .comparison, #recent, .plan-grid, .breakdown, #q6 {display: grid}
+.lead {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 58px);
+  padding: 38px 0;
+}
+.comparison {
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid #a5b3a5;
+  background: var(--paper);
+}
+.comparison a, #recent a, #q6 a {text-decoration: none; color: inherit; min-width: 0}
+.comparison a + a {border-left: 1px solid #a5b3a5}
+#overview .diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #dfdfd1 .8px, transparent 1px) 0 0 / 14px 14px, var(--paper);
+}
+#overview .diagram svg {display: block; width: 100%; height: 100%}
+.comparison .diagram, .comparison canvas {
+  display: block;
+  width: 100%;
+  height: clamp(245px, 23vw, 303px);
+}
+.comparison a > span {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 16px;
+  border-top: 1px solid #a5b3a5;
+  font-weight: 600;
+  font-size: 14px;
+}
+#overview a:hover:is(.comparison a, #q6 a) {background-color: var(--forest); color: white}
+.results {border-top: 1px solid var(--faint); padding: 27px 0 36px}
+.section-head {gap: 12px; flex-wrap: wrap; justify-content: space-between; margin-bottom: 20px}
+.section-head a {font-size: 14px; white-space: nowrap}
+#recent, .plan-grid {grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 25px)}
+#recent .diagram {height: clamp(165px, 15vw, 204px); border: 1px solid #b5c3b4}
+#recent .label {margin: 15px 0 7px; letter-spacing: .085em}
+#recent a:hover .diagram {outline: 2px solid var(--forest); outline-offset: -2px}
+#recent a:hover h3 {text-decoration: underline; text-underline-offset: .15em}
+.plan-grid p, #recent p, .breakdown p {font-size: 15px}
+.breakdown {grid-template-columns: .9fr 1.1fr; gap: clamp(24px, 5vw, 72px)}
+#funnel {padding: 0; list-style: none}
+#funnel li {
+  display: flex;
+  align-items: center;
+  padding-block: 4px;
+  border-bottom: 1px solid var(--faint);
+  font-size: 15px;
+}
+#funnel strong {font: 28px Georgia, serif; text-align: right; width: 70px; margin-right: 20px; flex: none}
+.depth-panel {padding: 22px; background: #e9eee4; min-width: 0}
+#depth-chart {margin-block: 17px}
+.depth-line {
+  display: grid;
+  grid-template-columns: 115px 1fr 40px;
+  gap: 10px;
+  align-items: center;
+  margin-block: 9px;
+  font-size: 13px;
+}
+.depth-line strong {font: 13px ui-monospace, monospace}
+.depth-line div {background: #d7dfd5}
+.depth-line div span {display: block; height: 12px; background: #438274}
+.depth-line:first-child div span {background: #b86129}
+.depth-panel details {margin-top: 10px; font-size: 14px}
+.depth-panel summary {cursor: pointer; color: var(--forest)}
+.depth-panel table {width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; text-align: right}
+.depth-panel th:first-child {text-align: left}
+.depth-panel tbody th {font-weight: normal}
+#q6 {grid-template-columns: repeat(6, minmax(0,1fr)); gap: 12px; margin-top: 19px}
+#q6 canvas {display: block; width: 100%; height: 110px}
+#q6 span {display: block; padding: 6px 8px; font-size: 14px}
+#overview footer, #verified footer {padding-inline: 0}
+@media (max-width: 950px) {
+  .lead {grid-template-columns: 1fr 1.45fr}
+  .lead p, #recent p, .plan-grid p {font-size: 14px}
+  .comparison a > span {padding: 10px}
+  .breakdown {gap: 20px}
+  #q6 {grid-template-columns: repeat(3, minmax(0,1fr))}
+}
+@media (max-width: 800px) {
+  .masthead {flex-wrap: wrap; padding-top: 14px; gap: 0}
+  .masthead nav {order: 3; width: 100%; justify-content: space-between}
+  .masthead nav a {padding: 14px 0 11px}
+  .lead, .breakdown {grid-template-columns: 1fr}
+  .lead {padding: 26px 0; gap: 18px}
+  .comparison .diagram, .comparison canvas {height: clamp(145px, 42vw, 260px)}
+  .results {padding: 23px 0 28px}
+}
+@media (max-width: 620px) {
+  .masthead nav {gap: 5px}
+  .masthead nav a {font-size: 13px; gap: 4px}
+  .masthead nav span {font-size: 11px}
+  .brand {font-size: 24px}
+  .section-head {gap: 6px; margin-bottom: 14px}
+  .section-head h2 {font-size: 27px}
+  .section-head a {font-size: 13px}
+  #recent, .plan-grid {grid-template-columns: 1fr; gap: 20px}
+  #recent a {display: grid; grid-template-columns: 35% 1fr; column-gap: 13px}
+  #recent .diagram {grid-row: 1/4; height: 100%; min-height: 114px; position: relative}
+  #recent .diagram svg {position: absolute; inset: 0}
+  #recent .label {margin: 0 0 4px; font-size: 10px}
+  #overview #recent p {margin: 4px 0 0; line-height: 1.36}
+  #q6 {gap: 8px}
+  #q6 span {font-size: 13px; padding: 4px}
+  .depth-panel {padding: 15px}
+  .depth-panel table {font-size: 12px}
+  .comparison a > span {font-size: 13px}
+}
+@media (max-width: 370px) {
+  .masthead nav span {display: none}
+  #q6 {grid-template-columns: 1fr 1fr}
+  .depth-line {grid-template-columns: 97px 1fr 40px; font-size: 12px}
+}
+.plan-grid canvas {display:block; width:100%; height:175px; margin-bottom:12px}
+.plan-grid div > a {font-weight:600; text-decoration:none}
+.plan-grid div > a:hover {text-decoration:underline}
+#overview .period-rule {margin-top:22px; background:#e9eee4; padding:16px 21px}
+#fan-plot {min-height:300px; position:relative; border:1px solid #a5b3a5}
+#fan-plot svg {position:absolute; inset:0}
+.fan-controls, #fan-choices {display:flex; gap:6px; flex-wrap:wrap; margin-top:14px; align-items:center}
+.fan-controls, #fan-choices {font-size:14px}
+#overview button {font:inherit; background:var(--paper); color:var(--forest); border:1px solid #94ac9c; border-radius:4px; padding:6px 9px; cursor:pointer; min-width:36px}
+#overview button:disabled {opacity:.5; cursor:default}
+#overview button:enabled:hover {background:var(--forest); color:white}
+#overview #fan-verdict {font-weight:600}
+@media(max-width:800px) {
+  #fan-plot {min-height:240px; grid-row:1}
+}
+#sphinx-link {display:block; min-width:0; text-decoration:none; font-size:14px}
+#sphinx-preview {display:block; width:100%; height:240px; margin-bottom:6px}
+#overview button[aria-pressed=true] {background:var(--forest); color:white}
+.motif-links {display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+.motif-links a {background:var(--paper); padding:4px 9px; font:14px monospace}
+#grow-pair {margin-top:14px; grid-template-columns:repeat(auto-fit,minmax(min(45%,240px),1fr))}
+#grow-pair > div + div {border-left:1px solid var(--faint)}
+#grow-pair span {font-size:14px; display:block; text-align:center; padding:7px; border-top:1px solid var(--faint)}
+#grow-pair .diagram {height:clamp(135px,20vw,220px)}
+#minimum-cells, #early-pair {margin-top:18px}
+#minimum-cells a {font-weight:600; text-decoration:none}
+#minimum-cells a:hover {text-decoration:underline}
+#minimum-cells canvas {height:170px; width:100%; display:block; margin-bottom:8px}
+#early-count {vertical-align:middle; accent-color:var(--forest); width:clamp(140px,30vw,340px)}
+#early-size {display:inline-block; text-align:right; width:3ch}
+.finding {display:flex;align-items:center;gap:22px;padding:20px 24px;background:#e4ecdf;text-decoration:none;margin-bottom:32px}
+.finding strong {margin-left:auto;white-space:nowrap}
+.finding:hover strong {text-decoration:underline}
+#notebook {margin:0 0 24px}
+#notebook summary {color:var(--forest);font-weight:bold;cursor:pointer;padding:12px 0;border-top:1px solid var(--faint)}
+#notebook details summary {font-weight:normal}
+#notebook > details {padding-left:16px}
+#overview .finding p {margin:.3em 0 0;font-size:15px}
+#verified .intro {margin:25px 0 18px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#verified h1 {font-size:clamp(31px,4vw,44px);margin:0}
+#browse-tiles {display:none;color:var(--forest);font:inherit;background:transparent;border:0;text-decoration:underline}
+#selection {display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}
+#selection a {white-space:nowrap;font-size:13px}
+#selection strong {font-size:15px}
+@media(max-width:700px){
+  .finding {align-items:start;gap:8px;flex-direction:column;padding:17px;margin-bottom:20px}
+  .finding strong {margin:0;font-size:14px}
+  #browse-tiles {display:inline;margin-left:auto}
+  #verified .intro p {display:none}
+  #selection {flex-wrap:wrap;gap:4px 10px}
+}

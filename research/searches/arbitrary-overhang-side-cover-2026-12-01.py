@@ -47,9 +47,9 @@ def compare(left, right):
         precision *= 2
 
 
-def angle_relations(types):
+def angle_relations(types, stars=None):
     together, at_split, can_overhang = set(), set(), set()
-    for star in helpers["star_counts"](types):
+    for star in helpers["star_counts"](types) if stars is None else stars:
         phase = (1, 0)
         for i in star:
             phase = helpers["_primitive"](helpers["multiply_angles"](phase, types[i]))
@@ -74,10 +74,18 @@ def examine(candidate):
     return examine_sides(sides, together, at_split, can_overhang)
 
 
-def examine_sides(sides, together, at_split, can_overhang):
+def examine_sides(sides, together, at_split, can_overhang, *, node_cap=None):
     """Length pairs k*sqrt(r) must use a common unit and squarefree r."""
     edges = {orientation for group in sides for length, a, b in group
              for orientation in ((length, a, b), (length, b, a))}
+
+    nodes = 0
+
+    def count_node():
+        nonlocal nodes
+        if nodes == node_cap:
+            raise TimeoutError("arbitrary overhang node budget")
+        nodes += 1
 
     def possible(length, root_start, root_end):
         target = (length,)
@@ -85,6 +93,7 @@ def examine_sides(sides, together, at_split, can_overhang):
         @lru_cache(None)
         def continue_chain(previous_end, interior, leading, left_partial):
             for last, start, end in edges:
+                count_node()
                 if (previous_end, start) not in at_split:
                     continue
                 for right_partial in (False, True):
@@ -107,6 +116,7 @@ def examine_sides(sides, together, at_split, can_overhang):
             return False
 
         for leading, start, end in edges:
+            count_node()
             for left_partial in (False, True):
                 if left_partial and root_start not in can_overhang:
                     continue

@@ -3,6 +3,13 @@ import json, math, re, sys
 from pathlib import Path
 import numpy as np
 from itertools import product
+if __package__:
+    from . import dashboard
+    from .experiments.build import records
+else:
+    import dashboard
+    from experiments.build import records
+
 ROOT = Path(__file__).resolve().parent
 def cross(x,y):return x[0]*y[1]-x[1]*y[0]
 def color(edges,n):
@@ -73,8 +80,13 @@ def audited(e):
 
 def main(output):
     entries = []
-    ids = {"staggered-fibonacci-voronoi"}
-    for path in sorted((ROOT / "catalog").glob("*.json")):
+    ids = {"multiplier-junctions", "sphinx-substitution-plane", "sphinx-triangle-trapezoid-plane", "staggered-fibonacci-voronoi", "golden-stripe-hexagons"}
+    catalogs = sorted((ROOT / "catalog").glob("*.json"))
+    catalogs.append(ROOT.parent / "research/certificates/oblique-frontier-atlas.json")
+    catalogs.append(ROOT.parent / "research/certificates/sphinx-sliding-slot-atlas.json")
+    catalogs.extend(ROOT.parent / "research/certificates" / name
+                    for name in ("unit-projection-motif.json", "unit-projection-beta.json"))
+    for path in catalogs:
         for record in json.loads(path.read_text()):
             ident = record["id"]
             if ident in ids or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", ident):
@@ -91,18 +103,57 @@ def main(output):
             entries.append(entry)
     # Keep the original thirteen opening exhibits and their historic order.
     entries[13:] = sorted(entries[13:], key=lambda e: (
-        e["group"] in ("Boundary-word hexagons", "Kite-grid controls"),
+        e["group"] in ("Boundary-word hexagons", "Kite-grid controls", "Oblique frontier tilings", "Oblique frontiers"),
         e["group"] == "Boundary-word hexagons" and len(set(e["kinds"])) == 1,
     ))
     def read(name):
         return (ROOT / name).read_text()
-    head = read("header.html").replace("<!-- ATLAS_CSS -->", read("style.css"))
-    data = json.dumps(entries, separators=(",", ":"), ensure_ascii=False).replace("<", r"\u003c")
-    html = head + read("body.html") + '<script id="data" type="application/json">' + data
-    html += "</script><script>\n" + read("fibonacci.js") + "\n" + read("view.js") + "\n</script></body></html>"
+    experiments = records()
+    dashboard.check_experiments(experiments, ids)
+    def embedded(name, value):
+        data = json.dumps(value, separators=(",", ":"), ensure_ascii=False,
+                          allow_nan=False).replace("<", r"\u003c")
+        return f'<script id="{name}" type="application/json">{data}</script>'
+
+    styles = "\n".join(map(read, ("style.css", "dashboard.css", "results.css", "experiments/style.css")))
+    scripts = "\n".join(map(read, ("fibonacci.js", "golden.js", "sphinx.js", "multiplier.js", "view.js", "experiments/view.js", "attribution.js", "results.js", "dashboard.js")))
+    # Carry the actual proof text even when the research branch is unpublished.
+    documents = {e["doc"].split("#")[0] for e in entries}
+    documents.update(src["path"].split("#")[0] for e in experiments for src in e["sources"])
+    documents.update(re.findall(r"arielelkin/AriSearch/blob/main/([\w./-]+\.md)", scripts + read("dashboard.html")))
+    documents.update("research/" + path for path in re.findall(
+        r'"((?:lemmas|reviews|searches|literature)/[\w.-]+\.md)"', read("results.js")))
+    snapshot = dashboard.snapshot(ids)
+    documents.add(snapshot["q6"]["review"])
+    audit = dashboard.result_audit()
+    for excerpt in audit["chapters"].values():
+        documents.update(re.findall(r"arielelkin/AriSearch/blob/main/([\w./-]+\.md)", excerpt))
+    documents.update(re.findall(r'"(research/[\w./-]+\.md)"', scripts))
+    documents.add("research/lemmas/obtuse-three.md")
+    # Keep the entire first two layers of the rank argument accessible offline.
+    from posixpath import dirname, normpath
+    frontier = {"research/lemmas/eight-length-rank.md"}
+    for _ in range(2):
+        frontier = {normpath(dirname(path)+"/"+target)
+                    for path in frontier
+                    for target in re.findall(r"\]\(([.\w/-]+\.md)", (ROOT.parent / path).read_text())}
+        documents.update(dashboard.source(path) for path in frontier)
+    texts = {path: (ROOT.parent / path).read_text() for path in sorted(documents) if path.endswith(".md")}
+    html = (
+        read("header.html").replace("<!-- ATLAS_CSS -->", styles)
+        + read("dashboard.html")
+        + read("results.html")
+        + '<div id="experiments" hidden>' + read("experiments/body.html") + '</div>'
+        + '<div id="verified" hidden>' + read("body.html") + '</div></main>'
+        + embedded("data", entries) + embedded("experiments-data", experiments)
+        + embedded("documents", texts)
+        + embedded("snapshot", snapshot)
+        + embedded("source-audit", audit)
+        + "<script>\n" + scripts + "\n</script></body></html>"
+    )
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(html)
-    print(f"Built {len(ids)} verified atlas entries in {output}")
+    print(f"Built {len(ids)} verified tilings and {len(experiments)} experiments in {output}")
 
 
 if __name__ == "__main__":

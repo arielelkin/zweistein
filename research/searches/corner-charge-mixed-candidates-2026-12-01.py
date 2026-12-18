@@ -14,22 +14,30 @@ from research.discovery.smith_generate import corner_angles, multiply_angles
 from research.discovery.smith_refinement_run import frozen_pairs
 
 
-def star_counts(angles):
-    # All input corner angles lie strictly between 0 and pi. Adding one angle
-    # crosses 2*pi precisely when a lower-half-plane product returns to the
-    # upper half, including the positive real axis. Treat pi as lower half.
-    result = set()
+def star_counts(angles, node_cap=None):
+    """Enumerate all half/full angle multisets or report a node cutoff."""
+    # Adding one interior angle advances by less than pi. The full turn
+    # crosses from the lower to the upper half, including the positive ray.
     def lower(z):
         return z[1] < 0 or (z[1] == 0 and z[0] < 0)
-    def visit(product, path, start):
-        for j in range(start, len(angles)):
-            v = _primitive(multiply_angles(product, angles[j]))
-            new = path + (j,)
-            if not v[1]:
-                result.add(new)
-            if not (lower(product) and not lower(v)):
-                visit(v, new, j)
-    visit((1, 0), (), 0)
+
+    result = []
+    stack = [((1, 0), (), 0)]
+    nodes = 0
+    while stack:
+        phase, path, index = stack.pop()
+        if index == len(angles):
+            continue
+        if nodes == node_cap:
+            raise TimeoutError("angle multiset node budget")
+        nodes += 1
+        stack.append((phase, path, index + 1))
+        value = _primitive(multiply_angles(phase, angles[index]))
+        new = path + (index,)
+        if not value[1]:
+            result.append(new)
+        if not (lower(phase) and not lower(value)):
+            stack.append((value, new, index))
     return sorted(result)
 
 

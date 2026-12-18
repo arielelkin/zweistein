@@ -1,0 +1,133 @@
+[
+  {
+    "id": "pinwheel-forced-overlap",
+    "name": "Two forced pentagons collide",
+    "date": "2026-12-18",
+    "mechanism": "Rotating triangles",
+    "status": "retired",
+    "evidence": "exact",
+    "caption": "Each triangle has a cover. Put the two covers together and they overlap at the red dot.",
+    "summary": "Can the mixed-hand rotating subdivision be regrouped into two convex shapes? In fan 111, two small triangles each force a unique pentagon for this pair.",
+    "outcome": "Both pentagons strictly contain (920, 900). This pair cannot cover the required triangles in the tested subdivision. Other arrangements of the bare shapes remain possible.",
+    "sources": [
+      {
+        "label": "Sweep",
+        "path": "research/searches/pinwheel-sweep.md"
+      },
+      {
+        "label": "Mixed-hand certificate",
+        "path": "research/certificates/pinwheel-spin.json"
+      },
+      {
+        "label": "Independent review",
+        "path": "research/reviews/pinwheel-sweep-hostile-2026-12-18.md"
+      }
+    ],
+    "patches": [
+      {
+        "name": "Forced overlap",
+        "faces": [
+          [
+            [
+              840,
+              1005
+            ],
+            [
+              870,
+              840
+            ],
+            [
+              932,
+              874
+            ],
+            [
+              984,
+              963
+            ],
+            [
+              1005,
+              1035
+            ]
+          ],
+          [
+            [
+              870,
+              840
+            ],
+            [
+              900,
+              675
+            ],
+            [
+              984,
+              963
+            ],
+            [
+              912,
+              984
+            ],
+            [
+              874,
+              943
+            ]
+          ]
+        ],
+        "kinds": [
+          0,
+          1
+        ],
+        "legend": [
+          "Class 13",
+          "Class 67"
+        ],
+        "conflict": [
+          920,
+          900
+        ],
+        "note": "The red point lies strictly inside both forced pentagons. These are incompatible proposals."
+      },
+      {
+        "name": "Required triangles",
+        "faces": [
+          [
+            [
+              870,
+              840
+            ],
+            [
+              942,
+              819
+            ],
+            [
+              932,
+              874
+            ]
+          ],
+          [
+            [
+              840,
+              1005
+            ],
+            [
+              870,
+              840
+            ],
+            [
+              874,
+              943
+            ]
+          ]
+        ],
+        "kinds": [
+          0,
+          1
+        ],
+        "legend": [
+          "Atom 1865",
+          "Atom 1871"
+        ],
+        "note": "Only class 67 covers atom 1865 and only class 13 covers atom 1871 within this pair."
+      }
+    ]
+  }
+]

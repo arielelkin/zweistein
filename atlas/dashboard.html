@@ -1,0 +1,168 @@
+<div id="overview">
+  <section class="lead">
+    <div>
+      <div class="label">Open problem · Research snapshot</div>
+      <h1>Can two convex tiles force a tiling never to repeat?</h1>
+      <p>The question remains open. Can two convex shapes cover the plane without gaps or overlaps, yet never allow a repeating pattern? Flips are allowed. Either shape can be left out.</p>
+      <p><strong>One repeat rules a pair out.</strong> A patch of 161 tiles only shows that the pieces fit together. The same shapes can cover the plane by repeating a block of four.</p>
+    </div>
+    <div class="comparison">
+      <a href="#experiments=regular-pentagon-deep-crown">
+        <div class="diagram" id="crown-patch"></div>
+        <span>161-tile patch <b>↗</b></span>
+      </a>
+      <a href="#tiling=crown-4&amp;cell=1">
+        <canvas aria-label="Repeating pentagons and hexagons with a dashed translation cell" id="crown-repeat"></canvas>
+        <span>4-tile repeat <b>↗</b></span>
+      </a>
+    </div>
+  </section>
+  <a class="finding" href="#results=rank">
+    <span class="label">Reviewed result</span>
+    <div><h3>Why nine independent lengths rule out a tiling</h3><p>If neither convex polygon tiles alone, nine independent side lengths between them make it impossible to cover the plane, even without repeating.</p></div>
+    <strong>See why →</strong>
+  </a>
+  <section class="results">
+    <div class="section-head">
+      <h2>Recent experiments</h2>
+      <a href="#experiments">All experiments →</a>
+    </div>
+    <div id="recent"></div>
+  </section>
+  <details id="notebook"><summary>Explore more diagrams and search data</summary>
+    <details><summary>Replay a patch as it grows</summary>
+  <section class="results" aria-labelledby="early-title">
+    <div class="section-head">
+      <h2 id="early-title">When to stop growing a patch</h2>
+      <a href="#experiments=oblique-frontier">Oblique frontier →</a>
+    </div>
+    <p>In the first run, several tiles reappeared six units higher. That suggested one shift. A second shift, 16 across and two up, completed a six-tile repeat. Move the slider to see how the patch grew.</p>
+    <div class="fan-controls">
+      <label>Run <select id="early-run"></select></label>
+      <label>Tiles <input type="range" min="2" id="early-count"><output for="early-count" id="early-size"></output></label>
+    </div>
+    <div class="comparison" id="early-pair">
+      <a href="#experiments=oblique-frontier"><div class="diagram" id="early-patch"></div><span>Growing patch ↗</span></a>
+      <a id="early-link"><canvas id="early-repeat" aria-hidden="true"></canvas><span></span></a>
+    </div>
+    <p id="early-observation" aria-live="polite"></p>
+    <p>In a separate sweep, 23 pairs gave verified repeats at the first check, after 24 tiles. Checking early saved <strong id="early-saved"></strong> across those starts. The counts exclude the cost of testing each repeat.</p>
+  </section>
+    </details>
+    <details><summary>Try to build a larger copy</summary>
+  <section class="results" aria-labelledby="grow-title">
+    <div class="section-head">
+      <h2 id="grow-title">Can a pair fill a larger copy of itself?</h2>
+      <a href="#experiments=dimer-inflation">All eight drawings →</a>
+    </div>
+    <div class="fan-controls" id="grow-controls" role="group" aria-label="Compare assemblies">
+      <button aria-pressed="true">Whole side</button>
+      <button aria-pressed="false">Partial side</button>
+      <button aria-pressed="false">Chair control</button>
+    </div>
+    <div class="comparison" id="grow-pair"></div>
+    <p id="grow-note" aria-live="polite"></p>
+    <p>The <a href="https://github.com/arielelkin/AriSearch/blob/main/research/searches/dimer-inflation.md">search</a> tried 3,122 surviving joints at three scales. It reported no complete filling in 9,366 tests. Other scales and outlines remain open.</p>
+  </section>
+    </details>
+    <details><summary>Fill a gap one corner at a time</summary>
+  <section class="results" aria-labelledby="seam">
+    <div class="section-head">
+      <h2 id="seam">Where a promising patch gets stuck</h2>
+      <a href="#experiments=staggered-seam-two-hosts">Staggered seams →</a>
+    </div>
+    <div class="breakdown">
+      <div>
+        <div class="label">18 Dec 2026 · Exact extension test</div>
+        <p>Of 24 patches, two made it through the first checks. In each, a pentagon and a hexagon share part of an edge. Can we keep adding tiles?</p>
+        <p>The marked gap is narrower than a straight angle. Only corners can fill it. Try any group of corners that fits without overlap.</p>
+        <div class="fan-controls">
+          <label>Seed <select id="fan-seed"></select></label>
+          <button id="fan-back" type="button">← Undo</button>
+          <button id="fan-reset" type="button">Start over</button>
+        </div>
+        <div id="fan-choices" aria-label="Available moves" role="group"></div>
+        <p id="fan-verdict" aria-live="polite"></p>
+        <p><a href="https://github.com/arielelkin/AriSearch/blob/main/research/certificates/staggered-seam-closure-2026-12-18.json">Every branch</a> ends in a blocked gap. A different arrangement of either pair could still work.</p>
+      </div>
+      <div class="diagram" id="fan-plot"></div>
+    </div>
+  </section>
+    </details>
+    <details><summary>Compare zero, one and two directions of repeat</summary>
+  <section class="results" aria-labelledby="plan">
+    <div class="section-head">
+      <h2 id="plan">How many independent directions repeat?</h2>
+      <a href="https://github.com/arielelkin/AriSearch/blob/main/discovery-log.md">Discovery log ↗</a>
+    </div>
+    <div class="plan-grid">
+      <div>
+        <a href="#tiling=golden-stripe-hexagons"><canvas id="stripe-preview" aria-hidden="true"></canvas>None · Crossing golden stripes →</a>
+        <p>Two irregular sequences cross. Color shows width plus height. Even within one color the shapes vary. This construction needs at least three shapes.</p>
+      </div>
+      <div>
+        <a href="#tiling=staggered-fibonacci-voronoi&amp;cell=1"><canvas id="row-preview" aria-hidden="true"></canvas>One · Fibonacci rows →</a>
+        <p>Long and short gaps never repeat across a row. Slide up two rows along the arrow and every tile matches.</p>
+      </div>
+      <div>
+        <a href="#tiling=opposite-cut-skew-hexagons&amp;cell=1"><canvas id="cut-preview" aria-hidden="true"></canvas>Two · Opposite corner cuts →</a>
+        <p>Four hexagons repeat along both sides of the dashed cell. A <a href="https://github.com/arielelkin/AriSearch/blob/main/research/lemmas/opposite-cut-hexagons.md">classification by edge lengths</a> guarantees a four-tile repeat when these cuts tile, opposite axial sides differ and horizontal, vertical and sloping edges share no lengths across groups.</p>
+      </div>
+    </div>
+    <p class="period-rule"><strong>Why even one direction matters.</strong> For a finite set of convex polygons, <a href="https://github.com/arielelkin/AriSearch/blob/main/research/lemmas/unrestricted-one-to-two-periods.md">one translation symmetry guarantees a tiling with two independent periods</a>. The new tiling can rearrange the pieces. To force aperiodicity, we must rule out every repeating cell, however large.</p>
+  </section>
+    </details>
+    <details><summary>Trace the elimination of 1,000 candidate pairs</summary>
+  <section class="results" aria-labelledby="smith">
+    <div class="section-head">
+      <h2 id="smith">Where the search narrowed</h2>
+      <a href="https://github.com/arielelkin/AriSearch/blob/main/research/discovery/smith-pilot-2026-12-01.md">Smith pilot ↗</a>
+    </div>
+    <div class="breakdown">
+      <div>
+        <div class="label">Convex pairs · 1 Dec 2026</div>
+        <ol id="funnel"></ol>
+        <p>Thirteen pairs failed the <a href="https://github.com/arielelkin/AriSearch/blob/main/research/lemmas/native-side-cover-with-arbitrary-overhangs-2026-12-01.md">side test</a>. For the last pair, the side covers could never <a href="https://github.com/arielelkin/AriSearch/blob/main/research/searches/cyclic-side-cover-2026-12-01.py">join around a tile</a>.</p>
+      </div>
+      <div class="depth-panel">
+        <h3>How far the patches grew</h3>
+        <p>Best clearance from seed to exposed boundary, measured in larger tile diameters. Four starts per pair.</p>
+        <div id="depth-chart"></div>
+        <p id="depth-result"></p>
+        <details>
+          <summary>Inspect all starts</summary>
+          <table>
+            <thead><tr><th>Pair or control ↗</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+            <tbody id="depths"></tbody>
+          </table>
+        </details>
+      </div>
+    </div>
+  </section>
+    </details>
+    <details><summary>Inspect the six surviving pairs in the Q6 search</summary>
+  <section class="results">
+    <div class="section-head">
+      <h2>Six repeating pairs</h2>
+      <a id="q6-review">Q6 classification ↗</a>
+    </div>
+    <p>Of <strong id="q6-total"></strong> saved pentagon–heptagon records, <strong id="q6-out"></strong> cannot tile the plane. The other six repeat in two directions. These results cover only the saved lengths.</p>
+    <div id="q6"></div>
+  </section>
+    </details>
+    <details><summary>Compare three families of four-tile repeats</summary>
+  <section class="results">
+    <div class="section-head"><h2>Other four-tile repeats</h2><a href="#tiling=rotor-1562-1733&amp;cell=1">Explore cells →</a></div>
+    <div class="plan-grid">
+      <div><h3>Irrational turns</h3><p>Even a turn through an irrational fraction of a circle can occur in a repeating tiling. Compare the same construction at three lengths.</p><div id="rotor-list" class="motif-links"></div></div>
+      <div><h3>Mirror pentagons</h3><p>Each pentagon has a reflection axis. Follow the sides of its heptagon partner around the perimeter. Matching digits indicate matching lengths.</p><div id="mirror-list" class="motif-links"></div></div>
+      <div><h3>Mirror heptagons</h3><p>Move the mirror to the heptagon. With all angles obtuse and at least five distinct lengths, every tileable pair has a <a href="https://github.com/arielelkin/AriSearch/blob/main/research/reviews/mirror-heptagon-independent.md">four-tile repeat</a>. Each link gives both side sequences.</p><div id="heptagon-list" class="motif-links"></div></div>
+    </div>
+  </section>
+    </details>
+  </details>
+  <footer>
+    The dashboard draws on saved experiments. A finite patch demonstrates only that the pictured tiles fit. The verified collection also includes single-shape tilings and controls.
+    <a href="https://github.com/arielelkin/AriSearch/blob/main/research-problem.md">Read the problem ↗</a> · Teruhisa Sugimoto quotes the two-shape question on p. 1 of <a href="https://arxiv.org/pdf/2404.00534#page=1">Aperiodic sets of three types of convex polygons ↗</a>.
+  </footer>
+</div>

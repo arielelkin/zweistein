@@ -1,0 +1,942 @@
+{
+  "summary": {
+    "1": {
+      "already": 42,
+      "palettes": 1,
+      "reuse": 1098,
+      "unsupported": 38804,
+      "visit": 59793
+    },
+    "2": {
+      "already": 110,
+      "palettes": 19,
+      "reflection": 301,
+      "reuse": 627,
+      "unsupported": 6048,
+      "visit": 12488
+    },
+    "3": {
+      "already": 21,
+      "palettes": 50,
+      "reflection": 21,
+      "reuse": 22,
+      "unsupported": 290,
+      "visit": 807
+    },
+    "4": {
+      "already": 3,
+      "palettes": 37,
+      "reflection": 2,
+      "unsupported": 37,
+      "visit": 71
+    },
+    "5": {
+      "palettes": 9,
+      "unsupported": 9,
+      "visit": 9
+    },
+    "6": {
+      "palettes": 1,
+      "unsupported": 1,
+      "visit": 1
+    }
+  },
+  "words": {
+    "0000000": {
+      "already": 42,
+      "reuse": 1098,
+      "unsupported": 38804,
+      "visit": 59793
+    },
+    "0000010": {
+      "already": 6,
+      "reflection": 74,
+      "reuse": 85,
+      "unsupported": 1204,
+      "visit": 2278
+    },
+    "0000100": {
+      "reflection": 90,
+      "reuse": 155,
+      "unsupported": 1061,
+      "visit": 2190
+    },
+    "0000110": {
+      "reuse": 10,
+      "unsupported": 321,
+      "visit": 536
+    },
+    "0001000": {
+      "already": 6,
+      "reflection": 63,
+      "reuse": 220,
+      "unsupported": 957,
+      "visit": 2036
+    },
+    "0001010": {
+      "already": 7,
+      "reflection": 10,
+      "reuse": 20,
+      "unsupported": 155,
+      "visit": 377
+    },
+    "0001100": {
+      "reflection": 1,
+      "reuse": 31,
+      "unsupported": 322,
+      "visit": 591
+    },
+    "0001110": {
+      "reflection": 4,
+      "unsupported": 87,
+      "visit": 161
+    },
+    "0010010": {
+      "already": 41,
+      "reflection": 3,
+      "reuse": 13,
+      "unsupported": 175,
+      "visit": 429
+    },
+    "0010100": {
+      "reflection": 5,
+      "reuse": 13,
+      "unsupported": 343,
+      "visit": 592
+    },
+    "0010110": {
+      "already": 1,
+      "reflection": 2,
+      "reuse": 23,
+      "unsupported": 161,
+      "visit": 336
+    },
+    "0011010": {
+      "already": 3,
+      "reflection": 1,
+      "reuse": 27,
+      "unsupported": 153,
+      "visit": 313
+    },
+    "0011100": {
+      "reflection": 14,
+      "unsupported": 143,
+      "visit": 281
+    },
+    "0011110": {
+      "reuse": 2,
+      "unsupported": 43,
+      "visit": 87
+    },
+    "0100010": {
+      "already": 10,
+      "reflection": 18,
+      "reuse": 27,
+      "unsupported": 378,
+      "visit": 911
+    },
+    "0100110": {
+      "reflection": 3,
+      "unsupported": 175,
+      "visit": 357
+    },
+    "0101010": {
+      "already": 36,
+      "reuse": 1,
+      "unsupported": 10,
+      "visit": 221
+    },
+    "0101110": {
+      "reflection": 2,
+      "unsupported": 201,
+      "visit": 349
+    },
+    "0110110": {
+      "reflection": 11,
+      "unsupported": 144,
+      "visit": 411
+    },
+    "0111110": {
+      "unsupported": 15,
+      "visit": 32
+    },
+    "0000120": {
+      "reuse": 1,
+      "unsupported": 1,
+      "visit": 5
+    },
+    "0001020": {
+      "already": 1,
+      "reflection": 2,
+      "reuse": 5,
+      "unsupported": 18,
+      "visit": 46
+    },
+    "0001120": {
+      "reflection": 2,
+      "unsupported": 4,
+      "visit": 17
+    },
+    "0001200": {
+      "reuse": 1,
+      "visit": 3
+    },
+    "0001210": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0001220": {
+      "unsupported": 1,
+      "visit": 4
+    },
+    "0010020": {
+      "reflection": 6,
+      "reuse": 1,
+      "unsupported": 48,
+      "visit": 114
+    },
+    "0010120": {
+      "unsupported": 1,
+      "visit": 3
+    },
+    "0010200": {
+      "reuse": 6,
+      "unsupported": 32,
+      "visit": 76
+    },
+    "0010210": {
+      "already": 3,
+      "visit": 9
+    },
+    "0010220": {
+      "unsupported": 8,
+      "visit": 18
+    },
+    "0011020": {
+      "unsupported": 10,
+      "visit": 25
+    },
+    "0011120": {
+      "reflection": 3,
+      "unsupported": 8,
+      "visit": 30
+    },
+    "0011200": {
+      "reflection": 2,
+      "unsupported": 6,
+      "visit": 18
+    },
+    "0011210": {
+      "reuse": 1,
+      "visit": 3
+    },
+    "0011220": {
+      "unsupported": 2,
+      "visit": 6
+    },
+    "0012010": {
+      "already": 3,
+      "visit": 9
+    },
+    "0012020": {
+      "unsupported": 3,
+      "visit": 7
+    },
+    "0012100": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0012110": {
+      "reuse": 1,
+      "visit": 3
+    },
+    "0012120": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0012210": {
+      "already": 2,
+      "unsupported": 1,
+      "visit": 8
+    },
+    "0012220": {
+      "reflection": 1,
+      "unsupported": 1,
+      "visit": 6
+    },
+    "0100020": {
+      "reflection": 4,
+      "reuse": 6,
+      "unsupported": 60,
+      "visit": 143
+    },
+    "0100120": {
+      "unsupported": 2,
+      "visit": 6
+    },
+    "0100210": {
+      "unsupported": 3,
+      "visit": 9
+    },
+    "0100220": {
+      "unsupported": 22,
+      "visit": 45
+    },
+    "0101020": {
+      "already": 8,
+      "reflection": 1,
+      "unsupported": 1,
+      "visit": 26
+    },
+    "0101120": {
+      "unsupported": 7,
+      "visit": 23
+    },
+    "0101210": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0101220": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0102010": {
+      "already": 4,
+      "unsupported": 2,
+      "visit": 26
+    },
+    "0102110": {
+      "unsupported": 2,
+      "visit": 5
+    },
+    "0102120": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0102210": {
+      "unsupported": 3,
+      "visit": 7
+    },
+    "0102220": {
+      "unsupported": 2,
+      "visit": 3
+    },
+    "0110120": {
+      "unsupported": 2,
+      "visit": 16
+    },
+    "0110210": {
+      "unsupported": 5,
+      "visit": 22
+    },
+    "0110220": {
+      "unsupported": 3,
+      "visit": 7
+    },
+    "0111120": {
+      "unsupported": 2,
+      "visit": 8
+    },
+    "0111210": {
+      "unsupported": 1,
+      "visit": 3
+    },
+    "0111220": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0112110": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0112120": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0112210": {
+      "unsupported": 1,
+      "visit": 3
+    },
+    "0120120": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0120210": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0121120": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0121210": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0122210": {
+      "unsupported": 15,
+      "visit": 32
+    },
+    "0001230": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0010230": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0011230": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0012030": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0012130": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0012230": {
+      "reflection": 1,
+      "unsupported": 1,
+      "visit": 6
+    },
+    "0012300": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0012310": {
+      "already": 1,
+      "visit": 3
+    },
+    "0012320": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0012330": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0100230": {
+      "unsupported": 1,
+      "visit": 4
+    },
+    "0101230": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0102030": {
+      "already": 2,
+      "reflection": 1,
+      "unsupported": 1,
+      "visit": 16
+    },
+    "0102130": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0102230": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0102310": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0102320": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0102330": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0110230": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0111230": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0112130": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0112230": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0112310": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0112320": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0112330": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0120130": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0120230": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0120310": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0121130": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0121230": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0121310": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0121320": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0122130": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0122230": {
+      "unsupported": 2,
+      "visit": 8
+    },
+    "0122310": {
+      "unsupported": 1,
+      "visit": 3
+    },
+    "0123120": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0123210": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0012340": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0102340": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0112340": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0120340": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0121340": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0122340": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0123140": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0123240": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0123410": {
+      "unsupported": 1,
+      "visit": 1
+    },
+    "0123450": {
+      "unsupported": 1,
+      "visit": 1
+    }
+  },
+  "drawing": {
+    "word": "0001111",
+    "case": "D",
+    "angles": [
+      126,
+      144,
+      144,
+      126,
+      120,
+      120,
+      120
+    ],
+    "lengths": [
+      1.0,
+      1.0,
+      1.0,
+      1.5115226281523415,
+      1.5115226281523415,
+      1.5115226281523415,
+      1.5115226281523415
+    ],
+    "basis": [
+      [
+        2.618033988749895,
+        0.0
+      ],
+      [
+        2.618033988749895,
+        5.9054335912609535
+      ]
+    ],
+    "faces": [
+      [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.3090169943749475,
+          0.9510565162951536
+        ],
+        [
+          0.5,
+          1.5388417685876266
+        ],
+        [
+          -0.30901699437494745,
+          0.9510565162951536
+        ]
+      ],
+      [
+        [
+          2.3090169943749475,
+          0.9510565162951536
+        ],
+        [
+          1.3090169943749475,
+          0.9510565162951536
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          1.8090169943749475,
+          -0.5877852522924731
+        ],
+        [
+          2.618033988749895,
+          0.0
+        ]
+      ],
+      [
+        [
+          1.8090169943749475,
+          -0.5877852522924731
+        ],
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.8090169943749475,
+          -0.5877852522924731
+        ],
+        [
+          -0.8090169943749475,
+          -2.0993078804448144
+        ],
+        [
+          0.5,
+          -2.8550691945209854
+        ],
+        [
+          1.8090169943749475,
+          -2.0993078804448144
+        ]
+      ],
+      [
+        [
+          0.5,
+          1.5388417685876266
+        ],
+        [
+          1.3090169943749475,
+          0.9510565162951536
+        ],
+        [
+          2.3090169943749475,
+          0.9510565162951536
+        ],
+        [
+          3.118033988749895,
+          1.5388417685876266
+        ],
+        [
+          3.118033988749895,
+          3.050364396739968
+        ],
+        [
+          1.8090169943749475,
+          3.806125710816139
+        ],
+        [
+          0.5,
+          3.050364396739968
+        ]
+      ]
+    ],
+    "kinds": [
+      0,
+      0,
+      1,
+      1
+    ],
+    "hands": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "partners": [
+      [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      [
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    ],
+    "cycles": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      [
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    ]
+  }
+}
