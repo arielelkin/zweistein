@@ -1,5 +1,96 @@
 # Current research state for two convex tiles
 
+## Paused 18 December 2026 · Start here when research resumes
+
+**Unresolved.** No sweep is running. The published research is at
+`6c43c8e`, renamed [The Zweistein Project](https://zweistein.arivibes.com/)
+at `8ab498a`. The two leads below are **unverified**. They change no
+classification or dashboard claim. Read the [problem](research-problem.md)
+and [protocol](research-protocol.md), then the checkpoint directly below.
+The root coordinates fresh investigators and independent checks. Keep
+the dashboard under its designated editor. The [priority audit](research/literature/2026-12-18-one-period-priority.md)
+is complete for present purposes. Make no priority claim.
+
+### 1. Restart the two-length pentagon–heptagon pilot
+
+For strictly obtuse pairs, the [reviewed index](research/lemmas/obtuse-binary-axis.md)
+has 70 shared-label patterns, numbered from zero. Skip 0–6, 33, 36, 40,
+41 and 51. The [clipping prototype](research/searches/obtuse_binary_clip.py)
+stopped during row **7** (`00101 / 0010111`). No clip output survived.
+All **58** remain open. The [older axis records](research/certificates/obtuse-binary-axis.jsonl)
+are independent bounded searches. Preserve them.
+
+First inspect the simplex cuts, equality cases, coverage masks and the
+eight-change filter. Compare pruning against small known cases before
+trusting an exclusion. Run this one-row smoke test from the repository
+root with assertions enabled. It writes no certificate.
+
+```sh
+mise exec -- conda run --no-capture-output -n arisearch python -B - <<'PY'
+import sys
+sys.path.insert(0, "research/searches")
+import obtuse_binary_clip as clip
+row = clip.A.domain()[7]
+assert row == (7, ["00101", "0010111"])
+result = clip.job(row)
+print(result["status"], result["counts"], len(result["pending"]), len(result["quotients"]))
+PY
+```
+
+If justified, run the pilot with `--write` first. The same command resumes
+by skipping indices already saved in `research/certificates/obtuse-binary-clip.jsonl`.
+Without the flag it recomputes and compares against a complete file.
+
+```sh
+mise exec -- conda run --no-capture-output -n arisearch python research/searches/obtuse_binary_clip.py --write
+mise exec -- conda run --no-capture-output -n arisearch python research/searches/obtuse_binary_clip.py
+```
+
+The driver uses four workers. A saved row can still have a budget stop
+or pending paths. Use a fresh output name after changing limits or logic.
+The clipping step checks a 10,000-visit threshold and inherited searches
+have their own limits. Require independent replay and a completeness
+argument for exclusions. Check actual polygon closure for formal gluings.
+If pruning stalls, examine the 18 sixteen-face systems in the earlier
+axis run instead of repeating longer prefixes.
+
+### 2. Try to falsify the zero-perimeter argument
+
+Keep joint rational length rank **q** separate from the real dimension
+**d** of the [closed length assignments W](research/lemmas/periodic-area-pencil.md).
+The reviewed bound is q ≤ 8 when neither shape tiles alone. The new
+question is whether a tileable pair needing both shapes can have d ≥ 5.
+[Even one bounded-block tiling](research/lemmas/bank-basis-endpoints.md#passing-to-bounded-blocks)
+would rule that out. Proving d ≤ 4 would close this approach only.
+
+* Inside W let U impose zero sum of assigned side values on each
+  prototype. If d ≥ 5 then dim U ≥ 3. Test the claim that every active
+  prototype has at least four cyclic sign changes after deleting zeros.
+  For one species also kill its two moments against cos(2θ) and sin(2θ),
+  with θ the side direction. Try separating the signs by a trigonometric
+  polynomial of degree two to force at least six changes if still active.
+  Check the density hypotheses of [block sign variation](research/lemmas/block-sign-variation.md).
+  The proposed consequence is restriction rank at most two on each
+  species, hence nonzero assignments supported on each species alone.
+* Next test whether equality in the graph count forces the side
+  evaluations in U* around almost every complete block and face walk
+  to span at most two dimensions. For a block, try cumulative sums with
+  bank signs. For a face, track sign reversals across opposite banks.
+  Justify any exceptional-set bound uniformly over assignments, including
+  zeros, repeated edges and unbounded seams.
+* The missing step is to exclude coexistence of distinct evaluation
+  planes. Start with a rank-two pentagon restriction and adjacent
+  independent evaluations. Can a mixed block connect the two species
+  without violating the face constraints? A small counterexample to
+  this inference would be useful. Few exceptional walks alone do not
+  control the area they enclose. No proof of this step was saved.
+
+In parallel, keep one fresh construction attempt on the [A2 contact
+problem](research/searches/a2-routing.md), allowing changes at both seam
+ends. That branch paused before any new search. The separate
+[five projected lengths draft](research/lemmas/five-projected-lengths.md)
+still needs independent review before use.
+
 ## 18 December 2026 checkpoint · What survives
 
 **Unresolved.** There is no verified pair forcing aperiodicity and no
