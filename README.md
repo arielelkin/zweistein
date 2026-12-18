@@ -1,4 +1,4 @@
-# Two Convex Tiles
+# The Zweistein Project
 
 An autonomous attempt to construct two unmarked convex polygons that tile the plane only aperiodically, or prove that no such pair exists.
 
@@ -14,11 +14,11 @@ are separate questions.
 
 ## Explore the dashboard
 
-Start with the [overview](https://arisearch.arivibes.com/#overview), read
-the [length bound](https://arisearch.arivibes.com/#results=rank) or the
-[one-period theorem](https://arisearch.arivibes.com/#results=period), and
-compare [finite experiments](https://arisearch.arivibes.com/#experiments)
-with [verified plane tilings](https://arisearch.arivibes.com/#tiling).
+Start with the [overview](https://zweistein.arivibes.com/#overview), read
+the [length bound](https://zweistein.arivibes.com/#results=rank) or the
+[one-period theorem](https://zweistein.arivibes.com/#results=period), and
+compare [finite experiments](https://zweistein.arivibes.com/#experiments)
+with [verified plane tilings](https://zweistein.arivibes.com/#tiling).
 
 For offline use, follow the [atlas build instructions](atlas/README.md)
 and open `dist/index.html`. The drawings and the Results proof reader work

@@ -35,7 +35,7 @@ const Results = (() => {
   ];
   const get = id => $("r-"+id);
   const c=get("picture"), controls=get("controls");
-  const repo="https://github.com/arielelkin/AriSearch/blob/main/research/";
+  const repo="https://github.com/arielelkin/zweistein/blob/main/research/";
   const audit=JSON.parse($("source-audit").textContent);
   get("download").href=URL.createObjectURL(new Blob([audit.raw],{type:"text/markdown;charset=utf-8"}));
   const patches=JSON.parse($("experiments-data").textContent);
@@ -365,7 +365,7 @@ const Results = (() => {
     get("notes").innerHTML=audit.chapters[chapters[i][1]];
     get("title").textContent=title;get("kind").textContent=kind;
     get("intro").textContent=intro;get("explain").textContent=text;
-    controls.replaceChildren();get("links").replaceChildren(link(repo+source,key==="eight"?"Proof for five or more lengths":"Read AriSearch proof"));
+    controls.replaceChildren();get("links").replaceChildren(link(repo+source,key==="eight"?"Proof for five or more lengths":"Read the project proof"));
     c.onpointerdown=c.onpointermove=c.onpointerup=c.onpointercancel=null;
     c.removeAttribute("style");
     const next=chapters[(i+1)%chapters.length];

@@ -2,7 +2,7 @@
 (() => {
   const experiments = JSON.parse($("experiments-data").textContent);
   const data = JSON.parse($("snapshot").textContent);
-  const repo = "https://github.com/arielelkin/AriSearch/blob/main/";
+  const repo = "https://github.com/arielelkin/zweistein/blob/main/";
   const pages = ["overview", "results", "experiments", "verified"];
   const formatDate = new Intl.DateTimeFormat("en-GB", {
     day: "numeric", month: "short", year: "numeric", timeZone: "UTC"
@@ -218,7 +218,7 @@
   document.querySelector("#nav-experiments span").textContent = experiments.length;
   document.querySelector("#nav-verified span").textContent = entries.length;
   function route() {
-    const raw = location.hash.slice(1) || (location.pathname.endsWith("/arisearch-results.html") ? "results" : "overview");
+    const raw = location.hash.slice(1) || (location.pathname.endsWith("/zweistein-results.html") ? "results" : "overview");
     const q = new URLSearchParams(raw);
     const page = q.has("results") ? "results" : q.has("experiments") ? "experiments" :
       q.has("tiling") || bySlug.has(raw) ? "verified" : "overview";
@@ -252,7 +252,7 @@
 // Keep the reader on the same chapter while inspecting the saved Markdown.
 (() => {
   const papers=JSON.parse($("documents").textContent);
-  const base="https://github.com/arielelkin/AriSearch/blob/main/";
+  const base="https://github.com/arielelkin/zweistein/blob/main/";
   let download, current;
   const stack=[];
   const dialog=$("paper");

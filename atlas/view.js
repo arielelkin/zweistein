@@ -100,7 +100,7 @@ function render(){
  else if(e.special)$("info").textContent="Vertical repeat: 4 units. Three distinct hexagons.";
  $("repeat-label").textContent=e.special?"Show vertical period":"Show repeat cell";
  $("local-proof").hidden=!e.verifier;if(e.verifier)$("local-proof").href="data:text/plain;charset=utf-8,"+encodeURIComponent(e.verifier);
- $("description").textContent=e.details||e.note||"";$("proof").href="https://github.com/arielelkin/AriSearch/blob/main/"+e.doc;
+ $("description").textContent=e.details||e.note||"";$("proof").href="https://github.com/arielelkin/zweistein/blob/main/"+e.doc;
  $("selected-tiles").textContent=m.label+" · "+(e.special?e.name:e.faces.length+"-tile repeat");
  $("selected-source").href=$("proof").href;
  $("legend").replaceChildren();m.types.forEach((t,i)=>{let f=document.createElement("figure"),c=document.createElement("canvas"),l=document.createElement("figcaption");l.textContent=multi?cap(typeName(t.p.length))+" "+(i%2?"B":"A"):golden?"Span "+(19+i):cap(typeName(t.p.length))+(m.types.length>1&&m.types.every(u=>u.p.length===t.p.length)?" "+String.fromCharCode(65+i):"");f.append(c,l);$("legend").append(f);icon(c,t.p,((multi?Multiplier.colors[mode]:e.special==="fibonacci"?FibonacciVoronoi.colorsByShape[mode]:schemes[mode])||["#d7dcce","#b3beaf"])[i]||"#ccd5c4")});

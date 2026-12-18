@@ -3,6 +3,11 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 const html = fs.readFileSync(process.argv[2] || "dist/index.html", "utf8");
+assert(html.includes("<title>The Zweistein Project · Two convex tiles</title>"));
+assert(html.includes('rel="canonical" href="https://zweistein.arivibes.com/"'));
+assert(html.includes('class="repo" href="https://github.com/arielelkin/zweistein"'));
+assert(html.includes('aria-label="The Zweistein Project home"'));
+assert(html.includes('endsWith("/zweistein-results.html")'));
 const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
 assert.equal(new Set(ids).size, ids.length, "duplicate DOM id");
 assert.doesNotMatch(html, /<(?:script|img)\b[^>]*\ssrc=/, "must work offline");
@@ -14,7 +19,7 @@ function embedded(id) {
 const data = embedded("snapshot");
 const verified = new Map(embedded("data").map(e => [e.id, e]));
 const experiments = new Map(embedded("experiments-data").map(e => [e.id, e]));
-for (const [, path] of html.matchAll(/href="https:\/\/github.com\/arielelkin\/AriSearch\/blob\/main\/([^"#]+)/g)) {
+for (const [, path] of html.matchAll(/href="https:\/\/github.com\/arielelkin\/zweistein\/blob\/main\/([^"#]+)/g)) {
   assert(fs.existsSync(path), path);
 }
 for (const id of ["overview", "experiments", "verified", "view", "recent", "experiment-plot"]) {
@@ -293,7 +298,7 @@ for(const path of [data.q6.review, "research/discovery/smith-refinement-2026-12-
   "research/lemmas/unit-census.md","research/reviews/unit-census-independent.md"])
   assert.equal(papers[path],fs.readFileSync(path,"utf8"));
 for(const excerpt of Object.values(audit.chapters))
-  for(const [,path] of excerpt.matchAll(/arielelkin\/AriSearch\/blob\/main\/([\w./-]+\.md)/g))
+  for(const [,path] of excerpt.matchAll(/arielelkin\/zweistein\/blob\/main\/([\w./-]+\.md)/g))
     assert(papers[path],path);
 const [turn,shifted]=experiments.get("penrose-moving-chords").patches;
 assert.equal(shifted.repeat,"split-hexagon-a-alone");

@@ -120,14 +120,14 @@ def main(output):
     # Carry the actual proof text even when the research branch is unpublished.
     documents = {e["doc"].split("#")[0] for e in entries}
     documents.update(src["path"].split("#")[0] for e in experiments for src in e["sources"])
-    documents.update(re.findall(r"arielelkin/AriSearch/blob/main/([\w./-]+\.md)", scripts + read("dashboard.html")))
+    documents.update(re.findall(r"arielelkin/zweistein/blob/main/([\w./-]+\.md)", scripts + read("dashboard.html")))
     documents.update("research/" + path for path in re.findall(
         r'"((?:lemmas|reviews|searches|literature)/[\w.-]+\.md)"', read("results.js")))
     snapshot = dashboard.snapshot(ids)
     documents.add(snapshot["q6"]["review"])
     audit = dashboard.result_audit()
     for excerpt in audit["chapters"].values():
-        documents.update(re.findall(r"arielelkin/AriSearch/blob/main/([\w./-]+\.md)", excerpt))
+        documents.update(re.findall(r"arielelkin/zweistein/blob/main/([\w./-]+\.md)", excerpt))
     documents.update(re.findall(r'"(research/[\w./-]+\.md)"', scripts))
     documents.add("research/lemmas/obtuse-three.md")
     # Keep the entire first two layers of the rank argument accessible offline.

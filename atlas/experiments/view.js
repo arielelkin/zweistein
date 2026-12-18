@@ -11,7 +11,7 @@
   const evidence = {exact: "Exact", heuristic: "Heuristic", mixed: "Exact + heuristic"};
   const fills = ["#df9f70", "#77a99a", "#aba3c5", "#e7ce85", "#91b5c3", "#b88276",
     "#bfc391", "#a9bad6", "#a89c83", "#c89fab", "#94b6ae"];
-  const repo = "https://github.com/arielelkin/AriSearch/blob/main/";
+  const repo = "https://github.com/arielelkin/zweistein/blob/main/";
   const fmt = new Intl.DateTimeFormat("en-GB", {day: "numeric", month: "short", year: "numeric", timeZone: "UTC"});
   const get = name => document.getElementById("experiment-" + name);
   const svgNS = "http://www.w3.org/2000/svg";

@@ -109,7 +109,7 @@ def result_audit():
 
     path = source("research/literature/results-priority-2026-12-18.md")
     raw = (REPO / path).read_text()
-    base = "https://github.com/arielelkin/AriSearch/blob/main/" + path
+    base = "https://github.com/arielelkin/zweistein/blob/main/" + path
 
     def inline(text):
         text = escape(" ".join(text.splitlines()))

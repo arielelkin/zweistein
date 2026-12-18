@@ -1,4 +1,6 @@
-# AriSearch dashboard and tiling atlas
+# The Zweistein Project
+
+[Explore the dashboard and tiling atlas](https://zweistein.arivibes.com/) or [browse the project on GitHub](https://github.com/arielelkin/zweistein).
 
 From the repository root, build the standalone page and check its contents.
 
@@ -62,6 +64,6 @@ Use `#results` or a chapter link such as `#results=period`. The available keys a
 
 The oblique frontier follow-up includes an eight-way obstruction and five periodic controls. The 85 repeat cells are read directly from the [atlas-ready certificate](../research/certificates/oblique-frontier-atlas.json). Search for “Oblique lattice” in Verified tilings to isolate these records.
 
-The first Results chapter includes the 12- and 16-tile minima for the four-length case and a separate 16-tile minimum for three lengths. Each selection links to the corresponding proof. Every chapter cites the earlier work in `attribution.js` and distinguishes it from the project contribution. Check the [source audit](../research/literature/results-priority-2026-12-18.md) before changing any claim about priority. A copy of the standalone build named `arisearch-results.html` opens directly on Results. Other filenames default to Overview.
+The first Results chapter includes the 12- and 16-tile minima for the four-length case and a separate 16-tile minimum for three lengths. Each selection links to the corresponding proof. Every chapter cites the earlier work in `attribution.js` and distinguishes it from the project contribution. Check the [source audit](../research/literature/results-priority-2026-12-18.md) before changing any claim about priority. A copy of the standalone build named `zweistein-results.html` opens directly on Results. Other filenames default to Overview.
 
 The multiplying rows chapter marks the intact four-way sites on the center line. Its percentages give limiting frequencies on that row. The viewer evaluates the row rule with integer fractions and allows panning up to 300 grid steps from the initial center. Compare [the four polygons and constant hexagon](../research/searches/multiplier-junctions.md).
