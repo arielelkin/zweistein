@@ -130,10 +130,36 @@ def result_audit():
             return "<table>" + "".join(rows) + "</table>"
         return "<p>" + inline(text) + "</p>"
 
+    update = (REPO / source("research/literature/website-2026-12-19.md")).read_text()
+    files = {key: (REPO / source(f"research/literature/priority-{key}-2026-12-19.md")).read_text()
+             for key in ("structural", "constructions")}
+    files["additions"] = (REPO / source("research/literature/website-additions-2026-12-19.md")).read_text()
     chapters = {}
-    for section in raw.split("\n## ")[1:]:
-        title, body = section.split("\n", 1)
-        if title.startswith("Search boundary"):
-            continue
-        chapters[title.strip()] = "".join(block(t) for t in body.strip().split("\n\n"))
-    return dict(raw=raw, chapters=chapters)
+    sections = {
+        "Regular pentagons": ["Regular pentagons"],
+        "Hexagon lengths": ["Hexagons"],
+        "Finite tests": ["Finite tests"],
+        "Minimum repeats": ["Minimum repeats"],
+        "One period": ["One period implies two"],
+        "Rank and rational perimeters": ["Nine independent lengths"],
+        "Signed area and pentagon seams": ["Nine independent lengths"],
+        "Sphinx": ["Cutting the Sphinx"],
+        "Pentagons and hexagons": ["Pentagons", "Hexagons"],
+    }
+    for text in files.values():
+        for section in text.split("\n## ")[1:]:
+            title, body = section.split("\n", 1)
+            # The full source notes remain downloadable. Use the mathematical
+            # comparisons without editorial instructions in the reader.
+            body = re.sub(r"^\*\*(?:Keep|Retire) .*?\*\*\s*", "", body.strip())
+            body = body.replace("Keep the [long staggered seams](../searches/fault-bank-words.md)\nas finite packings illustrating", "The [long staggered seams](../searches/fault-bank-words.md) are finite packings illustrating")
+            for name in sections.get(title, []):
+                if title == "Pentagons and hexagons":
+                    parts = body.split("* **Keep the ")[1:]
+                    excerpt = "\n\n".join("**" + part for part in parts
+                                          if ("opposite right angle" in part.split("]")[0]) == (name == "Hexagons"))
+                else:
+                    excerpt = body
+                chapters[name] = chapters.get(name, "") + "<h4>" + escape(title) + " · 19 December 2026</h4>" + "".join(
+                    block(t) for t in excerpt.strip().split("\n\n"))
+    return dict(raw=raw, update=update, chapters=chapters, **files)

@@ -1,0 +1,9 @@
+# Hostile review of six-sector realization
+
+18 December 2026. **Verdict valid** for [the stated local reconstruction](../lemmas/heading-array-realization.md). Uses the two-active-species and real-turn proofs. No computation.
+
+I checked the possible presence of other connected components inside a six-cycle. The uniform cyclic order puts every third spoke outside the bounded component. Connectedness and planarity then exclude any additional vertices or arcs inside. Bounded empty regions are genuine faces of the embedded graph. Each tile's three sectors lie on the appropriate sides of their spokes, and the original tiling partitions every closed face by the six sectors, including unselected contacts.
+
+An edge of the dual disk decomposition consists of two spokes from centroids through the shared midpoint. The placement of a matched pair is unique given its slots, species and hands, so reproducing disks from different occurrences cannot produce a length, fold or midpoint-angle inconsistency. At the centroid the three indexed sectors supply precisely one turn. Reversing all hands with reflected lists does not change this argument. The abstract plane gluing and finite metric stars give completeness, since the finite stars separate each disk from their exit boundaries by a uniform positive intrinsic amount. Thus development is globally one-to-one and the oriented nontrivial shift has no fixed point.
+
+At a mirror seam reflection in the abstract horizontal line sends the opposing bank lists to one another. Reflecting the chosen stack therefore does not require either original physical boundary to be straight. Face checks use only adjacent rows, and the two reflections restore handedness and row indexing after the doubled stack. No defect or repair. The full source-face hypothesis is essential here.

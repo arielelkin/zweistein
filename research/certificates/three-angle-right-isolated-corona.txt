@@ -1,0 +1,26 @@
+edge 0 metric 5 block 5
+edge 1 metric 3 block 3
+edge 2 metric 3 block 3
+edge 3 metric 8 block 8
+edge 4 metric 2 block 2
+0 [5, 3, 3, 8, 2] 180 50
+edge 5 metric 3 block 3
+edge 6 metric 4 block 4
+edge 7 metric 8 block 8
+edge 8 metric 3 block 3
+edge 9 metric 2 block 2
+1 [3, 4, 8, 3, 2] 102 9
+neighbor consistency [5, 1]
+neighbor consistency [3, 1]
+neighbor consistency [3, 1]
+simultaneous second ring 0 3 1
+simultaneous second ring 0 18 1
+simultaneous second ring 0 23 1
+simultaneous second ring 1 6 1
+forced patch 7
+forced patch 20
+forced patch 40
+forced patch consistent True
+candidate translations 9
+periodic construction 8 (0.643104132107791?, 1.837886017828680?) (3.182483750611713?, -5.239435000593419?)
+lattice candidates checked 1

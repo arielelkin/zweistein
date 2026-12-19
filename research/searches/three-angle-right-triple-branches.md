@@ -1,0 +1,14 @@
+# Right-angle port branches with transverse whole-side equations
+
+18 December 2026. **Exact local reconnaissance.** The three profiles use the slots joining each listed corner to its successor, first P then Q. Label 0 is right, label 1 is the nonright angle occurring once, and label 2 is the nonright angle occurring twice. The persistent full triple has labels (1,2,2). The computation enumerates all ordered choices of three indexed corners, both hands at each, and every pair of banks with at most two sides on each ray. It appends the two possible transverse equalities from the [perpendicular pairing lemma](../lemmas/three-angle-right-bank-transverse-equations.md), tests the possible far angles, rejects one-signed total rows, and rejects any earlier prefix equality already forced by a single retained row. All arithmetic is integer arithmetic. There is no solver, seed, or time limit.
+
+The three profiles have 1,759,152, 4,991,184 and 4,196,592 surviving enumerated triples of ray options, respectively. Within a ray, templates having the same equation set are collapsed. Results are ordered-start counts and do not quotient geometric rotations. Each profile has 24 entries requiring one distinct nonzero row. In every one-row entry the row identifies two distinct right-incident slots on the same species as the unique label-1 corner. There are four such rows per profile. No entry requires zero nonzero rows. A branch with one row still needs an additional independent relation by the bounded-bank area test, unless a singleton tiles.
+
+The row counts are before imposing closure and any inequalities arising from several equations together. They are counts of distinct primitive equations per branch, rather than ranks. Additional finite work can deduplicate row spaces, constrain the unique label-1 corner of each species separately, and test the combined metric strata via the dual pencil. The replay makes no claim about continuous pencil feasibility, plane existence or periodicity.
+
+((0, 1, 0, 2, 2), (0, 1, 0, 2, 2)) [(1, 24), (2, 492), (3, 6960), (4, 53256), (5, 252948), (6, 683880), (7, 761592)]
+single rows: [(0, 0, 0, 0, 0, 0, 1, 0, 0, -1), (0, 0, 0, 0, 0, 1, 0, -1, 0, 0), (0, 1, 0, 0, -1, 0, 0, 0, 0, 0), (1, 0, -1, 0, 0, 0, 0, 0, 0, 0)]
+((0, 1, 0, 2, 2), (0, 1, 2, 0, 2)) [(1, 24), (2, 408), (3, 6540), (4, 53526), (5, 279354), (6, 928728), (7, 1813560), (8, 1583652), (9, 325392)]
+single rows: [(0, 0, 0, 0, 0, 0, 0, 1, 0, -1), (0, 0, 0, 0, 0, 1, 0, 0, -1, 0), (0, 1, 0, 0, -1, 0, 0, 0, 0, 0), (1, 0, -1, 0, 0, 0, 0, 0, 0, 0)]
+((0, 1, 2, 0, 2), (0, 1, 2, 0, 2)) [(1, 24), (2, 432), (3, 6732), (4, 58284), (5, 293904), (6, 971244), (7, 1745832), (8, 1120140)]
+single rows: [(0, 0, 0, 0, 0, 0, 0, 1, 0, -1), (0, 0, 0, 0, 0, 1, 0, 0, -1, 0), (0, 0, 1, 0, -1, 0, 0, 0, 0, 0), (1, 0, 0, -1, 0, 0, 0, 0, 0, 0)]

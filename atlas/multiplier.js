@@ -44,7 +44,7 @@ const Multiplier = (() => {
     return {id:"multiplier-junctions",special:"multiplier",name:"Multiplying rows",group:"Four shapes",
       doc:"research/searches/multiplier-junctions.md",kinds:[0,1,2,3],
       faces:["0011","0111","1011","1111"].map(s=>shape([...s].map(Number))),
-      details:"Four-way junctions have different frequencies in different rows. Short diagonals replace all other junctions. This arrangement has no translation symmetry. Using only the green hexagon in the terracotta palette gives a square repeat."};
+      details:"The row rule specializes Kari’s Wang tile multipliers (Proposition 2). Four-way junctions have different frequencies in different rows. Short diagonals replace all other junctions. This arrangement has no translation symmetry. Using only the green hexagon in the terracotta palette gives a square repeat."};
   }
   function draw(g,w,h,zoom,pan,mode,row=null,uniform=false) {
     const unit=Math.max(w/56,h/14)*zoom;

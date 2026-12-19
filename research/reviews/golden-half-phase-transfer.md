@@ -1,0 +1,9 @@
+# Independent review of the half-phase golden transfer
+
+18 December 2026. **Verdict: valid for the specified 65-by-65 window and deterministic directed hexagon pose per crossing symbol.**
+
+The [search](../searches/golden-half-phase-transfer.md) changes the lift h to frac(−α i y_j+1/2). I computed −α i y_j=α i(j+p_j)−ij, so after shifting the lifted floor is floor(α i(j+p_j)+1/2). If t=α i(j+p_j), then floor(t+1/2)=floor((floor(2t)+1)/2) including for negative t. Differences remove the added half. The bounds used in the original construction still hold because h is in [0,1), and the divergence calculation cancels its mixed differences. The carry is unchanged. The two reported diagonal edges have respective first-site differences b−a of 1 and 0, so mixing the carry transition of the first with the stripe pair of the second fails the first local equation.
+
+I checked the transfer against the [previous independent audit](golden-hexagon-transfer-independent.md). Half-phase replaces only the symbol function, while full-edge length classes, the ordered corner triples, the twelve adjacency-preserving congruence maps and the two periodic escapes use the same semantics. Equality of opposite lengths and the complementary triple angles, or the half-turn alternating-row matches, suffice for the same flat torus argument. The four roots exist in the replay. Other symbols remain free and may be used for a singleton escape because their necessary data hold in the putative geometric realization regardless of the unconstrained congruence choices.
+
+The exact command in the search returned 35 symbols, 563 angle equations, 11 length classes and nullity 14. The constant and strip leaves were (5,4), (22,14), (10,12), (79,41), in table order, with all 187 leaves terminated. No repairs were needed. Context-dependent poses and seam-crossing coverings remain outside the test.

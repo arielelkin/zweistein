@@ -220,6 +220,11 @@
   function route() {
     const raw = location.hash.slice(1) || (location.pathname.endsWith("/zweistein-results.html") ? "results" : "overview");
     const q = new URLSearchParams(raw);
+    const archive = new Map([["gold","golden-stripe-hexagons"],["junctions","multiplier-junctions"]]);
+    if (archive.has(q.get("results"))) {
+      location.replace("#tiling="+archive.get(q.get("results")));
+      return;
+    }
     const page = q.has("results") ? "results" : q.has("experiments") ? "experiments" :
       q.has("tiling") || bySlug.has(raw) ? "verified" : "overview";
     const entering = $(page).hidden;
@@ -253,6 +258,7 @@
 (() => {
   const papers=JSON.parse($("documents").textContent);
   const base="https://github.com/arielelkin/zweistein/blob/main/";
+  const saved=url=>url.startsWith(base)&&Object.hasOwn(papers,url.slice(base.length).split("#")[0]);
   let download, current;
   const stack=[];
   const dialog=$("paper");
@@ -275,7 +281,7 @@
       try {target=new URL(m[2],base+path)} catch {continue}
       if(target.protocol!=="https:") continue;
       const a=document.createElement("a");
-      a.href=target.href;a.textContent=m[1];a.target="_blank";a.rel="noopener";
+      a.href=target.href;a.textContent=m[1]+(saved(a.href)?"":" ↗");a.target="_blank";a.rel="noopener";
       text.append(raw.slice(start,m.index),a);
       start=m.index+m[0].length;
     }
@@ -287,8 +293,7 @@
   document.addEventListener("click",event=>{
     const a=event.target.closest("a");
     if(!a || event.defaultPrevented || a.id==="paper-url" || event.ctrlKey || event.metaKey ||
-        event.altKey || event.shiftKey || !a.href.startsWith(base)) return;
-    if(!Object.hasOwn(papers,a.href.slice(base.length).split("#")[0])) return;
+        event.altKey || event.shiftKey || !saved(a.href)) return;
     event.preventDefault();
     if(dialog.open) stack.push([current,dialog.scrollTop]);
     else stack.length=0;

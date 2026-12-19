@@ -99,6 +99,20 @@
       segment.setAttribute("stroke-linecap","round");
       svg.append(segment);
     }
+    if (patch.endpointAngles) {
+      patch.endpointAngles.forEach((value,i)=>{
+        const [x,y]=patch.joint[i], mark=document.createElementNS(svgNS,"circle");
+        mark.setAttribute("cx",x);mark.setAttribute("cy",-y);mark.setAttribute("r",.105);
+        mark.setAttribute("fill",value===135?"#175644":"#af1434");svg.append(mark);
+        const text=document.createElementNS(svgNS,"text");
+        text.setAttribute("x",x+(i?.15:.42));text.setAttribute("y",-y-(i?.58:.24));
+        text.setAttribute("font-size",.46);text.setAttribute("font-weight","bold");
+        text.setAttribute("fill",value===135?"#175644":"#af1434");
+        text.setAttribute("stroke","#fffdf5");text.setAttribute("stroke-width",.095);
+        text.setAttribute("paint-order","stroke");
+        text.textContent=(value===135?135:value.toFixed(1))+"°";svg.append(text);
+      });
+    }
     if (patch.conflict) {
       for (const face of svg.children) face.setAttribute("fill-opacity", ".68");
       const dot = document.createElementNS(svgNS,"circle");
@@ -195,6 +209,10 @@
       element("time", fmt.format(new Date(record.date))), element("span", record.mechanism));
     get("summary").textContent = record.summary;
     get("outcome").textContent = record.outcome;
+    if(record.id==="y-pentagons"){
+      const prior=anchor("https://arxiv.org/pdf/1708.00274#page=2","Rao’s analysis of one pentagon (§2) ↗");
+      get("outcome").append(" ",prior," distinguishes full and partial contacts. For this pair, the project follows both ends of a short side to rule out either neighbor.");
+    }
     const facts = [];
     for (const [label, key] of [["Depth", "depth"], ["Diversity", "diversity"], ["Symmetry", "symmetry"]]) {
       if (record[key]) facts.push(element("dt", label), element("dd", record[key]));

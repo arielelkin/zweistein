@@ -1,0 +1,17 @@
+active [(0, Fraction(1, 1), 0, -1, 0, Fraction(1, 1), 0, 0, 0, 0), (0, 0, 0, 0, Fraction(1, 1), 0, Fraction(1, 1), 0, -1, 0)]
+generic dimension 2 polynomials 112 interior breakpoints 13
+00 ((0, 7), (2, 9)) ('unsat', 1, '')
+active [(Fraction(1, 1), 0, 0, -1, 0, 0, Fraction(1, 1), 0, 0, 0), (0, Fraction(1, 1), 0, -1, 0, Fraction(1, 1), 0, 0, 0, 0), (Fraction(1, 1), 0, 0, 0, 0, 0, Fraction(1, 1), 0, -1, 0), (0, Fraction(1, 1), 0, 0, 0, Fraction(1, 1), 0, 0, -1, 0)]
+generic dimension 1 polynomials 5 interior breakpoints 1
+active [(0, Fraction(1, 1), 0, -1, 0, Fraction(1, 1), 0, 0, 0, 0), (Fraction(1, 1), 0, 0, 0, 0, 0, Fraction(1, 1), 0, -1, 0)]
+generic dimension 2 polynomials 24 interior breakpoints 1
+active [(Fraction(1, 1), 0, 0, -1, 0, 0, Fraction(1, 1), 0, 0, 0), (0, Fraction(1, 1), 0, 0, 0, Fraction(1, 1), 0, 0, -1, 0)]
+generic dimension 2 polynomials 24 interior breakpoints 1
+00 ((2, 9), (4, 7)) ('unsat', 3, '')
+active [(Fraction(1, 1), 0, 0, -1, 0, Fraction(1, 1), 0, 0, 0, 0), (0, 0, Fraction(1, 1), 0, 0, 0, -1, 0, Fraction(1, 1), 0)]
+generic dimension 2 polynomials 135 interior breakpoints 60
+active [(0, 0, 0, 1, 0, 0, Fraction(-1, 1), 0, 0, 0), (Fraction(1, 1), 0, 0, -1, 0, Fraction(1, 1), 0, 0, 0, 0), (0, Fraction(2, 1), 0, -1, 0, 0, 0, 0, 0, 0), (Fraction(2, 1), 0, Fraction(-1, 1), 0, 0, 0, 0, 0, Fraction(-1, 1), 0)]
+generic dimension 0 polynomials 2 interior breakpoints 2
+feasible t 0.7974733888824040? minpoly x^6 - 5*x^4 + 3*x^2 - 1/7
+normalized lengths (1, 0.574907923531073?, 0.914960718853970?, 1.149815847062145?, 0.817936226384979?, 0.149815847062145?, 1.149815847062145?, 0.574907923531073?, 1.085039281146030?, 0.817936226384979?)
+01 ((1, 7), (4, 9)) ('sat', 1, '')

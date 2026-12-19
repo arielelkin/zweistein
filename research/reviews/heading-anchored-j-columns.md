@@ -1,0 +1,9 @@
+# Variable j sums and a hand change
+
+18 December 2026. **Valid** under the listed dependencies of [anchored j columns](../lemmas/heading-anchored-j-columns.md). I checked the conditional claim assuming agreement of the j sums, allowing arbitrary row hands subject to at least one switch.
+
+Horizontal shifts by whole pairs preserve all hands, the chosen switch and all alignments, so taking an orbit limit cannot remove the required switch. It could remove all anchors or all mixed pairs, but in either case the cited fixed rules already give periods. With an anchor and a mixed pair the two distinct J values yield the claimed tangential direction for the change by subtraction. A single opposite-hand seam witnesses every such value because of the column transport assumption. Conversely, when the j change has nonzero tangent component and the i midpoint is fixed, projecting the two bank displacements on k gives equality of the j sums even at a switch.
+
+For an equal-hand comparison the half-turn sends the initial upper frame to the final lower frame, yielding precisely the two unknown arcs at x and y'. The initial arc coefficient is supported on the closed side of the k line containing the models, since the two k midpoints and headings agree. Its nonzero portion off that line cannot cancel a chain supported on the other side. Thus the anchor fixes y' independently of nearby pairs, exactly what the transverse construction requires. For opposite hands that intermediate tile is unnecessary. When the caps coincide the sector replacement uses the chord midpoint and preserves all spoke geometries as in the mixed-pair audit, since both j pairs come from the same original comparison. A forced k preservation would already determine y' at each equal anchor.
+
+No repair required. This argument alone gives neither column transport at zero tangent projection nor the half-plane separation without a switch.

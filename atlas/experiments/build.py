@@ -619,6 +619,41 @@ def moving_chords():
                                                  dict(label="Sweep data",path=certificate)])
 
 
+def y_pentagons():
+    """t=2. The two flanking copies turn halfway around the long sides."""
+    p = [[0, 0], [2, 0], [3, 2], [2, 3], [0, 2]]
+    q = [[2, 3], [1, 4], [-1, 4], [-2, 3], [0, 2]]
+    turn = lambda tile, a, b: [[a-x, b-y] for x, y in tile]
+    base = [p, turn(p, 5, 2), turn(p, 2, 5)]
+    guest = turn(q, 4, 6)
+    patches = []
+    for title, extra, kind, angles, note in [
+        ("Two corners to fill", [], [], [135, 135],
+         "The orange pentagons leave 135° free at each end of the red side. Try each kind of side of length √2."),
+        ("Try another P", [turn(p, 5, 5)], [0], [108.435, 108.435],
+         "Both ends fall short. Each opening is about 26.6°, too narrow for any corner."),
+        ("Try Q", [guest], [1], [135, 71.565],
+         "One end fits. The other leaves about 63.4°, less than the smallest available angle of about 71.6°."),
+        ("Flip Q", [[[y, x] for x, y in guest]], [1], [71.565, 135],
+         "Reflection puts the same gap at the opposite end. All labels for noninteger angles are rounded.")
+    ]:
+        patch = display_patch(title, base+extra, [0, 0, 0]+kind,
+                              ["Pentagon P", "Pentagon Q"] if kind == [1] else ["Pentagon P"], note)
+        patch.update(joint=p[2:4], endpointAngles=angles, bounds=[[-1, 6], [-1, 6]])
+        patches.append(patch)
+    return dict(id="y-pentagons", name="A short side with no possible neighbor",
+                date="2026-10-15", mechanism="Directed contacts", status="retired", evidence="exact",
+                caption="Both ends need 135°. No side of the right length supplies both corners.",
+                summary="The Y pentagons at t = 2 share a short side length of √2. Following the contacts from a Q forces two P neighbors around a third P. Here is one placement with those required angles. Choose a tile to fill the opening along the red side.",
+                outcome="The proof shows that the red side must meet one whole side, even when partial contacts are allowed elsewhere. Two full sides would already be too long. Neither available kind fits. P alone also fails because its corners cannot fill a turn at every vertex. The family proof extends this obstruction to every rational t between (5 + 3√2)/7 and 1 + √2, excluding both endpoints.",
+                patches=patches, sources=[
+                    dict(label="Why the corners are forced", path="research/lemmas/pentagon-y-unrestricted-2026-10-15.md"),
+                    dict(label="Why the short side has one mate", path="research/lemmas/pentagon-y-one-breakpoint-bb-obstruction-2026-10-14.md"),
+                    dict(label="Parameter family", path="research/lemmas/y-pentagon-parameter-family-2026-10-15.md"),
+                    dict(label="Independent review", path="research/reviews/y-unrestricted-and-family-hostile-2026-10-15.md"),
+                    dict(label="Earlier work on pentagon contacts", path="research/literature/website-additions-2026-12-19.md")])
+
+
 def records():
     geometry = historical_patches()
     geometry.update(read("atlas/experiments/historical-geometry.json"))
@@ -629,7 +664,7 @@ def records():
         raise ValueError(f"Geometry has no experiment metadata: {sorted(geometry)}")
     for path in sorted((HERE / "catalog").glob("*.json")):
         result.extend(json.loads(path.read_text()))
-    result.extend([moving_chords(), equilateral_partners(), sliding_contact()])
+    result.extend([moving_chords(), equilateral_partners(), sliding_contact(), y_pentagons()])
     result.extend(a2_trials())
     result.extend(oblique_followup())
     result.extend([resonant_seam(), dimer_trial(), cairo_trial(), oblique_trial()])

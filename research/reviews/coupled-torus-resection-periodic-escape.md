@@ -1,0 +1,11 @@
+# Hostile review of the coupled torus resection
+
+18 December 2026. **Verdict valid** for [the stated dense, regular coding and geometric transfer](../lemmas/coupled-torus-resection-periodic-escape.md). Analytic review.
+
+I tested windows missing the origin, lift changes, rational approximants landing on a feasibility boundary and repeated chamber symbols. Restricting the initial phase to an open cube suffices since the chosen finite orbit avoids the cube walls. Each chamber and lift assignment gives a strict affine system. Elimination of one coordinate requires precisely all lower bounds strictly below all upper bounds, including the vacuous one-sided case. The bounded parameter box can be chosen rational. Preserving zero signs keeps the same feasibility table even on a proper rational flat. A common denominator gives a finite action, and a finite union of translated proper walls cannot exhaust the torus. Feasibility at the original parameters gives an open set, so density supplies an actual occurrence. For moving cuts the argument continues to use the same sign-chamber labels, with rational affine dependence jointly in phase and increments.
+
+The uniform bounded geometric window and period assumptions suffice to transfer the exact list of tiles meeting each cell as in the product proof. Even if a point is only on cell boundaries, a missing point or an interior overlap there transfers via any cell containing that point.
+
+For the coupled example the diagonal change of x−y is b−a, hence the same for its floor. At (0,−1) the y coordinate is 1.01−α and exceeds 1−α, then becomes .01. At (0,0) both coordinates are below the cut and both cross it at (1,1). The stated carry changes and strict failures of boundary hits follow. At (a,b)=(0,0) the carry cannot change, excluding the projected Cartesian product. The extra golden-stripe flux would force both limiting densities to satisfy the irrational quadratic by telescoping over squares, incompatible with either rational coordinate period. No assertion about a nonregular or nondense source follows.
+
+No defect or repair. A dense coding by itself gives periodic symbolic approximants, and the geometric hypotheses remain essential for the stated tiling conclusion.

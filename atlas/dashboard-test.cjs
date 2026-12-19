@@ -144,7 +144,7 @@ assert.equal(experiments.get("cairo-shared-connectors").status,"retired");
 
 assert(ids.includes("results") && ids.includes("nav-results"));
 const chapters=[...html.matchAll(/^    \["(\w+)","[^"]+","[^"]+","[^"]+",$/gm)].map(m=>m[1]);
-assert.deepEqual(chapters,["eight","period","rank","area","banks","gold","junctions","sphinx"]);
+assert.deepEqual(chapters,["pentagons","regular","hexagons","eight","period","rank","finite","sphinx"]);
 for(const [,path] of html.matchAll(/^      "((?:lemmas|searches)\/[^"]+\.md)", \w+\],?$/gm))
   assert(fs.existsSync("research/"+path), path);
 assert.equal([...verified.keys()].filter(k=>k.startsWith("oblique-lattice-")).length,85);
@@ -192,6 +192,119 @@ const exactJunctions=[
 assert.deepEqual(JSON.parse(JSON.stringify(Multiplier.record().faces)),exactJunctions);
 for(const [id,n] of [["obtuse-three-197",4],["obtuse-three-267",12],["obtuse-binary-six",6],
   ["multiplier-hexagon-alone",1]])assert.equal(verified.get(id).faces.length,n);
+for(const words of ["00101-0010111","00001-0001011"]){
+  const cell=verified.get("obtuse-binary-"+words);
+  assert.equal(cell.doc,"research/lemmas/obtuse-binary-closure.md");
+  assert.deepEqual(cell.faces.map(face=>face.length),[...Array(8).fill(5),...Array(8).fill(7)]);
+}
+for(const j of [2,3])for(const deformed of [false,true]){
+  const cell=verified.get((deformed?"golden-filler-deformed-":"golden-filler-")+j);
+  assert.equal(cell.doc,deformed?"research/reviews/golden-filler-deformation.md":"research/reviews/golden-filler-partial.md");
+  assert.deepEqual(cell.faces.map(face=>face.length),[7,7,5,5,5,5]);
+  const lengths=face=>face.map(([x,y],i)=>{
+    const [u,v]=face[(i+1)%face.length];
+    return Math.hypot(u-x,v-y);
+  });
+  const sides=lengths(cell.faces[2]);
+  const unit=Math.min(...sides);
+  assert.equal(new Set(sides.map(s=>(s/unit).toFixed(6))).size,deformed?3:1);
+  const target=(j===2?Math.sqrt(5):2)+(deformed?0.001:0);
+  assert(Math.abs(Math.max(...lengths(cell.faces[0]))/unit-target)<1e-8);
+}
+{
+  const cell=verified.get("golden-filler-short-side-3");
+  assert.equal(cell.doc,"research/searches/golden-filler-corona-extension.md");
+  assert.deepEqual(cell.faces.map(face=>face.length),[5,5,5,5,7,7]);
+  const face=cell.faces[4];
+  const sides=face.map(([x,y],i)=>Math.hypot(x-face[(i+1)%7][0],y-face[(i+1)%7][1]));
+  assert.equal(sides[4],Math.min(...sides));
+  assert.equal((100*sides[4]/Math.max(...sides)).toFixed(3),"0.085");
+}
+for(const [id,p,q] of [[239,8,2],[906,8,2],[575,4,12],[759,16,4],[46,10,2],[49,5,1]]){
+  const cell=verified.get("cairo-ring-"+id);
+  assert.equal(cell.doc,"research/lemmas/cairo-ring.md");
+  assert.deepEqual(cell.faces.map(face=>face.length),Array(p+q).fill(5));
+  assert.deepEqual(cell.kinds.slice().sort(),[...Array(p).fill(0),...Array(q).fill(1)]);
+}
+// The chapter marks two right angles per tile. The two Cairo examples
+// have six T-junctions each, distributed differently across the hosts.
+for(const id of ["cairo-repeat-356-34-0","cairo-repeat-356-34-1","right-pentagon-isolated-angle",
+  "opposite-cut-overlapping-lengths","opposite-cut-singleton-wheel"]){
+  const {faces,kinds,basis:[u,v]}=verified.get(id);
+  faces.forEach((face,i)=>{
+    const right=[];
+    let hosts=0;
+    face.forEach(([x,y],j)=>{
+      const [a,b]=face[(j+1)%face.length], [c,d]=face[(j+face.length-1)%face.length];
+      if(Math.abs((a-x)*(c-x)+(b-y)*(d-y))<1e-8)right.push(j);
+      if(!id.startsWith("cairo"))return;
+      const cuts=new Set();
+      for(const [p,q] of faces.flat())for(let m=-2;m<=2;m++)for(let n=-2;n<=2;n++){
+        const dx=p+m*u[0]+n*v[0]-x, dy=q+m*u[1]+n*v[1]-y;
+        const t=(dx*(a-x)+dy*(b-y))/((a-x)**2+(b-y)**2);
+        if(t>1e-7&&t<1-1e-7&&Math.abs(dx*(b-y)-dy*(a-x))<1e-8)cuts.add(Math.round(t*1e6));
+      }
+      hosts+=cuts.size;
+    });
+    assert.equal(right.length,2,id);
+    if(face.length===6)assert.equal(right[1]-right[0],3);
+    if(id.startsWith("cairo"))assert.equal(hosts,id.endsWith("-0")?3*kinds[i]:1);
+  });
+}
+const cairoMaps=JSON.parse(fs.readFileSync("research/certificates/cairo-repeated-maps.json"));
+assert.equal(cairoMaps.length,14);
+for(const [pattern,flat,chamber,faces] of cairoMaps){
+  const cell=verified.get(`cairo-repeat-${pattern}-${flat}-${chamber}`);
+  assert.equal(cell.doc,"research/lemmas/cairo-repeated.md");
+  assert(cell.faces.every(f=>f.length===5));
+  const copies=cell.faces.length/faces.length;
+  assert(Number.isInteger(copies)&&copies>0);
+  for(const kind of [0,1]){
+    assert.equal(cell.kinds.filter(k=>k===kind).length,copies*faces.filter(f=>f.kind===kind).length);
+  }
+}
+for(const [name,kinds] of [["glide-strips",[0,0,1,1]],["crossed-annulus",[0,1,0,1]]]){
+  const cell=verified.get("right-pentagon-mixed-"+name);
+  assert.equal(cell.doc,"research/lemmas/three-angle-right-"+name+".md");
+  assert.deepEqual(cell.kinds,kinds);
+  assert.deepEqual(cell.faces.map(face=>face.length),[5,5,5,5]);
+}
+{
+  const cell=verified.get("right-pentagon-isolated-angle");
+  assert.equal(cell.doc,"research/searches/three-angle-right-isolated-corona.md");
+  assert.deepEqual(cell.kinds.slice().sort(),[0,0,0,0,0,0,1,1]);
+  cell.faces.forEach((face,i)=>{
+    const angles=face.map(([x,y],j)=>{
+      const [a,b]=face[(j+4)%5], [c,d]=face[(j+1)%5];
+      return Math.acos(((a-x)*(c-x)+(b-y)*(d-y))/(Math.hypot(a-x,b-y)*Math.hypot(c-x,d-y)));
+    });
+    const widest=angles.indexOf(Math.max(...angles));
+    const neighbors=[angles[(widest+4)%5],angles[(widest+1)%5]].sort((a,b)=>a-b);
+    assert(Math.abs(angles[widest]-6*Math.PI/7)<1e-8);
+    assert(Math.abs(neighbors[0]-Math.PI/2)<1e-8);
+    assert(Math.abs(neighbors[1]-(cell.kinds[i]?4*Math.PI/7:Math.PI/2))<1e-8);
+  });
+}
+{
+  const cell=verified.get("opposite-cut-overlapping-lengths");
+  assert.equal(cell.doc,"research/lemmas/opposite-cut-mixed-contact-filter.md");
+  assert.deepEqual(cell.kinds,[0,0,1,1]);
+  assert.deepEqual(cell.faces.map(face=>face.length),[6,6,6,6]);
+  const {pruning,witness}=JSON.parse(fs.readFileSync("research/certificates/opposite-cut-overlapping-lengths.json"));
+  assert.deepEqual(pruning,[[72,24],[48,0]]);
+  assert.equal(witness.coordinate_scale,1);
+  assert.deepEqual(witness.period_vectors,[[36,-20],[-13,15]]);
+}
+{
+  const cell=verified.get("opposite-cut-singleton-wheel");
+  assert.equal(cell.doc,"research/lemmas/opposite-cut-symbolic-hexagonal-reduction.md");
+  assert.deepEqual(cell.kinds,[1,1]);
+  assert.deepEqual(cell.faces.map(face=>face.length),[6,6]);
+  const {witness}=JSON.parse(fs.readFileSync("research/certificates/opposite-cut-singleton-wheel.json"));
+  assert.deepEqual(witness.period_vectors,[[3,-9],[14,-6]]);
+  const [first,second]=witness.placements;
+  assert.deepEqual(first.polygon.map(([x,y])=>[14-x,7-y]),second.polygon);
+}
 assert.equal(verified.get("regular-multiple").faces.length,
   JSON.parse(fs.readFileSync("research/certificates/regular-multiple.json")).drawing.faces.length);
 
@@ -214,13 +327,81 @@ for(const n of [3,6,9,12]){
 assert.equal(verified.get("sphinx-legal-star-periodic").faces.length,2);
 console.log("Dashboard geometry, sources, evidence, and cohort counts passed.");
 const audit=embedded("source-audit");
+assert.equal(audit.update,fs.readFileSync("research/literature/website-2026-12-19.md","utf8"));
+for(const name of ["Pentagons","Hexagons","Nine independent lengths"])
+  assert(audit.chapters[name].includes("19 December 2026"));
 assert.equal(audit.raw,fs.readFileSync("research/literature/results-priority-2026-12-18.md","utf8"));
 for(const [,title] of html.matchAll(/^    \["\w+","([^"]+)","[^"]+","[^"]+",$/gm)){
   assert(audit.chapters[title]?.includes("<a href="),title);
   assert(!audit.chapters[title].includes("]("),title);
+  assert(!/\b(?:Keep|Retire) /.test(audit.chapters[title]),title);
 }
 
+assert(!html.includes("r-origin"));
+assert(audit.chapters.Pentagons.includes("three-angle-pentagon-finite-reduction.md"));
+assert(audit.chapters.Hexagons.includes("opposite-mark-mixed.md"));
+assert(html.indexOf('id="r-credit"')>html.indexOf('id="r-explain"'));
+for(const group of ["constructions","structural"])
+  assert.equal(audit[group],fs.readFileSync("research/literature/priority-"+group+"-2026-12-19.md","utf8"));
+const starWitness=embedded("star-witness");
+const seed=JSON.parse(fs.readFileSync("research/certificates/sphinx-periodic-approximants.json"));
+assert.deepEqual(starWitness,{stars:seed.stars,...seed.drawing});
+assert.equal(starWitness.stars.length,6);
+for(const {centered_polygons,vertex,order4_vertex} of starWitness.stars){
+  for(const [patch,[x,y]] of [[starWitness.periodic_patch,vertex],[starWitness.order4_sphinxes,order4_vertex]]){
+    for(const f of centered_polygons)
+      assert(patch.some(other=>JSON.stringify(other)===JSON.stringify(f.map(([a,b])=>[a+x,b+y]))));
+  }
+}
+const motif=embedded("length-motif");
+const original=JSON.parse(fs.readFileSync("research/certificates/unrestricted-obtuse-motifs.json")).drawings[0];
+assert.deepEqual(motif,{faces:original.faces,basis:original.basis});
+const geometry=vm.runInNewContext(fs.readFileSync("atlas/result-geometry.js","utf8")+";ResultGeometry");
+const side=(face,i)=>Math.hypot(...face[i].map((x,j)=>x-face[(i+1)%face.length][j]));
+const close=(a,b)=>assert(Math.abs(a-b)<1e-10,a+" ≠ "+b);
+const collapse=side(motif.faces[2],0);
+for(const t of [...Array.from({length:451},(_,i)=>i/1000),collapse]){
+  const {faces,basis}=geometry.change(motif,t,true);
+  close(faces.reduce((sum,f)=>sum+geometry.area(f),0),geometry.det(...basis));
+  close(side(faces[2],0),Math.abs(collapse-t));
+  if(t===.45)assert(geometry.det(...basis)<0);
+  faces.forEach((f,i)=>f.forEach((a,j)=>{
+    const [k,l]=original.partners[i][j];
+    const v=f[(j+1)%f.length], w=faces[k][l], b=faces[k][(l+1)%faces[k].length];
+    for(const d of [0,1])close(a[d]-v[d],b[d]-w[d]);
+    const shift=a.map((z,d)=>z-b[d]);
+    for(const u of basis){
+      const offset=geometry.det(u,shift)/geometry.det(...basis);
+      close(offset,Math.round(offset));
+    }
+  }));
+}
+for(let j=1;j<=35;j++){
+  const t=j/1000,d=t*Math.sqrt(5)/2,k=t*Math.sqrt(7)/10,e=t*Math.sqrt(11)/10;
+  const {faces}=geometry.change(motif,t,false);
+  const increments=[Math.sqrt(3)*d+k+e,0,2*Math.sin(Math.PI/12)*k,e,d+k,0,-d];
+  for(const idx of [2,3]){
+    const f=faces[idx],h=motif.faces[idx];
+    f.forEach((v,i)=>{
+      const factor=1+increments[i]/side(h,i);
+      for(const axis of [0,1])close(f[(i+1)%7][axis]-v[axis],factor*(h[(i+1)%7][axis]-h[i][axis]));
+    });
+  }
+  close(side(faces[0],0)-side(faces[2],6),d);
+  assert.equal(new Set([faces[0],faces[2]].flatMap(f=>f.map((_,i)=>side(f,i).toFixed(8)))).size,10);
+}
 const papers=embedded("documents");
+assert.equal(papers["research-protocol.md"],fs.readFileSync("research-protocol.md","utf8"));
+for(const name of ["structural","constructions"])
+  assert.equal(papers["research/literature/priority-"+name+"-2026-12-19.md"],audit[name]);
+assert(html.includes('id="paper-note"'));
+assert(html.includes("#tiling=obtuse-binary-00001-0001011&cell=1"));
+for(const name of ["lemmas/golden-filler-partial","reviews/golden-filler-realization",
+  "reviews/opposite-cut-mixed-contact-filter","reviews/opposite-cut-symbolic-hexagonal-reduction",
+  "reviews/obtuse-binary-closure","reviews/zero-perimeter-revised"]){
+  const filename="research/"+name+".md";
+  assert.equal(papers[filename],fs.readFileSync(filename,"utf8"),filename);
+}
 for(const [,path] of html.matchAll(/^      "((?:lemmas|searches)\/[^"]+\.md)", \w+\],?$/gm))
   assert.equal(papers["research/"+path], fs.readFileSync("research/"+path,"utf8"));
 for(const path of ["lemmas/obtuse-three-final.md","lemmas/obtuse-four.md","lemmas/sphinx-periodic-approximants.md",
@@ -288,9 +469,10 @@ assert.equal(papers["research/literature/2026-12-18-one-period-priority.md"],
   fs.readFileSync("research/literature/2026-12-18-one-period-priority.md","utf8"));
 
 for(const doc of ["lemmas/eight-length-rank.md","lemmas/block-sign-variation.md",
+  "lemmas/length-rank-demonstration.md","reviews/length-rank-demonstration.md",
   "reviews/block-sign-and-eight-independent.md","lemmas/periodic-area-pencil.md"])
   assert.equal(papers["research/"+doc],fs.readFileSync("research/"+doc,"utf8"));
-assert(audit.chapters["Nine independent lengths"].includes("eight-length-rank.md"));
+assert(audit.chapters["Nine independent lengths"].includes("zero-perimeter-perturbation.md"));
 assert(!html.includes("Here the missing step is existence."));
 
 for(const path of [data.q6.review, "research/discovery/smith-refinement-2026-12-01.md",
@@ -307,3 +489,61 @@ assert.equal(turn.joint.length,2);
 const midpointSum=turn.joint[0].map((x,i)=>x+turn.joint[1][i]);
 for(const [x,y] of turn.faces[0])
   assert(turn.faces[1].some(([u,v])=>x+u===midpointSum[0]&&y+v===midpointSum[1]));
+
+assert.equal(audit.additions,fs.readFileSync("research/literature/website-additions-2026-12-19.md","utf8"));
+assert.equal(audit.additions,papers["research/literature/website-additions-2026-12-19.md"]);
+for(const name of ["reviews/opposite-mark-involutions","reviews/fixed-cardinality","reviews/rank-regular-independent",
+  "reviews/regular-heptagons-independent","reviews/finite-tileability-relations","reviews/hexagon-six-four-double-pair-hostile-2026-10-15",
+  "reviews/hexagon-five-unequal-adjacent-hostile-2026-10-15","reviews/y-unrestricted-and-family-hostile-2026-10-15"]){
+  const filename="research/"+name+".md";
+  assert.equal(papers[filename],fs.readFileSync(filename,"utf8"));
+}
+function interior(f,j){
+  const ray=k=>f[(k+f.length)%f.length].map((x,i)=>x-f[j][i]);
+  const a=ray(j-1),b=ray(j+1);
+  return Math.acos((a[0]*b[0]+a[1]*b[1])/(Math.hypot(...a)*Math.hypot(...b)))*180/Math.PI;
+}
+for(const [id,n,angles,units,equal] of [
+  ["regular-multiple",4,[126,144,144,126,120,120,120],[0,1,2],[3,6]],
+  ["regular-heptagon-partner-abbccbc",8,[144,124,124,128,128,124,128],[0,2,4,6],[1,3]]
+]){
+  const {faces}=verified.get(id),h=faces.find(f=>f.length===7);
+  assert.equal(faces.length,n);
+  assert.deepEqual(h.map((_,j)=>Math.round(interior(h,j))),angles);
+  assert.deepEqual(h.flatMap((_,j)=>Math.abs(side(h,j)-side(faces[0],0))<1e-6?[j]:[]),units);
+  assert(Math.abs(side(h,equal[0])-side(h,equal[1]))<1e-6);
+}
+for(const [id,counts] of [["resonant-honeycomb",[6,3]],["hexagon-weave-32",[5,5]]]){
+  const {faces,kinds}=verified.get(id);
+  const lengths=counts.map((_,i)=>{
+    const f=faces[kinds.indexOf(i)];
+    return new Set(f.map((_,j)=>side(f,j).toFixed(6)));
+  });
+  assert.deepEqual(lengths.map(s=>s.size),counts);
+  assert.equal([...lengths[0]].filter(x=>lengths[1].has(x)).length,id==="resonant-honeycomb"?3:4);
+}
+// The actual split is 19/42 measured from vertex 2 of face 0.
+{
+  const {faces,basis:[u,v]}=verified.get("sphinx-sliding-slot"),[a,b]=faces[0].slice(2,4);
+  for(const [i,j,k] of [[1,0,1],[2,4,0]])for(const d of [0,1])
+    assert(Math.abs(faces[i][j][d]-u[d]+k*v[d]-a[d]-(b[d]-a[d])*19/42)<1e-8);
+}
+const yPair=experiments.get("y-pentagons");
+assert.equal(yPair.patches.length,4);
+for(const [i,p] of yPair.patches.entries()){
+  const [host,right,left,guest]=p.faces;
+  assert.deepEqual(host,[[0,0],[2,0],[3,2],[2,3],[0,2]]);
+  close(side(host,2),Math.SQRT2);
+  assert.deepEqual(p.joint,host.slice(2,4));
+  for(const [j,neighbor,k] of [[0,right,1],[1,left,4]]){
+    const target=p.joint[j];
+    assert.deepEqual(neighbor[k],target);
+    close(interior(host,j+2)+interior(neighbor,k)+135,360);
+    if(i){
+      const idx=guest.findIndex(([x,y])=>x===target[0]&&y===target[1]);
+      assert(idx>=0);
+      assert(Math.abs(interior(guest,idx)-p.endpointAngles[j])<.001);
+    }
+  }
+  if(i)assert(p.endpointAngles.some(v=>v<135));
+}

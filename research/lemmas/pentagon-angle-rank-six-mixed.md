@@ -1,0 +1,13 @@
+# Four mixed support rows at angular rank six
+
+18 December 2026. **Internal conditional observation for restart, unreviewed.**
+
+Use the [rank-seven notation](pentagon-angle-rank-seven.md). At angle rank six the rational space H has dimension five. The minimum support perturbation then gives at most four rows. Suppose a chosen minimum support has four rows, all mixed. Then its weights, in decreasing order, must be 1, 1, 1/2, 1/2 and the two normalized species counts are a=b=1.
+
+Indeed all four weights are at most b and sum to three, so b≥3/4. If b<1, any pair of distinct rows has weight sum at least 3−2b>a. No indexed label can belong to two rows. Each row has a P label, and this label must occur at least twice there since the weight is below a. Thus each weight is at most a/2 and the sum is at most 2a≤5/2, impossible.
+
+Now a=b=1. If no label appears in distinct rows, each weight is the reciprocal of the common positive multiplicity on that row. At least two weights are one to reach total three. Exactly two must be one since all four are positive. Thus the remaining two are 1/2. If a label appears in two rows, their sum of weights is at most one, so the other two weights are one. Of the two remaining weights summing to one, any weight exceeding 1/2 requires each of its labels to be shared with the smaller weight once. The smaller weight must have some additional label since duplicate rows violate minimality. An extra label would make this smaller weight a reciprocal integer. But all shared labels already have total angle mass two on the larger row and the smaller row contains them all, leaving no angle for any extra label. Thus both weights are 1/2 again.
+
+The unit rows each use distinct labels, once each, disjointly from all other rows. The remaining labels each occur twice among the two half-weight rows. They partition into X appearing only on the first, Y only on the second, Z appearing once on each. X and Y have the same angle sum and are both nonempty by positivity and minimality. There are at most four remaining labels since each unit row needs at least three. In the absence of a formal straight fan, Z is nonempty since otherwise X sums to one. Up to exchanging X,Y, only the triples of sizes (1,1,1), (1,1,2), (1,2,1) then remain. Thus either two indexed angles agree or one is the sum of two others.
+
+This observation concerns only a selected minimum support, with all four rows mixed and with no fan for the last size list. At rank six additional possible star equations must still be bounded or determined from H. Pure rows, the geometric matching argument and any periodic outcome remain open.

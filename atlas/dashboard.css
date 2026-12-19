@@ -197,8 +197,8 @@ a {color: var(--forest); text-underline-offset: .21em}
 #early-count {vertical-align:middle; accent-color:var(--forest); width:clamp(140px,30vw,340px)}
 #early-size {display:inline-block; text-align:right; width:3ch}
 .finding {display:flex;align-items:center;gap:22px;padding:20px 24px;background:#e4ecdf;text-decoration:none;margin-bottom:32px}
-.finding strong {margin-left:auto;white-space:nowrap}
-.finding:hover strong {text-decoration:underline}
+.finding .label {flex:0 0 145px}
+.finding a {display:inline-block;margin-top:4px}
 #notebook {margin:0 0 24px}
 #notebook summary {color:var(--forest);font-weight:bold;cursor:pointer;padding:12px 0;border-top:1px solid var(--faint)}
 #notebook details summary {font-weight:normal}
@@ -212,7 +212,7 @@ a {color: var(--forest); text-underline-offset: .21em}
 #selection strong {font-size:15px}
 @media(max-width:700px){
   .finding {align-items:start;gap:8px;flex-direction:column;padding:17px;margin-bottom:20px}
-  .finding strong {margin:0;font-size:14px}
+  .finding .label {flex:auto}
   #browse-tiles {display:inline;margin-left:auto}
   #verified .intro p {display:none}
   #selection {flex-wrap:wrap;gap:4px 10px}

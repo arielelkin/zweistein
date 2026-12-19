@@ -84,10 +84,178 @@ def main(output):
     catalogs = sorted((ROOT / "catalog").glob("*.json"))
     catalogs.append(ROOT.parent / "research/certificates/oblique-frontier-atlas.json")
     catalogs.append(ROOT.parent / "research/certificates/sphinx-sliding-slot-atlas.json")
+    glide = ROOT.parent / "research/certificates/three-angle-right-glide-strips-atlas.json"
+    annulus = ROOT.parent / "research/certificates/three-angle-right-crossed-annulus-atlas.json"
+    catalogs.extend((glide, annulus))
     catalogs.extend(ROOT.parent / "research/certificates" / name
                     for name in ("unit-projection-motif.json", "unit-projection-beta.json"))
+    binary = ROOT.parent / "research/certificates/obtuse-binary-closure-drawings.json"
+    filler = ROOT.parent / "research/certificates/golden-filler-cells.json"
+    deformed = ROOT.parent / "research/certificates/golden-filler-deformed.json"
+    short = ROOT.parent / "research/certificates/golden-filler-short-side-3.json"
+    cairo = ROOT.parent / "research/certificates/cairo-ring-drawings.json"
+    repeated = ROOT.parent / "research/certificates/cairo-repeated-drawings.json"
+    isolated = ROOT.parent / "research/certificates/three-angle-right-isolated-motif.json"
+    opposite = ROOT.parent / "research/certificates/opposite-cut-overlapping-lengths.json"
+    wheel = ROOT.parent / "research/certificates/opposite-cut-singleton-wheel.json"
+    catalogs.extend((binary, filler, deformed, short, cairo, repeated, isolated, opposite, wheel))
+    exhibits = {binary, filler, deformed, short, cairo, repeated, isolated, opposite, wheel, glide, annulus}
+    exhibit_docs = set()
+    repeated_notes = {
+        "232-1-0": "Each A has two T-junctions on its sides. Half the B tiles have one each.",
+        "232-1-1": "Only B has T-junctions on its sides. Half the B tiles have two each and the others have one.",
+        "236-11-0": "Each A has three T-junctions on its sides. Only two of the six B tiles have any.",
+        "455-0-0": "Each B has one T-junction on its sides. Compare 455-0-1, where A takes that role.",
+        "455-0-1": "Each A has one T-junction on its sides. Compare 455-0-0, where B takes that role.",
+        "522-8-0": "Each A and half the B tiles have one T-junction apiece on their sides.",
+        "523-1-0": "All the T-junctions lie on the sides of A. Four A tiles have two each and four have one.",
+        "523-1-1": "Each B has two T-junctions on its sides. Four A tiles have one each.",
+        "356-34-0": "The two B tiles carry all six T-junctions on their sides, three apiece.",
+        "356-34-1": "Every tile has one T-junction on its sides. Compare 356-34-0, where B carries all six.",
+        "357-5-0": "All eight T-junctions lie on the sides of A. Two A tiles have two each, four have one and two have none.",
+        "357-10-0": "Both B tiles and six of the eight A tiles have one T-junction apiece on their sides.",
+        "357-10-2": "Each B has three T-junctions on its sides. Two A tiles have one each.",
+        "359-18-0": "This three-tile repeat contains two copies of A and one of B. Each has one T-junction on its sides.",
+    }
+    cairo_notes = {
+        "239": "This sample uses b = 1/2 in the lower interval of case 239. Compare case 906 to see the same ten tiles change shape while keeping their neighbors.",
+        "906": "The ten tiles meet just as in case 239. Here b = (21√3 + 16)/97 changes the side lengths of both pentagons.",
+        "575": "Twelve of the sixteen pentagons in the repeat each have one such junction on a side.",
+        "759": "Eight of the twenty pentagons each have two such junctions on their sides.",
+        "46": "At b = 3/4, two pentagons in the repeat each have two such junctions and four others each have one.",
+        "49": "At b = 1/4, just two pentagons in the repeat carry all six such junctions, three apiece.",
+    }
     for path in catalogs:
-        for record in json.loads(path.read_text()):
+        raw = json.loads(path.read_text())
+        for record in ([raw] if isinstance(raw, dict) else raw):
+            if path in (opposite, wheel):
+                witness = record["witness"]
+                record = dict(
+                    id=witness["candidate"],
+                    basis=witness["period_vectors"],
+                    faces=[tile["polygon"] for tile in witness["placements"]],
+                    kinds=[tile["species"] for tile in witness["placements"]],
+                )
+            if path == wheel:
+                record.update(
+                    name="Opposite cuts · one hexagon",
+                    group="One hexagon",
+                    doc="research/lemmas/opposite-cut-symbolic-hexagonal-reduction.md",
+                    details=(
+                        "Find a vertical side of length 7, the longest side of the hexagon. "
+                        "A half-turn about its midpoint takes one tile to its neighbor. "
+                        "This pair repeats in both directions using only the second "
+                        "hexagon from the wheel test."
+                    ),
+                )
+            if path == opposite:
+                record.update(
+                    name="Opposite cuts · equal lengths",
+                    group="Two hexagons",
+                    doc="research/lemmas/opposite-cut-mixed-contact-filter.md",
+                    details=(
+                        "Both hexagons have horizontal, vertical and slanted sides of length 5. "
+                        "A slanted side could match a horizontal or vertical one by length alone. "
+                        "Checking the corners at both ends rules out all 24 such arrangements "
+                        "in the whole-edge test."
+                    ),
+                )
+            if path == isolated:
+                record.update(
+                    id="right-pentagon-isolated-angle",
+                    name="Right pentagons · two corner orders",
+                    group="Pentagons",
+                    doc="research/searches/three-angle-right-isolated-corona.md",
+                    details=(
+                        "Find the widest corner (6π/7) on each pentagon. On A it sits "
+                        "between the two right angles. On B its neighbors are a right "
+                        "angle and a 4π/7 angle. This eight-tile repeat works for the "
+                        "specific side lengths in the proof."
+                    ),
+                )
+            if path == repeated:
+                case = record["id"].removeprefix("cairo-repeat-")
+                record.update(
+                    name=f"Cairo · repeated arms {case}",
+                    group="Two pentagons",
+                    doc="research/lemmas/cairo-repeated.md",
+                    details=(
+                        "The four sides that touch right angles are the arms. "
+                        "Pentagon B has at least two arms of equal length. " + repeated_notes[case]
+                    ),
+                )
+            if path == cairo:
+                case = record["id"].split("-")[-1]
+                record.update(
+                    name=f"Cairo ring · case {case}",
+                    group="Two pentagons",
+                    doc="research/lemmas/cairo-ring.md",
+                    details=(
+                        "Both pentagons have two right angles and three 120° angles. "
+                        "Look for T-junctions where two right angles meet the interior "
+                        "of a side. " + cairo_notes[case]
+                    ),
+                )
+            if path == short:
+                record.update(
+                    name="Golden filler · tiny seventh side",
+                    group="Pentagon + heptagon",
+                    doc="research/searches/golden-filler-corona-extension.md",
+                    details=(
+                        "The heptagon can look like a hexagon. Its shortest side is "
+                        "only 0.085% of its longest. The close-up shows the two corners "
+                        "at the ends of that seventh side."
+                    ),
+                )
+            if path == filler:
+                length = {"golden-filler-2": "√5", "golden-filler-3": "2"}[record["id"]]
+                record.update(
+                    name=f"Golden filler · long side {length}",
+                    group="Regular pentagon pairs",
+                    doc="research/reviews/golden-filler-partial.md",
+                    details=(
+                        "Take a pentagon side as one unit. Look for the point where a "
+                        "pentagon corner meets the long side of a heptagon. "
+                        "The pentagon covers one unit of that side. A second heptagon "
+                        f"shares the remaining {'√5 − 1 units' if length == '√5' else 'unit'}."
+                    ),
+                )
+            if path == deformed:
+                length = {"golden-filler-deformed-2": "√5 + 0.001",
+                          "golden-filler-deformed-3": "2.001"}[record["id"]]
+                record.update(
+                    name=f"Deformed golden filler · {length}",
+                    group="Pentagon + heptagon",
+                    doc="research/reviews/golden-filler-deformation.md",
+                    details=(
+                        "The pentagon keeps all five angles at 108°, but its sides now "
+                        "have three lengths. The difference is too small to see at this scale. "
+                        "Take the shortest pentagon side as one unit. The longest heptagon "
+                        f"side measures {length} units, up by 0.001 from the original golden filler."
+                    ),
+                )
+            if path == binary:
+                pentagon, heptagon = record["words"]
+                minimum = (
+                    "Every tiling with these shapes has a smallest repeat of 16 tiles."
+                    if record["index"] == 45 else "A smaller repeat may exist."
+                )
+                long_sides = "one long side" if pentagon.count("1") == 1 else "two long sides"
+                record.update(
+                    id=f"obtuse-binary-{pentagon}-{heptagon}",
+                    name=f"Two lengths · {pentagon} / {heptagon}",
+                    group="Obtuse pentagons and heptagons",
+                    doc="research/lemmas/obtuse-binary-closure.md",
+                    details=(
+                        "Read around the pentagon first, then the heptagon. "
+                        "A 0 marks a short side and a 1 marks a long side. "
+                        f"In row {record['index']} the pentagon has {long_sides}."
+                        " This repeat works for the specific lengths and "
+                        f"angles in the proof. {minimum}"
+                    ),
+                )
+            if path in exhibits:
+                exhibit_docs.add(record["doc"].split("#")[0])
             ident = record["id"]
             if ident in ids or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", ident):
                 raise ValueError(f"{path}: invalid or duplicate ID {ident}")
@@ -116,7 +284,7 @@ def main(output):
         return f'<script id="{name}" type="application/json">{data}</script>'
 
     styles = "\n".join(map(read, ("style.css", "dashboard.css", "results.css", "experiments/style.css")))
-    scripts = "\n".join(map(read, ("fibonacci.js", "golden.js", "sphinx.js", "multiplier.js", "view.js", "experiments/view.js", "attribution.js", "results.js", "dashboard.js")))
+    scripts = "\n".join(map(read, ("fibonacci.js", "golden.js", "sphinx.js", "multiplier.js", "view.js", "experiments/view.js", "attribution.js", "result-geometry.js", "results.js", "dashboard.js")))
     # Carry the actual proof text even when the research branch is unpublished.
     documents = {e["doc"].split("#")[0] for e in entries}
     documents.update(src["path"].split("#")[0] for e in experiments for src in e["sources"])
@@ -130,15 +298,24 @@ def main(output):
         documents.update(re.findall(r"arielelkin/zweistein/blob/main/([\w./-]+\.md)", excerpt))
     documents.update(re.findall(r'"(research/[\w./-]+\.md)"', scripts))
     documents.add("research/lemmas/obtuse-three.md")
-    # Keep the entire first two layers of the rank argument accessible offline.
+    # Keep linked proof steps accessible offline.
     from posixpath import dirname, normpath
-    frontier = {"research/lemmas/eight-length-rank.md"}
-    for _ in range(2):
+    frontier = {"research/lemmas/" + name + ".md" for name in (
+        "eight-length-rank", "two-angle-pentagon-pairs", "three-angle-pentagon-finite-reduction",
+        "opposite-mark-mixed", "zero-perimeter-perturbation", "finite-tileability-relations",
+        "hexagon-six-distinct-unrestricted-periodic-escape-2026-10-15",
+        "pentagon-y-unrestricted-2026-10-15", "y-pentagon-parameter-family-2026-10-15")}
+    frontier.update(exhibit_docs)
+    visited = set()
+    while frontier:
+        documents.update(dashboard.source(path) for path in frontier)
+        visited.update(frontier)
         frontier = {normpath(dirname(path)+"/"+target)
                     for path in frontier
-                    for target in re.findall(r"\]\(([.\w/-]+\.md)", (ROOT.parent / path).read_text())}
-        documents.update(dashboard.source(path) for path in frontier)
+                    for target in re.findall(r"\]\(([.\w/-]+\.md)", (ROOT.parent / path).read_text())} - visited
     texts = {path: (ROOT.parent / path).read_text() for path in sorted(documents) if path.endswith(".md")}
+    motif = json.loads((ROOT.parent / "research/certificates/unrestricted-obtuse-motifs.json").read_text())["drawings"][0]
+    witness = json.loads((ROOT.parent / "research/certificates/sphinx-periodic-approximants.json").read_text())
     html = (
         read("header.html").replace("<!-- ATLAS_CSS -->", styles)
         + read("dashboard.html")
@@ -149,6 +326,8 @@ def main(output):
         + embedded("documents", texts)
         + embedded("snapshot", snapshot)
         + embedded("source-audit", audit)
+        + embedded("length-motif", {k: motif[k] for k in ("basis", "faces")})
+        + embedded("star-witness", dict(stars=witness["stars"], **witness["drawing"]))
         + "<script>\n" + scripts + "\n</script></body></html>"
     )
     output.parent.mkdir(parents=True, exist_ok=True)

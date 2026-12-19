@@ -1,0 +1,115 @@
+[
+  {
+    "id": "right-pentagon-mixed-crossed-annulus",
+    "name": "Right pentagons in a crossed annulus",
+    "group": "Pentagons",
+    "doc": "research/lemmas/three-angle-right-crossed-annulus.md",
+    "basis": [
+      [
+        -0.4375,
+        -3.0625
+      ],
+      [
+        5.140625,
+        -0.734375
+      ]
+    ],
+    "faces": [
+      [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          2.375,
+          0.0
+        ],
+        [
+          2.7775,
+          1.38
+        ],
+        [
+          0.4375,
+          2.0625
+        ],
+        [
+          0.0,
+          1.734375
+        ]
+      ],
+      [
+        [
+          2.34,
+          -1.6825
+        ],
+        [
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          2.375,
+          0.0
+        ],
+        [
+          2.703125,
+          -0.4375
+        ]
+      ],
+      [
+        [
+          2.860625,
+          1.665
+        ],
+        [
+          5.140625,
+          1.0
+        ],
+        [
+          5.140625,
+          -0.4375
+        ],
+        [
+          2.703125,
+          -0.4375
+        ],
+        [
+          2.375,
+          0.0
+        ]
+      ],
+      [
+        [
+          5.578125,
+          2.625
+        ],
+        [
+          3.140625,
+          2.625
+        ],
+        [
+          2.860625,
+          1.665
+        ],
+        [
+          5.140625,
+          1.0
+        ],
+        [
+          5.578125,
+          1.328125
+        ]
+      ]
+    ],
+    "kinds": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "details": "Two word-01022 species alternate within each glide strip. The crossed flank matches and the equal plain sides give a four-tile repeat."
+  }
+]

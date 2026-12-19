@@ -49,7 +49,7 @@ const GoldenStripes = (() => {
       id: "golden-stripe-hexagons", special: "golden", name: "Crossing golden stripes",
       doc: "research/searches/golden-stripe-hexagons.md",
       group: "Many hexagons", basis: null, kinds: [0,1], faces: [face(0,0),face(1,1)],
-      details: "Color groups hexagons by width plus height. The larger total marks crossings of two sequences with irrational frequency. This tiling has no translation symmetry. Other arrangements of the same shapes could repeat."
+      details: "The stripe arithmetic follows Kari, Labbé and Mostert (Theorem 8.1). Color groups hexagons by width plus height. The larger total marks crossings of two sequences with irrational frequency. This tiling has no translation symmetry. Other arrangements of the same shapes could repeat."
     };
   }
 

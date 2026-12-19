@@ -1,0 +1,15 @@
+# Five angular port profiles for the bounded continuous cases
+
+18 December 2026. **Exact local reconnaissance.** No proof of a periodic alternative or an untileability conclusion is claimed.
+
+The [equal-inventory reduction](../lemmas/three-angle-pentagon-bounded-banks.md) leaves eight continuous line entries with bounded banks. Their 14 unordered line-and-word-pair entries collapse to five angular port profiles when the color labels, each individual index cycle and its orientation, and the two species may be independently reindexed. Here a profile consists of the two cyclic words and the rows of the persistent full triple and half-fan. The only other persistent row is the doubled half-fan. The script canonicalizes exactly this data under the six angle-label permutations, the two word dihedral actions, and species exchange. The actual polygon closure equations must still be imposed on the respective geometric domains. Sharing a port profile does not make the domains identical.
+
+The second part generates candidate nonzero metric relations at a mandatory full triple. A directed slot is one of ten sides traversed in either direction. Starting at a directed slot, enumerate every bank continuation of at most the proven bank bound, at each join requiring its two incident corner labels to form the persistent half-fan. To oppose two lists require their last two angles to appear together in an allowed persistent full or half row, because the two native corners at the common endpoint share the bank ray. Compare their slot-count difference up to overall scale and sign. Discard nonzero equations with all coefficients of one sign because all native lengths are positive. Discard any pair with an earlier two-bank prefix equality already forced by the proposed equation itself, because a simultaneous endpoint splits the block. The test deliberately leaves other prefix inequalities, angle order of the far star, and all metric closure conditions for a stronger test.
+
+The final pass takes every ordered corner triple with repetitions from the ten indexed vertices, whose angular row is the mandatory full triple, and both hands independently at each vertex. It requires a surviving bank-list pair on each of the three internal rays. This necessary local test counts ordered configurations, without treating repetitions under rotation as independent geometric conclusions. Among its possible first-ray relations, the five profiles give 133, 790, 368, 425 and 461 distinct nonzero coefficient rows, respectively. All profiles also have some abstract first-star configurations relying solely on identity bank equalities. Thus this condition alone cannot exclude generic metrics. The [bounded-bank area test](../lemmas/three-angle-bank-area-test.md) provides a stronger analytic restriction without constructing any patches.
+
+The finite domains are generated from the exact companion inventory. The implementation uses Python standard-library exact integers and fractions, no solver, seed, or time limit. Replay:
+
+```sh
+mise exec -- conda run --no-capture-output -n arisearch python research/searches/three-angle-pentagon-bank-options.py
+```

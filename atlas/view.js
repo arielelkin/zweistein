@@ -57,7 +57,7 @@ function texture(id,style,minimum,thumb){
  if(textures.size>20)textures.delete(textures.keys().next().value);
  return result;
 }
-function draw(canvas,id,large=false,previewCell=false){const {g,w,h}=setup(canvas);if(!w||!h)return;
+function draw(canvas,id,large=false,previewCell=false,annotate=null,frame=null){const {g,w,h}=setup(canvas);if(!w||!h)return;
  const e=entries[id];
  if(e.special==="multiplier"){Multiplier.draw(g,w,h,large?zoom:2,large?pan:[0,0],large?mode:"clay");return}
  if(e.special==="sphinx"){Sphinx.draw(g,w,h,e.split,large?zoom:1,large?pan:[0,0],large?mode:"clay");return}
@@ -65,8 +65,10 @@ function draw(canvas,id,large=false,previewCell=false){const {g,w,h}=setup(canva
  const [[ux,uy],[vx,vy]]=e.basis;
  let s=(large?Math.min(w/4.5,h/2.8)*zoom:previewCell?Math.min(w/2.8,h/2.5):Math.min(w/2.1,h/1.2))/Math.sqrt(Math.abs(ux*vy-uy*vx));
  if(previewCell)s=Math.min(s,.88*w/(Math.abs(ux)+Math.abs(vx)),.88*h/(Math.abs(uy)+Math.abs(vy)));
- const ox=w/2-(ux+vx)*s/2+(large?pan[0]:0),oy=h/2+(uy+vy)*s/2+(large?pan[1]:0);
- if(previewCell||large&&zoom>=.5){
+ if(frame)s=Math.min(w,h)/frame.span;
+ const [cx,cy]=frame?frame.center:[(ux+vx)/2,(uy+vy)/2];
+ const ox=w/2-cx*s+(large?pan[0]:0),oy=h/2+cy*s+(large?pan[1]:0);
+ if(annotate||previewCell||large&&zoom>=.5){
   const col=colors(e,large?mode:"clay",floorColors),det=ux*vy-uy*vx;
   const lc=([x,y])=>[(x*vy-y*vx)/det,(ux*y-uy*x)/det];
   const corners=[[0,0],[0,h],[w,0],[w,h]].map(([x,y])=>lc([(x-ox)/s,(oy-y)/s]));
@@ -74,7 +76,9 @@ function draw(canvas,id,large=false,previewCell=false){const {g,w,h}=setup(canva
   g.lineJoin="round";g.strokeStyle=col.ink;g.lineWidth=Math.max(.65,Math.min(2,s*.021/Math.sqrt(e.faces.length)));
   e.faces.forEach((face,i)=>{const a=face.map(lc),ranges=[0,1].map(k=>[Math.ceil(limits[k][0]-Math.max(...a.map(p=>p[k]))),Math.floor(limits[k][1]-Math.min(...a.map(p=>p[k])))]);
    for(let m=ranges[0][0];m<=ranges[0][1];m++)for(let n=ranges[1][0];n<=ranges[1][1];n++){
-    g.fillStyle=col.at(i,m,n);path(g,face.map(([x,y])=>[ox+(x+m*ux+n*vx)*s,oy-(y+m*uy+n*vy)*s]));g.fill();g.stroke()
+    const points=face.map(([x,y])=>[ox+(x+m*ux+n*vx)*s,oy-(y+m*uy+n*vy)*s]);
+    g.fillStyle=col.at(i,m,n);path(g,points);g.fill();g.stroke();
+    if(annotate)annotate(g,points,i,m,n)
    }
   });
  }else{
@@ -86,6 +90,20 @@ function draw(canvas,id,large=false,previewCell=false){const {g,w,h}=setup(canva
  if(previewCell||large&&$("cell").checked){path(g,[[0,0],[ux,uy],[ux+vx,uy+vy],[vx,vy]].map(([x,y])=>[ox+x*s,oy-y*s]));g.strokeStyle="#fffbe8";g.lineWidth=5;g.stroke();g.strokeStyle="#182b28";g.lineWidth=2;g.setLineDash([6,4]);g.stroke();g.setLineDash([])}
 }
 function icon(c,p,col){const {g,w,h}=setup(c),xs=p.map(v=>v[0]),ys=p.map(v=>v[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),s=Math.min((w-10)/(x1-x0),(h-10)/(y1-y0));path(g,p.map(([x,y])=>[w/2+s*(x-(x1+x0)/2),h/2-s*(y-(y1+y0)/2)]));g.fillStyle=col;g.fill();g.lineWidth=1.6;g.strokeStyle="#21453d";g.stroke()}
+function shortSideDetail(face){
+ const figure=document.createElement("figure"),canvas=document.createElement("canvas"),label=document.createElement("figcaption");
+ label.textContent="Short side enlarged";
+ figure.append(canvas,label);
+ $("legend").append(figure);
+ const {g,w,h}=setup(canvas);
+ const [a,b]=face.slice(4,6);
+ const scale=.53*h/Math.hypot(a[0]-b[0],a[1]-b[1]);
+ const points=face.map(([x,y])=>[w/2+scale*(x-(a[0]+b[0])/2),h/2-scale*(y-(a[1]+b[1])/2)]);
+ path(g,points);
+ g.fillStyle=(schemes[mode]||schemes.clay)[1];g.fill();
+ g.lineWidth=1.6;g.strokeStyle=g.fillStyle="#21453d";g.stroke();
+ for(const [x,y] of points.slice(4,6)){g.beginPath();g.arc(x,y,3,0,2*Math.PI);g.fill()}
+}
 function render(){
  const e=entries[current],m=meta[current];$("name").textContent=e.name;$("family").textContent=m.label;$("info").textContent="Repeat cell: "+m.types.map(t=>t.count+" "+typeName(t.p.length)+(t.count===1?"":"s")+(m.types.length===2&&m.types[0].p.length===m.types[1].p.length?" "+(t===m.types[0]?"A":"B"):"")).join(" and ")+".";
  const golden=e.special==="golden";
@@ -104,6 +122,7 @@ function render(){
  $("selected-tiles").textContent=m.label+" · "+(e.special?e.name:e.faces.length+"-tile repeat");
  $("selected-source").href=$("proof").href;
  $("legend").replaceChildren();m.types.forEach((t,i)=>{let f=document.createElement("figure"),c=document.createElement("canvas"),l=document.createElement("figcaption");l.textContent=multi?cap(typeName(t.p.length))+" "+(i%2?"B":"A"):golden?"Span "+(19+i):cap(typeName(t.p.length))+(m.types.length>1&&m.types.every(u=>u.p.length===t.p.length)?" "+String.fromCharCode(65+i):"");f.append(c,l);$("legend").append(f);icon(c,t.p,((multi?Multiplier.colors[mode]:e.special==="fibonacci"?FibonacciVoronoi.colorsByShape[mode]:schemes[mode])||["#d7dcce","#b3beaf"])[i]||"#ccd5c4")});
+ if(e.id==="golden-filler-short-side-3")shortSideDetail(e.faces[4]);
  $("graph-controls").hidden=mode!=="graph";$("graph-result").textContent=mode==="graph"?(e.special?FibonacciVoronoi.colorsUsed(floorColors):colors(e,mode,floorColors).used)+" colors used. Tiles sharing an edge segment have different colors.":"";
  redraw();
 }

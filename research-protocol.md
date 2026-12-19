@@ -537,7 +537,12 @@ Use current literature to:
 * locate counterexamples to proposed lemmas;
 * determine whether a claimed advance is already known.
 
-Prefer primary sources for mathematical claims.
+Before assigning substantial work, the coordinator must record the
+closest known result and the exact remaining question in the existing
+literature record. Reuse earlier checks and search primary sources for
+gaps, including equivalent formulations and stronger theorems. If prior
+work settles the question, redirect the effort. Clio uses that same
+record to feature only contributions that go beyond the cited work.
 
 ### 13.1 Separation of roles
 
@@ -589,15 +594,38 @@ Mathematics comes before application integration. Until a candidate has passed t
 
 Do not build presentation software merely to leave visible evidence of activity.
 
-## 15. Visualization policy
+## 15. Website policy
 
-Assign a fresh Astra 6.3 Medium subagent specializing in mathematics
-education and visualization as the sole dashboard editor. Its role is
+Assign a fresh Astra 6.3 Medium subagent named Clio, specializing in
+mathematics education and visualization, as the sole website editor. Its role is
 exclusively visual communication. It collects results from the research
-agents, decides what merits inclusion and how to explain it, and checks
-the rendered dashboard. Researchers provide evidence, drawing geometry,
-status and limitations at handoff. Coordinate the editor’s work so all
-new verified plane tilings still enter the atlas in the same change.
+agents, decides what merits inclusion and how to explain it, and updates
+the website. Researchers provide evidence, drawing geometry, status and
+limitations at handoff.
+
+At the end of every research session, the website editor reviews the
+session’s verified results, tilings and informative experiments. Update
+the website whenever there is something worth sharing. Include every
+newly verified, previously uncatalogued plane tiling in the atlas in the
+same change. If nothing warrants a website update, record why in the
+handoff.
+
+For each featured finding, explain the question, why the answer matters,
+what was established and what remains open. Link the evidence and the
+closest published work. Make the main idea accessible to a curious reader
+and the precise claim easy for a specialist to check. Show the result in
+a tiling, making the successful construction or obstruction visible.
+Combine attribution and prior work below the demonstration. Exclude
+rediscoveries from Results.
+
+Before publishing, the coordinator assigns a fresh Astra 6.3 Medium,
+independent of the editor, to review the website diff and rendered pages
+for clarity and value to the intended audience. The reviewer checks
+mathematical scope, attribution, evidence links and whether the
+illustrations support the explanation. The editor addresses the findings.
+The reviewer verifies the fixes and the coordinator confirms the site
+checks pass. After deployment, verify the live pages and record what
+changed.
 
 Use visualization to expose mathematical structure and failure modes.
 
@@ -710,6 +738,20 @@ Before declaring success:
 A proof that survives only because the theorem statement was weakened is not a solution.
 
 ## 19. Stopping behavior
+
+When Ariel says **“wind down research,”** stop new research assignments.
+Have the crew finish or checkpoint active work, stop background jobs
+and update `discovery-log.md`. Have Clio update the website and atlas
+under §15. Assign a fresh Astra to audit the complete repository diff,
+including new files and unpushed commits, and a separate fresh Astra
+6.3 Medium to review the website diff and rendered pages. Address
+findings, verify the fixes and run the relevant checks.
+
+This instruction authorizes the coordinator to commit and push the
+reviewed project changes to `main` without further confirmation. Leave
+unrelated work untouched. Resolve blockers before pushing and report
+any that remain. Verify deployment and the live website, then summarize
+achievements, remaining gaps and restart instructions.
 
 Do not stop merely because:
 

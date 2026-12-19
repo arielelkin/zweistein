@@ -1,0 +1,4 @@
+01 ((1, 7), (4, 9)) [10, 5, 10, 13, 2, 10, 7, 10, 20, 2]
+isolated 01 periodic fixture sat
+00 ((0, 7), (2, 5)) [5, 10, 2, 12, 7, 5, 10, 2, 12, 7]
+crossed annulus 00 periodic fixture sat
