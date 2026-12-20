@@ -135,3 +135,21 @@ Suppose we could shift the entire tiling so that every tile landed exactly on an
 Our [independent geometric proof](https://zweistein.arivibes.com/#results=zweistein) covers a region where two lengths can vary independently. Bayly’s example lies inside it. The original Hat, with step lengths 1 and √3, lies outside it. Bayly has since [announced a hand proof](https://github.com/andrewbayly/aperiodic_convex_polygons/commit/7a24d7de5b2f8d5eaf55b8be5bfc354637f38df3) whose scope we haven’t verified. We claim no priority.
 
 Try it [with the outlines hidden](https://zweistein.arivibes.com/#explore&parents=0&zoom=0.65). Pick any heptagon and see if you can find its four pentagons. Then [reveal the groups](https://zweistein.arivibes.com/#explore&parents=1&zoom=0.65) to check your answer.
+
+## Postscript
+
+Throughout this account I’ve said *we*. I’d like to switch to *I* for a moment.
+
+I spent four months pursuing a mathematical question. Today I learnt the answer by reading a summary.
+
+I was disappointed to discover that Andrew Bayly had got there first. I’d like to think that what interested me was simply whether two convex polygons could force aperiodicity. But if I’m honest, part of the attraction was the possibility of accomplishing something very few other people could.
+
+Intellectual pursuits were supposed to be different. You could inherit wealth, buy status, outsource labour. But you couldn’t buy mathematical ingenuity. There was something deeply reassuring about that. Now you can rent an increasingly convincing substitute for it.
+
+What troubles me more, though, is something that would have been true even if Andrew’s paper didn’t exist.
+
+In the pursuit of maximum research productivity, I systematically removed myself from the experience of doing mathematics.
+
+I’d spent four months looking forward to the moment it would all fall into place. I wish I’d been there for it.
+
+*— Ariel*
