@@ -95,3 +95,15 @@
 #experiment-layers {display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 #experiment-layers button {padding:8px;border:1px solid #91a293;border-radius:4px;background:var(--paper)}
 #experiment-layers button[aria-pressed=true] {background:var(--forest);color:white}
+
+#experiment-guide {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 26px;padding:18px 0;border-block:1px solid var(--faint);margin:20px 0}
+#experiment-guide dt {font:13px/1.5 Arial,sans-serif}
+#experiment-guide dd {margin:8px 0 0;font-size:14px;line-height:1.45;color:#354f45;text-wrap:pretty}
+#experiments #experiment-gloss {margin:5px 0 8px;font-size:14px;color:#425b51}
+@media(max-width:900px){#experiment-guide {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}}
+@media(max-width:500px){
+  #experiment-guide {grid-template-columns:1fr}
+  #experiment-guide>div {display:grid;grid-template-columns:104px auto;gap:6px}
+  #experiment-guide dt {font-size:12px}
+  #experiment-guide dd {margin:0;font-size:13px}
+}

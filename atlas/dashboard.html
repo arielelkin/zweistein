@@ -1,10 +1,47 @@
 <div id="overview">
   <section class="lead">
     <div>
-      <div class="label">Open problem · Research snapshot</div>
-      <h1>Can two convex tiles force a tiling never to repeat?</h1>
-      <p>The question remains open. Can two convex shapes cover the plane without gaps or overlaps, yet never allow a repeating pattern? Flips are allowed. Either shape can be left out.</p>
-      <p><strong>One repeat rules a pair out.</strong> A patch of 161 tiles only shows that the pieces fit together. The same shapes can cover the plane by repeating a block of four.</p>
+      <div class="label">An independent geometric proof</div>
+      <h1>Why these tiles can never repeat</h1>
+      <p>Can two shapes cover the plane without gaps or overlaps, yet never make a repeating pattern?</p>
+      <p>The Hat does this alone. It’s <strong>concave</strong>, meaning it has at least one inward corner. A <strong>convex</strong> polygon has no inward corners. If a single convex polygon can tile the plane, it can also do so in a repeating pattern. So it takes at least two convex shapes to rule out every repeat.</p>
+      <p>We prove that two suffice across a range of side lengths in Andrew Bayly’s construction. <strong>In every tiling, each green heptagon (seven sides) must group with four orange pentagons (five sides).</strong> Even if you flip tiles or match only part of an edge, the groups still form.</p>
+      <p>Small clusters can recur. But no slide of the whole pattern by any distance would land every tile exactly on another.</p>
+      <div class="proof-links">
+        <a href="https://github.com/arielelkin/zweistein/blob/main/research/proofs/zweistein.md">Read the proof →</a>
+        <a href="#results=zweistein">Try other lengths →</a>
+      </div>
+    </div>
+    <div class="r-frame z-frame">
+      <canvas id="z-picture" role="img"></canvas>
+      <div id="z-controls"></div>
+      <output id="z-readout" aria-live="polite"></output>
+    </div>
+  </section>
+  <a class="infinite-preview" href="#explore&amp;zoom=0.6">
+    <canvas id="infinite-preview" aria-hidden="true"></canvas>
+    <span>Explore the infinite tiling <b aria-hidden="true">→</b></span>
+  </a>
+  <section class="finding">
+    <div class="contact-preview">
+      <div class="label">Reviewed results</div>
+      <a href="#results=contacts">
+        <span><canvas id="partial-preview" aria-label="Four corners miss the opposite joints"></canvas>Partial seam</span>
+        <span><canvas id="whole-preview" aria-label="Both joints line up after reflection"></canvas>Flip one side</span>
+      </a>
+    </div>
+    <div>
+      <h3><a href="#results=contacts">Can you avoid a T-shaped joint?</a></h3>
+      <p>For two convex polygons to rule out every repeat, at least one must have two equal sides, or every tiling must have a corner that lands partway along an edge. The pair at the top has both features. The seven-sided tile has four equal sides, and every five-piece group forces a T where it meets a neighbor.</p>
+      <p>The squares here use a different pair. Flip the lower square and the joints line up. <a href="#results=contacts">See when a T is unavoidable →</a></p>
+      <p><a href="#results=squares">Build a square from twelve pentagons →</a> &nbsp; <a href="#results">Explore all results →</a></p>
+    </div>
+  </section>
+  <section class="lead">
+    <div>
+      <h3>Why a large patch can fool us</h3>
+      <p>Can you spot a repeat among these 161 pieces? Even if you can’t, the same shapes can tile the plane by repeating a block of just four.</p>
+      <p><a href="#results=hat">Try another pair that works both ways →</a></p>
     </div>
     <div class="comparison">
       <a href="#experiments=regular-pentagon-deep-crown">
@@ -17,20 +54,12 @@
       </a>
     </div>
   </section>
-  <section class="finding">
-    <div class="label">Reviewed results · 18 December 2026</div>
-    <div>
-      <h3>How much can the corners tell us?</h3>
-      <p>Two convex pentagons need at least three different angles between them to have a chance of forcing aperiodicity. With just two, any pair that tiles also allows a repeat.</p>
-      <p><a href="#results=pentagons">Compare pentagons →</a> &nbsp; <a href="#results=hexagons">Compare hexagon tests →</a> &nbsp; <a href="#results=rank">Count independent lengths →</a></p>
-      <p><a href="#results=regular">Test a regular pentagon’s partner →</a> &nbsp; <a href="#results=finite">Why finitely many tests suffice →</a></p>
-    </div>
-  </section>
   <section class="results">
     <div class="section-head">
       <h2>Recent experiments</h2>
       <a href="#experiments">All experiments →</a>
     </div>
+    <p class="trial-intro">We tested many pairs of shapes. Finding even one way to make a repeating pattern ruled a pair out.</p>
     <div id="recent"></div>
   </section>
   <details id="notebook"><summary>Explore more diagrams and search data</summary>
@@ -166,7 +195,8 @@
     </details>
   </details>
   <footer>
-    The dashboard draws on saved experiments. A finite patch demonstrates only that the pictured tiles fit. The verified collection also includes single-shape tilings and controls.
-    <a href="https://github.com/arielelkin/zweistein/blob/main/research-problem.md">Read the problem ↗</a> · Teruhisa Sugimoto quotes the two-shape question on p. 1 of <a href="https://arxiv.org/pdf/2404.00534#page=1">Aperiodic sets of three types of convex polygons ↗</a>.
+    <a href="https://github.com/arielelkin/zweistein/blob/main/research-problem.md">Read the problem</a> ·
+    <a href="https://arxiv.org/abs/1708.00274">Michaël Rao’s classification of convex pentagons ↗</a> ·
+    <a href="https://arxiv.org/pdf/2404.00534#page=1">Teruhisa Sugimoto on the two-shape question ↗</a>
   </footer>
 </div>

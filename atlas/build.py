@@ -1,13 +1,13 @@
 """Audit edge contacts in the plane lift and prepare proper periodic graph colors."""
-import json, math, re, sys
+import hashlib, json, math, re, sys
 from pathlib import Path
 import numpy as np
 from itertools import product
 if __package__:
-    from . import dashboard
+    from . import dashboard, papers
     from .experiments.build import records
 else:
-    import dashboard
+    import dashboard, papers
     from experiments.build import records
 
 ROOT = Path(__file__).resolve().parent
@@ -80,10 +80,14 @@ def audited(e):
 
 def main(output):
     entries = []
-    ids = {"multiplier-junctions", "sphinx-substitution-plane", "sphinx-triangle-trapezoid-plane", "staggered-fibonacci-voronoi", "golden-stripe-hexagons"}
+    ids = {"switch-heptagon", "switch-hat", "multiplier-junctions", "sphinx-substitution-plane", "sphinx-triangle-trapezoid-plane", "staggered-fibonacci-voronoi", "golden-stripe-hexagons"}
     catalogs = sorted((ROOT / "catalog").glob("*.json"))
     catalogs.append(ROOT.parent / "research/certificates/oblique-frontier-atlas.json")
     catalogs.append(ROOT.parent / "research/certificates/sphinx-sliding-slot-atlas.json")
+    catalogs.append(ROOT.parent / "research/certificates/quarter-notch.json")
+    catalogs.append(ROOT.parent / "research/certificates/regular-needle.json")
+    hat = ROOT.parent / "research/certificates/switch-hat.json"
+    catalogs.append(hat)
     glide = ROOT.parent / "research/certificates/three-angle-right-glide-strips-atlas.json"
     annulus = ROOT.parent / "research/certificates/three-angle-right-crossed-annulus-atlas.json"
     catalogs.extend((glide, annulus))
@@ -127,6 +131,8 @@ def main(output):
     }
     for path in catalogs:
         raw = json.loads(path.read_text())
+        if path == hat:
+            raw = raw["repeat"]
         for record in ([raw] if isinstance(raw, dict) else raw):
             if path in (opposite, wheel):
                 witness = record["witness"]
@@ -283,14 +289,21 @@ def main(output):
                           allow_nan=False).replace("<", r"\u003c")
         return f'<script id="{name}" type="application/json">{data}</script>'
 
-    styles = "\n".join(map(read, ("style.css", "dashboard.css", "results.css", "experiments/style.css")))
-    scripts = "\n".join(map(read, ("fibonacci.js", "golden.js", "sphinx.js", "multiplier.js", "view.js", "experiments/view.js", "attribution.js", "result-geometry.js", "results.js", "dashboard.js")))
+    styles = "\n".join(map(read, ("style.css", "dashboard.css", "results.css", "explore.css", "experiments/style.css", "story.css")))
+    scripts = "\n".join(map(read, ("fibonacci.js", "golden.js", "sphinx.js", "multiplier.js", "hat.js", "view.js", "zweistein.js", "../research/searches/infinite-hat.js", "../research/searches/hat-colors.js", "explore.js", "experiments/view.js", "attribution.js", "result-geometry.js", "results.js", "story-geometry.js", "story.js", "dashboard.js")))
     # Carry the actual proof text even when the research branch is unpublished.
     documents = {e["doc"].split("#")[0] for e in entries}
     documents.update(src["path"].split("#")[0] for e in experiments for src in e["sources"])
-    documents.update(re.findall(r"arielelkin/zweistein/blob/main/([\w./-]+\.md)", scripts + read("dashboard.html")))
+    documents.update(re.findall(r"arielelkin/zweistein/blob/main/([\w./-]+\.md)", scripts + read("dashboard.html") + read("explore.html")))
     documents.update("research/" + path for path in re.findall(
-        r'"((?:lemmas|reviews|searches|literature)/[\w.-]+\.md)"', read("results.js")))
+        r'"((?:lemmas|reviews|searches|literature|proofs)/[\w.-]+\.md)"', read("results.js")))
+    # The search is a top-level article. Its relative research links use the
+    # same saved proof reader as the rest of the site.
+    story = papers.typeset(read("../writeup.md")).replace('href="https://zweistein.arivibes.com/#', 'href="#')
+    docs = re.findall(r'href="(?:https://github.com/arielelkin/zweistein/blob/main/)?([\w./-]+\.md)(?=[#"])', story)
+    documents.update(dashboard.source(path) for path in docs)
+    story_figures = {path: (ROOT.parent / dashboard.source(path)).read_text()
+                     for path in re.findall(r'src="(research/figures/trajectory-[\w-]+\.svg)"', story)}
     snapshot = dashboard.snapshot(ids)
     documents.add(snapshot["q6"]["review"])
     audit = dashboard.result_audit()
@@ -320,10 +333,21 @@ def main(output):
         read("header.html").replace("<!-- ATLAS_CSS -->", styles)
         + read("dashboard.html")
         + read("results.html")
+        + read("story.html")
+        + read("explore.html")
         + '<div id="experiments" hidden>' + read("experiments/body.html") + '</div>'
         + '<div id="verified" hidden>' + read("body.html") + '</div></main>'
+        + '<footer class="project-credit"><span>A project by <a href="https://arivibes.com/">Ariel Elkin</a> and his AI collaborators.</span></footer>'
         + embedded("data", entries) + embedded("experiments-data", experiments)
-        + embedded("documents", texts)
+        + embedded("paper-digests", {path: hashlib.sha256(text.encode()).hexdigest() for path, text in texts.items()})
+        + embedded("paper-pages", papers.render_all(texts))
+        + embedded("proof-figures", {path: (ROOT.parent / path).read_text()
+            for path in ["research/figures/multiplier-junctions.svg",
+                         *("research/figures/zweistein-" + name + ".svg"
+                           for name in ("parent", "contact", "coincidences", "window"))]})
+        + embedded("heptagon-window", json.loads((ROOT.parent / "research/certificates/heptagon-window.json").read_text()))
+        + embedded("hat-window", json.loads((ROOT.parent / "research/certificates/switch-drawing.json").read_text()))
+        + embedded("story-page", story) + embedded("story-figures", story_figures)
         + embedded("snapshot", snapshot)
         + embedded("source-audit", audit)
         + embedded("length-motif", {k: motif[k] for k in ("basis", "faces")})

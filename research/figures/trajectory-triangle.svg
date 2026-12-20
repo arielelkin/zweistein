@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 336" role="img" aria-labelledby="title desc">
+<title id="title">A half-turn pairs any triangle with a copy</title>
+<desc id="desc">The red point is the midpoint of the chosen side. A half-turn about it sends the orange triangle to the green triangle. The two form a parallelogram that repeats in two directions.</desc>
+<rect width="960" height="336" fill="#fffdf5"/>
+<g stroke-linejoin="round" stroke-linecap="round" font-family="Helvetica Neue,Arial,sans-serif" font-weight="600">
+<polygon points="29,202 239,202 71,76" fill="#df9f70" stroke="#21453d" stroke-width="2.6"/>
+<polyline points="239,202 71,76" fill="none" stroke="#9c2434" stroke-width="4"/>
+<circle cx="155" cy="139" r="7" fill="#9c2434" stroke="#fffdf5" stroke-width="2.4"/>
+<text x="155" y="303" text-anchor="middle" fill="#172e29" font-size="26">Choose a side</text>
+<polygon points="337,202 547,202 379,76" fill="#df9f70" stroke="#21453d" stroke-width="2.6"/>
+<polygon points="589,76 379,76 547,202" fill="#77a99a" stroke="#21453d" stroke-width="2.6"/>
+<polyline points="547,202 379,76" fill="none" stroke="#9c2434" stroke-width="4"/>
+<circle cx="463" cy="139" r="7" fill="#9c2434" stroke="#fffdf5" stroke-width="2.4"/>
+<path d="M423 159 A44.72 44.72 0 0 1 503 119" stroke="#21453d" stroke-width="3.5" fill="none"/>
+<polygon points="507,128 494,118 506,112" fill="#21453d" stroke="#21453d" stroke-width="1"/>
+<text x="463" y="303" text-anchor="middle" fill="#172e29" font-size="26">Turn a copy 180°</text>
+<clipPath id="window"><rect x="628" y="13" width="314" height="246" rx="8"/></clipPath>
+<g clip-path="url(#window)">
+<polygon points="659,202 449,202 617,328" fill="#dceee8" stroke="#849991" stroke-width="2"/>
+<polygon points="449,202 659,202 491,76" fill="#f7e6d5" stroke="#849991" stroke-width="2"/>
+<polygon points="701,76 491,76 659,202" fill="#dceee8" stroke="#849991" stroke-width="2"/>
+<polygon points="491,76 701,76 533,-50" fill="#f7e6d5" stroke="#849991" stroke-width="2"/>
+<polygon points="743,-50 533,-50 701,76" fill="#dceee8" stroke="#849991" stroke-width="2"/>
+<polygon points="617,328 827,328 659,202" fill="#f7e6d5" stroke="#849991" stroke-width="2"/>
+<polygon points="869,202 659,202 827,328" fill="#dceee8" stroke="#849991" stroke-width="2"/>
+<polygon points="701,76 911,76 743,-50" fill="#f7e6d5" stroke="#849991" stroke-width="2"/>
+<polygon points="953,-50 743,-50 911,76" fill="#dceee8" stroke="#849991" stroke-width="2"/>
+<polygon points="827,328 1037,328 869,202" fill="#f7e6d5" stroke="#849991" stroke-width="2"/>
+<polygon points="1079,202 869,202 1037,328" fill="#dceee8" stroke="#849991" stroke-width="2"/>
+<polygon points="869,202 1079,202 911,76" fill="#f7e6d5" stroke="#849991" stroke-width="2"/>
+<polygon points="1121,76 911,76 1079,202" fill="#dceee8" stroke="#849991" stroke-width="2"/>
+<polygon points="911,76 1121,76 953,-50" fill="#f7e6d5" stroke="#849991" stroke-width="2"/>
+<polygon points="659,202 869,202 701,76" fill="#df9f70" stroke="#21453d" stroke-width="2.6"/>
+<polygon points="911,76 701,76 869,202" fill="#77a99a" stroke="#21453d" stroke-width="2.6"/>
+</g>
+<text x="785" y="303" text-anchor="middle" fill="#172e29" font-size="26">Repeat the pair</text>
+</g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 388" role="img" aria-labelledby="title desc">
+<title id="title">Where the fourth pentagon changed</title>
+<desc id="desc">Left, the Sugimoto example at t = 3/5. Right, the same dissection as Bayly’s at our example lengths. The dot shows where the fourth pentagon meets the heptagon along the outer edge.</desc>
+<rect width="960" height="388" rx="16" fill="#fffdf5"/>
+<g stroke="#21453d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<polygon points="32.16,238.25 75.66,313.59 127.86,313.59 152.71,220.85 107.50,194.75" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="443.84,238.25 400.34,162.91 313.34,162.91 293.16,238.25 368.50,281.75" fill="#a796ca" stroke-width="2.6"/>
+<polygon points="238.00,32.41 194.50,107.75 220.60,152.96 313.34,128.11 313.34,75.91" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="107.50,107.75 107.50,194.75 152.71,220.85 220.60,152.96 194.50,107.75" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="249.66,313.59 293.16,238.25 313.34,162.91 313.34,128.11 220.60,152.96 152.71,220.85 127.86,313.59" fill="#77a99a" stroke-width="2.6"/>
+<polygon points="107.50,194.75 32.16,238.25 75.66,313.59 249.66,313.59 293.16,238.25 368.50,281.75 443.84,238.25 400.34,162.91 313.34,162.91 313.34,75.91 238.00,32.41 194.50,107.75 107.50,107.75" fill="none" stroke-width="4"/>
+<polygon points="577.50,189.87 519.08,223.60 566.58,305.87 612.17,305.87 635.92,223.60" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="804.07,223.60 862.50,257.33 920.92,223.60 873.42,141.33 827.82,141.33" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="695.30,161.89 778.43,141.33 778.43,73.86 720.00,40.13 672.50,122.40" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="672.50,122.40 577.50,122.40 577.50,189.87 635.92,223.60 695.30,161.89" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="635.92,223.60 612.17,305.87 756.58,305.87 804.07,223.60 827.82,141.33 778.43,141.33 695.30,161.89" fill="#77a99a" stroke-width="2.6"/>
+<polygon points="577.50,189.87 519.08,223.60 566.58,305.87 756.58,305.87 804.07,223.60 862.50,257.33 920.92,223.60 873.42,141.33 778.43,141.33 778.43,73.86 720.00,40.13 672.50,122.40 577.50,122.40" fill="none" stroke-width="4"/>
+<circle cx="827.82" cy="141.33" r="8" fill="#9c2434" stroke="white" stroke-width="2"/>
+<text x="238" y="358" text-anchor="middle" fill="#172e29" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" font-weight="600">19 Oct · three match</text>
+<text x="720" y="358" text-anchor="middle" fill="#172e29" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" font-weight="600">20 Dec · all four match</text>
+</g>
+</svg>

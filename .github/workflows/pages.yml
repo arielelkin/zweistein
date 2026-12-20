@@ -18,10 +18,15 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install numpy==2.2.6
+      - name: Install Pandoc for the offline proof reader
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pandoc
       - run: python atlas/build.py
       - run: node atlas/fibonacci-test.cjs
       - run: node atlas/golden-test.cjs
       - run: node atlas/dashboard-test.cjs
+      - run: node research/reviews/infinite-hat.cjs
+      - run: node research/reviews/hat-colors.cjs
+      - run: node research/reviews/hat-strips.cjs
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:

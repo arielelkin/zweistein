@@ -1,15 +1,31 @@
 const Results = (() => {
   const chapters = [
+    ["zweistein","Pentagon + heptagon","Two parameters · Theorem 2","Where does Bayly’s construction force aperiodicity?",
+      "Andrew Bayly gave this construction. His October preprint gives a computer-assisted argument for one choice of lengths. Our independent argument covers the region shown below. Bayly has since announced a hand proof whose scope we could not verify. Start with one example, then vary the side lengths.",
+      "Start with a tiling of the plane by this relative of the Hat. Cut each tile into five pieces as shown. Now the two shapes cover the plane. Could you rearrange the pieces to make a repeating pattern? The angles force both shapes to appear. Every heptagon locks four pentagons into place, and each pentagon belongs to exactly one group. Any repeat would carry the groups along with it. The Hat theorem rules that out.",
+      "proofs/zweistein.md", zweistein],
+    ["contacts","Lengths and contacts","Necessary condition · any two convex polygons","What must a pair do to rule out every repeat?",
+      "Either one tile has two sides of the same length, or every tiling has a corner partway along another tile’s side. The “or” includes both. Neither condition alone guarantees aperiodicity.",
+      "Why does one edge-to-edge tiling matter? When each shape has all different side lengths, the length of a whole side identifies its position on that shape. This limits which corners can meet. The proof uses those restrictions to show that if even one tiling matches whole sides everywhere, some tiling repeats in two independent directions. The original tiling need not repeat. The new one may rearrange the pieces or use just one shape.",
+      "lemmas/distinct-whole.md", contacts],
     ["pentagons","Pentagons","Two angles · periodic alternative","Can two angles prevent a repeat?",
       "Count the different interior angles across both convex pentagons. If there are at most two and the pair covers the plane, some tiling repeats in two independent directions. There are no restrictions on side lengths. Flips, partial contacts and even a tiling by just one shape are allowed.",
       "Red squares mark right angles. Each pentagon in the first two examples has two 90° corners and three 120° corners per tile. Find two squares side by side. Two right angles add to 180°, so they can rest against a straight side, forming a T. Three 120° corners fill a complete turn.",
       "lemmas/two-angle-pentagon-pairs.md", pentagons],
+    ["squares","Forced squares","Two pentagons · two minima","Why does matching whole sides double the repeat?",
+      "These two pentagons always assemble into squares of twelve, even when flips and partial contacts are allowed. Copy one square across the plane and some corners land partway along a neighbor’s side. Switch from “Copy below” to “Flip below” to see the difference.",
+      "Count pentagons in a cell that repeats in two independent directions. Why can’t a sideways shift keep the count at twelve while matching whole sides? Follow the three lengths along each side. A shift changes where you start, but the order still runs backwards on one side. Because all three lengths differ, the two sequences can never agree. Every translation that preserves the tiling also preserves the forced squares, so a repeating cell counts tiles in multiples of twelve. Alternating mirror images in a checkerboard achieves the next possibility, twenty-four.",
+      "lemmas/quarter-notch.md", squares],
+    ["hat","Cutting the Hat","One cut · two outcomes","Can cutting a Hat create a repeat?",
+      "Start with a plane tiled by a member of the Hat family called Tile(2,√3). Cut every Hat into two identical pentagons and three identical hexagons. Erase the parent outlines. Even with reflected Hats, no translation can bring this arrangement back onto itself.",
+      "Suppose the pieces repeated. The red seams depend only on side lengths, so the pairs and triples would repeat too. A pair may have a choice of triples to complete a Hat. The proof shows that we could choose partners consistently across the repeat. That would give a repeating tiling by whole Hats, which the parent theorem rules out. This reasoning applies to dissections of Hat tilings. Other arrangements can repeat.",
+      "lemmas/switch-hat.md", hat],
     ["regular","Regular pentagons","Exact classification","Which heptagons fit a regular pentagon?",
       "Take a regular pentagon with side length one and any convex heptagon whose angles all lie strictly between 90° and 180°. Four tests cover every possibility, including flipped tiles. If one passes, these shapes repeat in a cell of four or eight tiles.",
       "Start at the red dot. Two 108° corners leave exactly 144° for the heptagon. Change examples, then number the sides to compare the highlighted row in the table below.",
       "lemmas/regular-multiple.md", regular],
     ["hexagons","Hexagons","Two routes to a repeat","What makes two hexagons repeat?",
-      "For two convex hexagons that tile the plane, opposite right angles on each give a repeat of at most twelve tiles. Alternatively, six different side lengths on one shape, or at least five on each, guarantee a repeat without a stated size bound.",
+      "For two convex hexagons that tile the plane, opposite right angles on each give a repeat of at most twelve tiles. A second test counts different lengths across all twelve sides. Three or more guarantee a repeat in two directions, with no size bound claimed here.",
       "In the first two views red dashes connect opposite right angles. In the full view exactly one red square appears at each vertex. Try the length examples to see a different constraint. Red edges have lengths found on only one shape. In a whole-edge tiling, that shape must meet another copy of itself there.",
       "lemmas/opposite-mark-mixed.md", hexagons],
     ["eight","Minimum repeats","Sharp bounds","How small can a repeat be?",
@@ -94,6 +110,193 @@ const Results = (() => {
     }
     g.restore();
   }
+  function zweistein(){
+    get("links").append(link("#explore","Explore the infinite tiling →"),link(repo+"reviews/heptagon-entire.md","Whole-proof review"),
+      link(repo+"lemmas/switch-heptagon.md","Local argument"),
+      link(repo+"reviews/heptagon-attack.md","Fixed pair review"),
+      link(repo+"reviews/heptagon-family.md","Family review outside 75°"),
+      link(repo+"reviews/heptagon-75.md","75° review"),
+      link(repo+"certificates/heptagon-angles.json","Angle table ↗"),
+      link("#tiling=switch-heptagon","Explore 1,156 parents →"),
+      link(repo+"certificates/switch-heptagon.json","Exact coordinates ↗"),
+      link(repo+"searches/switch-heptagon.py","Angle check ↗"),
+      link(repo+"searches/heptagon-window.py","Window check ↗"),
+      link("#results=contacts","Why partial contacts matter →"));
+
+    const more=document.createElement("details"),summary=document.createElement("summary");
+    summary.textContent="How do angles force the first three joins in this example?";
+    more.append(summary,"Each angle exceeds 60°, so at most five corners can meet. Angles must add up to 360° around a point, or 180° beside a straight edge. Checking the sums shows that 15 and 16 each need two pentagon corners. Neither point can fall partway along another side. That means any edges opposite 15–16 must fit entirely between its ends. Even the two shortest sides together would be too long, so one pentagon must span the gap. Its other edges at 15 and 16 fix the next two neighbors.");
+    const name=document.createElement("details"),why=document.createElement("summary");
+    why.textContent="Why the name Zweistein?";
+    name.append(why,"The name plays on the German words zwei (two) and Stein (stone). Our two stones are the five-sided pentagon and the seven-sided heptagon.");
+    get("explain").append(more,name);
+    const fixed=walkthrough(c,controls,get("readout"));
+    const family=familyExplorer(get("explain"));
+    return ()=>{fixed();family()};
+
+  }
+  function hat() {
+    let step=0;
+    options(["One Hat","Find groups","Hide outlines","Reveal Hats","Hexagons alone"],i=>step=i);
+    get("links").append(link("#tiling=switch-hat","Explore the window →"),
+      link("#tiling=switch-h3&cell=1","Open the repeat →"),
+      link(repo+"searches/switch-drawing.md","Drawing method"),
+      link(repo+"lemmas/switch-fit.md","Which changes still allow a repeat?"),
+      link(repo+"reviews/switch-review.md","Independent review"));
+    return ()=>{
+      if(step===4){
+        // Point 16 is the triple junction. Atlas normalization divides by
+        // the square root of the cell area in Cartesian coordinates.
+        const unit=1/Math.sqrt(21*Math.sqrt(3)/2);
+        draw(c,bySlug.get("switch-h3"),false,false,(g,f,i,m,n)=>{
+          // The builder moves the first face back by both basis vectors.
+          const shift=i===0?1:0;
+          path(g,f);g.fillStyle=m===shift&&n===shift?green:"#e2ece4";g.fill();g.stroke();
+        },{center:[4*unit,0],span:9*unit});
+      }
+      else {
+        const {g,w,h}=setup(c);
+        Hat.draw(g,w,h,1,[0,0],schemes.clay,["pieces","groups","pieces","parents"][step],step<2);
+      }
+      message([
+        "Each Hat contains one orange pair and one green triple. The cut introduces only two convex shapes.",
+        "On each pentagon, find the middle of three consecutive sides of length √3. On each hexagon, find both sides of length 1. These red seams join the pieces within each group.",
+        "A close-up of the finite patch. Try to find a pentagon pair and the three hexagons that complete its Hat.",
+        "The outlines show the original Hats in the same view. The window contains 1,156 Hats. The proof of nonrepetition concerns the entire infinite tiling.",
+        "Discard the pentagons. The same three hexagons now repeat in two directions. The green triple keeps the same arrangement it had inside the Hat."
+      ][step]);
+    };
+  }
+  function contacts(){
+    const ids=["hexagon-weave-57","hexagon-weave-57","quarter-notch-square","quarter-notch-checkerboard","cairo-swapped-arms"];
+    const atlas=link("","Open this tiling →");
+    get("links").append(link(repo+"reviews/distinct-whole.md","Independent review"),atlas,
+      link("#results=squares","Square construction →"),
+      link(repo+"lemmas/cairo-distinct-side-edge-obstruction.md","Why Cairo needs partial contacts"),
+      link(repo+"lemmas/partial-contact-cairo-swapped-arms-periodic.md","Cairo repeat proof"));
+    const scope=document.createElement("p");
+    scope.append("The rule allows rotations, reflections and any number of sides. A length shared across the two shapes is allowed. To evade the rule without repeating a length on either shape, you must rule out every edge-to-edge tiling, including ones using only one shape. Finding a single tiling with partial contacts leaves this question open.");
+    get("explain").append(scope);
+    let step=0;
+    options(["Shared lengths","Whole edges","Partial seam","Flip the square","Forced T-junctions"],i=>step=i);
+    return ()=>{
+      const id=ids[step],record=entries[bySlug.get(id)];
+      atlas.href="#tiling="+id+"&cell=1";
+      if(step===0){
+        const {g,w,h}=setup(c);
+        const unit=distance(...record.faces[0].slice(0,2));
+        for(const [i,face] of record.faces.slice(0,2).entries()){
+          const xs=face.map(p=>p[0]),ys=face.map(p=>p[1]);
+          const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
+          const s=Math.min((w/2-46)/10,(h-58)/10)/unit;
+          const pts=face.map(([x,y])=>[w*(.25+.5*i)+(x-cx)*s,h/2-(y-cy)*s]);
+          path(g,pts);g.fillStyle=i?green:terracotta;g.fill();g.strokeStyle=ink;g.lineWidth=1.5;g.stroke();
+          pts.forEach(([x,y],j)=>{
+            const [a,b]=pts[(j+1)%6],len=distance([x,y],[a,b]);
+            const n=Math.round(len/(s*unit));
+            if(n===4)edge(g,[x,y],[a,b],red,4);
+            label(g,(x+a)/2+13*(y-b)/len,(y+b)/2+13*(a-x)/len+5,n,15,n===4?red:ink);
+          });
+        }
+        message("Check one hexagon at a time. Orange has lengths 1 through 6. Green has 1 through 5 and 7. Both have a red side of length 4, but neither repeats a length within itself.");
+      }else if(step===1){
+        const marks=[];
+        draw(c,bySlug.get(id),false,false,(g,f,i)=>{
+          const face=record.faces[i],unit=distance(...record.faces[0].slice(0,2));
+          face.forEach((v,j)=>{
+            if(Math.abs(distance(v,face[(j+1)%6])/unit-4)<1e-6)marks.push([g,f[j],f[(j+1)%6]]);
+          });
+        });
+        for(const [g,a,b] of marks)edge(g,a,b,red,4);
+        message("The same hexagons cover the plane edge to edge. Every red side has a full-length partner. This four-tile repeat is one example of the theorem.");
+      }else if(step<4){
+        paintSquare(step);
+        message(step===2?"A different pair. Each pentagon repeats a length. Four red dots mark corners landing inside sides. Are partial contacts unavoidable for these shapes?":
+          "No. Reflect the lower square and both joints line up. Alternating mirror images gives a whole-edge checkerboard. This pair repeats despite the equal sides on each pentagon.");
+      }else{
+        const faces=[];
+        const [p]=record.faces;
+        // Replace U by U−V. This keeps the lattice and shortens the frame.
+        const [u,v]=record.basis,a=u.map((x,i)=>x-v[i]);
+        const center=midpoint(p[1],p[2]),span=2.15;
+        draw(c,bySlug.get(id),false,false,(_,f)=>faces.push(f),{center,span});
+        const g=c.getContext("2d"),w=c.clientWidth,h=c.clientHeight,s=Math.min(w,h)/span;
+        path(g,[[0,0],a,u,v].map(([x,y])=>[w/2+s*(x-u[0]/2),h/2-s*(y-u[1]/2)]));
+        g.save();g.strokeStyle="#fffdf5";g.lineWidth=5;g.stroke();
+        g.strokeStyle=ink;g.lineWidth=2;g.setLineDash([6,4]);g.stroke();g.restore();
+        for(const p of faces.flat())if(faces.some(f=>f.some((a,i)=>{
+          const b=f[(i+1)%f.length],u=distance(a,p),v=distance(b,p);
+          return Math.min(u,v)>1e-4&&Math.abs(u+v-distance(a,b))<1e-5;
+        })))dot(g,p);
+        message("These two Cairo pentagons have no repeated length within either tile. A separate proof rules out all whole-edge tilings. The dashed cell still repeats with four tiles. Dots mark partial contacts.");
+      }
+    };
+  }
+  function squares() {
+    let step=0;
+    options(["One triple","Four triples","Copy below","Flip below"],i=>step=i);
+    for(const [id,title] of [["square","12-tile repeat"],["checkerboard","24-tile repeat"]])
+      get("links").append(link("#tiling=quarter-notch-"+id+"&cell=1",title+" →"));
+    get("links").append(link(repo+"reviews/quarter-notch.md","Independent review"),
+      link(repo+"certificates/quarter-notch.json","Exact drawings ↗"));
+    const five=document.createElement("p");
+    five.append("Count the lengths across both pentagons just once each. Here they are 250, 325, 375, 585 and 720. A separate theorem covers any two convex pentagons with five or more distinct lengths in total. If even one edge-to-edge tiling exists, the pair admits a doubly periodic tiling. It may have partial contacts or omit one shape. This example meets the hypothesis by the checkerboard. ",
+      link(repo+"lemmas/pentagons-five-short.md","Five-length proof")," · ",
+      link(repo+"reviews/pentagons-five-short.md","Independent review"));
+    get("explain").append(five);
+    return ()=>paintSquare(step);
+  }
+  function paintSquare(step,canvas=c) {
+    const {faces,kinds}=entries[bySlug.get("quarter-notch-square")];
+    // The audited square has unit side. Recover the certificate's integer lengths.
+    const side=1680;
+    function cuts(y) {
+      return [...new Set(faces.flat().filter(p=>p[1]===y).map(p=>Math.round(p[0]*side)))].sort((a,b)=>a-b);
+    }
+    const bottom=cuts(0),top=cuts(1);
+    const {g,w,h}=setup(canvas), seam=step>=2;
+    const size=Math.min(w-(canvas===c?32:4),seam?h*1.52:h-24),left=(w-size)/2;
+    const xPos=x=>left+x*size, yPos=y=>h/2+size*((seam?0:.5)-y);
+    function tileSquare(transform) {
+      faces.forEach((face,i)=>{
+        path(g,face.map(([x,y])=>[xPos(x),yPos(transform(y))]));
+        if(step===1)g.fillStyle=Math.floor(i/3)%2?"#9fbdb3":"#f2cb99";
+        else g.fillStyle=!step&&i>=3?"#ebece3":kinds[i]?green:terracotta;
+        g.strokeStyle=!step&&i>=3?"#a8b6ab":ink;
+        g.lineWidth=1.2;g.fill();g.stroke();
+      });
+    }
+    tileSquare(y=>y);
+    if(!seam){
+      // Each consecutive group of three is a quarter turn of the first.
+      for(let i=0;i<(step?12:3);i+=3){
+        const p=faces[i];
+        g.beginPath();
+        for(const j of [0,4])g.lineTo(xPos(p[j][0]),yPos(p[j][1]));
+        g.strokeStyle=red;g.lineWidth=4;g.stroke();
+      }
+      message(step?"Color now groups the triples. A corner from the next triple fits into each notch at the end of a red line. Follow four quarter turns around the center to return to the start.":
+        "At either end of the red side, no combination of corners can make a straight angle. So the shortest side must meet a whole side. Only a mirror copy of the orange pentagon fits there. The green pentagon fits at the lower end.");
+      return;
+    }
+    tileSquare(y=>step===2?y-1:-y);
+    const lower=step===2?top:bottom;
+    for(const [cuts,d] of [[bottom,-1],[lower,1]]){
+      for(let i=1;i<cuts.length;i++){
+        const a=cuts[i-1],b=cuts[i],x=xPos((a+b)/(2*side));
+        if(canvas===c){
+          g.fillStyle="#fffdf5";g.fillRect(x-18,h/2+23*d-10,36,20);
+          label(g,x,h/2+23*d+5,b-a,14);
+        }
+        if(i<cuts.length-1){
+          g.beginPath();g.arc(xPos(b/side),h/2,canvas===c?5:3.5,0,2*Math.PI);
+          g.fillStyle=step===2?red:ink;g.fill();g.lineWidth=1.5;g.strokeStyle="white";g.stroke();
+        }
+      }
+    }
+    if(canvas===c)message(step===2?"One seam between translated squares. Four red dots mark corners that miss their partners. Partial contacts make a 12-tile repeat possible.":
+      "Both dividing points now match. Mirror across every square boundary and the pattern repeats along the diagonals, with 24 tiles per cell.");
+  }
   function corners(examples) {
     let i=0;
     options(examples.map(row=>row[0]),j=>i=j);
@@ -104,7 +307,7 @@ const Results = (() => {
     return ()=>{
       const [,id,note]=examples[i];
       atlas.href="#tiling="+id+"&cell=1";
-      const record=entries[bySlug.get(id)],lengths=id==="resonant-honeycomb"||id==="hexagon-weave-32";
+      const record=entries[bySlug.get(id)],lengths=["resonant-honeycomb","hexagon-weave-1","hexagon-weave-15","hexagon-weave-32"].includes(id);
       const highlighted=[];
       draw(c,bySlug.get(id),false,toggle.checked,(g,f,i,m,n)=>{
         if(toggle.checked&&(m||n)){
@@ -268,8 +471,11 @@ const Results = (() => {
       link(repo+"lemmas/opposite-cut-rows.md","Row argument"));
     get("explain").append(proof);
     const lengths=document.createElement("p");
-    lengths.append("The length proofs allow arbitrary orientations, partial contacts and even tilings with a shape omitted. The six-length argument first gives one translation. The ",
-      link("#results=period","strip theorem")," gives two independent translations, possibly in a different arrangement. When both shapes have at least five lengths the earlier argument already gives two. The twelve-tile limit applies only to the opposite-right-angle test.");
+    lengths.append("Count a shared length just once. The proof sorts the possible length orders around the two tiles. After passing to a whole-edge tiling, it checks which corners can meet in threes and how to glue matching sides into a repeating cell. A separate argument handles straight rows. The original tiling can have partial contacts and reflections. A repeating alternative may use just one shape. The twelve-tile limit applies only to the opposite-right-angle test. ",
+      link(repo+"lemmas/hexall.md","Four-length theorem")," · ",link(repo+"reviews/hexall.md","Independent review"));
+    lengths.append(" With three lengths, either ",
+      link(repo+"lemmas/hexall-three.md","both shapes use all three")," or ",
+      link(repo+"lemmas/hexall-rest.md","one uses fewer"),".");
     get("explain").append(lengths);
     get("links").append(link(repo+"lemmas/hexagon-six-distinct-unrestricted-periodic-escape-2026-10-15.md","Length proof"),
       link(repo+"reviews/hexagon-six-four-double-pair-hostile-2026-10-15.md","Six-length review"),
@@ -279,6 +485,8 @@ const Results = (() => {
     return corners([
       ["Right angles · pair","opposite-cut-overlapping-lengths","Four tiles repeat. Horizontal, vertical and sloping edges can all have length 5 in the source coordinates. The corners constrain which ones fit."],
       ["Right angles · single","opposite-cut-singleton-wheel","A different example. Turn a hexagon halfway around the midpoint of its longest edge to get its neighbor. That pair repeats by itself."],
+      ["3 lengths total","hexagon-weave-1","Orange alternates sides of lengths 1 and 2. Green adds length 3. Follow the red sides where two green tiles meet."],
+      ["4 lengths total","hexagon-weave-15","In units of the shortest side, orange has 1, 2 and 3. Green has 1, 2 and 4. The red edges pick out 3 and 4, each shared only with the same shape."],
       ["6 + 3 lengths","resonant-honeycomb","Orange has six lengths. Green has three, all shared with orange. The three remaining lengths join orange to orange. Six tiles repeat in this example."],
       ["5 + 5 lengths","hexagon-weave-32","Only orange has length 1 and only green has length 4. Both have lengths 2, 3, 5 and 6. Four tiles repeat here."]
     ]);
@@ -602,10 +810,14 @@ const Results = (() => {
   });
   get("select").onchange=()=>location.hash="results="+get("select").value;
   const implications = {
+    zweistein:"Throughout a two-dimensional region, every tiling by the pentagon and heptagon breaks into the same five-piece groups. None can repeat, even with flips and partial contacts.",
+    contacts:"To force aperiodicity, two shapes must tile the plane and pass at least one of these two tests.",
     pentagons:"To force aperiodicity with two pentagons, we need at least three angle values. A single repeating arrangement disqualifies a pair.",
+    hat:"This earlier dissection gives a nonrepeating arrangement, but the hexagon alone also repeats. Compare the pair in the Pentagon + heptagon chapter.",
+    squares:"Can two convex tiles force a larger shape that rules out every repeat? This pair shows how geometry can force an assembly. In the Pentagon + heptagon chapter, five pieces always assemble into a relative of the Hat.",
     regular:"A single missing angle or mismatched side can rule out a partner. Every pair that fits can repeat.",
     finite:"Even with staggered seams, finitely many angle and length equations suffice to tell whether a tiling exists. Finding that list is a separate problem.",
-    hexagons:"Two different tests rule out forced aperiodicity. One compares opposite corners. The other counts lengths on each shape.",
+    hexagons:"To force aperiodicity with two hexagons we would need at most two lengths between them. The general two-length case remains open.",
     eight:"For these strictly obtuse pentagon–heptagon pairs, one common length or at least three distinct lengths guarantees a repeating alternative whenever the pair tiles. The two-length case remains open in general.",
     period:"To rule out every kind of repeat, we only need to exclude repeating cells, however large. Even a single direction of repeat would give us a cell in some arrangement.",
     rank:"Choosing nine independent lengths once looked like a way to prevent repeats. It also prevents the pair from tiling at all when neither shape tiles alone.",
@@ -625,10 +837,18 @@ const Results = (() => {
       row.append(author,", ",cite," · ",locator);
       section.append(row);
     }
-    const study=["regular","finite"].includes(key)?"literature/website-additions-2026-12-19.md":
+    if(key==="zweistein"){
+      section.append(link(repo+"literature/zweistein-2026-12-20.md","Read the project’s comparison with Bayly"),
+        " · ",link("https://github.com/andrewbayly/aperiodic_convex_polygons/commit/7a24d7de5b2f8d5eaf55b8be5bfc354637f38df3","December announcement ↗"));
+      get("why").textContent=implications[key];
+      return;
+    }
+    const study=
+      ["contacts","hat","squares"].includes(key)?"literature/two-convex-primary-boundary-2026-10-19.md":
+      ["regular","finite"].includes(key)?"literature/website-additions-2026-12-19.md":
       ["pentagons","hexagons","sphinx"].includes(key)?
       "literature/priority-constructions-2026-12-19.md":"literature/priority-structural-2026-12-19.md";
-    section.append(link(repo+study,"19 December comparison and search record →"));
+    section.append(link(repo+study,["hat","zweistein"].includes(key)?"20 December comparison and search record →":"19 December comparison and search record →"));
     if(key==="hexagons")section.append(" · ",link(repo+"literature/website-additions-2026-12-19.md","Length comparison →"));
     get("why").textContent=implications[key];
   }
@@ -651,5 +871,5 @@ const Results = (() => {
     get("next").href="#results="+next[0];get("next").textContent="Next · "+next[1]+" →";
     paint=start(mode);paint();window.scrollTo(0,0);
   }
-  return {open,paint:()=>paint()};
+  return {open,paintSquare,paint:()=>paint()};
 })();

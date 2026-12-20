@@ -526,7 +526,7 @@ def sliding_contact():
     patch.update(motif=6, repeat=cell["id"])
     return dict(id="sliding-contact", name="Both shapes are needed. Can they still repeat?",
                 date="2026-12-18", mechanism="Directed contacts", status="periodic-escape", evidence="exact",
-                caption="Neither pentagon covers the plane alone. Together they repeat in groups of six.",
+                caption="Neither pentagon can tile the plane alone. Put two orange and four green tiles together and the group repeats.",
                 summary="A proposed pair fails immediately if one shape can repeat alone. These two pentagons pass that test. Hide each shape in turn, then isolate one group and bring back its translated copies.",
                 outcome="The gaps only tell us what happens in this arrangement. Separate corner and edge arguments rule out every tiling by either shape alone. Both shapes are necessary, yet the six-tile repeat rules out forced aperiodicity.",
                 patches=[patch], sources=[dict(label="Why neither works alone",path=cell["doc"]),
@@ -576,7 +576,7 @@ def equilateral_partners():
         patch["bounds"] = box
     return dict(id="equilateral-partners", name="One pentagon, three heptagons",
                 date="2026-12-18", mechanism="Directed contacts", status="periodic-escape", evidence="exact",
-                caption="Every side has the same length. Change the heptagon and compare repeats of four, six and eight tiles.",
+                caption="All the sides are equally long. Change the seven-sided tile to see groups of four, six or eight tiles repeat.",
                 summary="What can fit around the same pentagon? Switch among the first three drawings. The central orange pentagon stays put. Each green partner has seven equal sides but different angles. The last drawing changes both shapes.",
                 outcome="All four pairs repeat. Each drawing shows a pentagon and its five neighbors. Follow the repeat link to see how the whole plane fits together. A separate census shows that any strictly obtuse pentagon and heptagon with one common length across all sides admit a repeating alternative if they tile. These examples show possible repeat sizes without claiming minimality.",
                 patches=patches, sources=[dict(label="Conditions and proof",path=cells[0]["doc"]),
@@ -593,14 +593,14 @@ def moving_chords():
     faces = control["faces"]
     shared = [point for point in faces[0] if point in faces[1]]
     assert len(shared) == 2
-    pair = display_patch("Half-turn across the red side", faces, [0,1],
+    pair = display_patch("Comparison pentagon · Half-turn across the red side", faces, [0,1],
                          ["Original", "Half-turn"],
                          "At each end of the red side the two angles add to 180°. The six remaining corners make a hexagon with opposite sides parallel and equal.")
     pair["joint"] = shared
     u, v = control["basis"]
     tiles = [[[x+i*u[0]+j*v[0], y+i*u[1]+j*v[1]] for x,y in f]
              for i in range(-1,2) for j in range(-1,2) for f in faces]
-    repeated = display_patch("Translate the hexagon", tiles, [0,1]*9, pair["legend"],
+    repeated = display_patch("Comparison pentagon · Translate the hexagon", tiles, [0,1]*9, pair["legend"],
                              "Both colors show the same pentagon. The hexagons translate. The pentagons can meet along parts of sides.")
     repeated["repeat"] = control["id"]
     certificate = CERT+"penrose-movable-chord-gate-sweep.json"
@@ -608,9 +608,9 @@ def moving_chords():
     assert len(d["primary"]["pairs"]) == 2 and all(all(p["periodic_singletons"])
                                                     for p in d["primary"]["pairs"])
     assert len(d["sweep"]) == 1023 and not any(m["star_pairs"] for m in d["sweep"])
-    return dict(id="penrose-moving-chords", name="A half-turn defeats a Penrose shortcut",
+    return dict(id="penrose-moving-chords", name="An angle test for Penrose cuts",
                 date="2026-12-18", mechanism="Source recomposition", status="retired", evidence="exact",
-                caption="Could moving corners while keeping edge directions force a Penrose pattern? A single pentagon can already repeat.",
+                caption="This comparison pentagon repeats on its own because the angles at the ends of the red edge add to 180°. After excluding such angles, no candidate passed all the Penrose tests.",
                 summary="Two pairs of pentagon angle sequences passed all 200 adjacent-site checks separately on the original vertices. Each pentagon has two neighboring angles adding to 180°. The drawings use a verified example of that same angle test, separate from the Penrose search.",
                 outcome="A half-turn works for any side lengths with those angles. Once such pentagons were excluded, none of 1,023 tested point selections passed the local tests. Changing directions or using other point sets remains open.",
                 patches=[pair,repeated], sources=[dict(label="Moving corners",path=SEARCH+"penrose-movable-chord-gate.md"),

@@ -3,7 +3,10 @@
   const experiments = JSON.parse($("experiments-data").textContent);
   const data = JSON.parse($("snapshot").textContent);
   const repo = "https://github.com/arielelkin/zweistein/blob/main/";
-  const pages = ["overview", "results", "experiments", "verified"];
+  const defaultTitle=document.title;
+  const formatPaper=prepareReader();
+  const story=prepareStory(formatPaper);
+  const pages = ["overview", "story", "explore", "results", "experiments", "verified"];
   const formatDate = new Intl.DateTimeFormat("en-GB", {
     day: "numeric", month: "short", year: "numeric", timeZone: "UTC"
   });
@@ -205,7 +208,12 @@
     draw($("early-repeat"), bySlug.get(id), false, true);
   }
 
+  const paintCandidate=walkthrough($("z-picture"),$("z-controls"),$("z-readout"));
   function drawOverview() {
+    paintCandidate();
+    Explorer.preview($("infinite-preview"));
+    Results.paintSquare(2,$("partial-preview"));
+    Results.paintSquare(3,$("whole-preview"));
     growthRepeat();
 
     draw($("crown-repeat"), bySlug.get("crown-4"), false, true);
@@ -217,6 +225,13 @@
 
   document.querySelector("#nav-experiments span").textContent = experiments.length;
   document.querySelector("#nav-verified span").textContent = entries.length;
+  // The viewer's return link goes to the same picture. The main Tilings
+  // navigation always opens the beginning of the gallery.
+  let returnPick;
+  $("back-picks").onclick=event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    returnPick=Array.from($("picks").children).find(link=>link.dataset.slug===entries[current].id);
+  };
   function route() {
     const raw = location.hash.slice(1) || (location.pathname.endsWith("/zweistein-results.html") ? "results" : "overview");
     const q = new URLSearchParams(raw);
@@ -225,20 +240,37 @@
       location.replace("#tiling="+archive.get(q.get("results")));
       return;
     }
-    const page = q.has("results") ? "results" : q.has("experiments") ? "experiments" :
+    // A search term in the experiment filters is independent of #search.
+    const page = raw.split("&")[0]==="search" ? "story" : q.has("explore") ? "explore" : q.has("results") ? "results" : q.has("experiments") ? "experiments" :
       q.has("tiling") || bySlug.has(raw) ? "verified" : "overview";
     const entering = $(page).hidden;
+    if(page!=="explore"&&!$("explore").hidden)Explorer.close();
+    document.body.classList.toggle("exploring",page==="explore");
     for (const name of pages) {
       $(name).hidden = page !== name;
       const nav = $("nav-" + name);
       if (page === name) nav.setAttribute("aria-current", "page");
       else nav.removeAttribute("aria-current");
     }
-    if (page === "verified") replay();
+    if(page!=="explore")document.title=defaultTitle;
+    if (page === "story") story.open(q);
+    else if (page === "explore") Explorer.open(q);
+    else if (page === "verified") {
+      const detail=bySlug.has(q.get("tiling")||raw);
+      showPicks(!detail);
+      replay();
+      window.scrollTo(0,0);
+      if(detail)$("view").focus({preventScroll:true});
+    }
     else if (page === "results") Results.open(q.get("results"));
     else if (page === "experiments") window.showExperiments(q);
     else drawOverview();
-    if (entering && page !== "experiments") window.scrollTo(0, 0);
+    if (entering && page !== "experiments" && page !== "story") window.scrollTo(0, 0);
+    if(returnPick&&raw==="tiling"){
+      returnPick.scrollIntoView({block:"center"});
+      returnPick.focus({preventScroll:true});
+    }
+    returnPick=null;
   }
   for (const section of $("notebook").querySelectorAll("details")) section.addEventListener("toggle",drawOverview);
   earlyGrowth();
@@ -254,40 +286,97 @@
   route();
 })();
 
-// Keep the reader on the same chapter while inspecting the saved Markdown.
-(() => {
-  const papers=JSON.parse($("documents").textContent);
+// Share the offline document renderer between the article and the proof dialog.
+function prepareReader(){
+  const pages=JSON.parse($("paper-pages").textContent);
+  const figures={...JSON.parse($("proof-figures").textContent),...JSON.parse($("story-figures").textContent)};
   const base="https://github.com/arielelkin/zweistein/blob/main/";
-  const saved=url=>url.startsWith(base)&&Object.hasOwn(papers,url.slice(base.length).split("#")[0]);
-  let download, current;
+  const saved=url=>url.startsWith(base)&&Object.hasOwn(pages,url.slice(base.length).split("#")[0]);
+  let current;
   const stack=[];
   const dialog=$("paper");
-  function show(url,offset=0) {
+  // Pandoc only emits formatted Markdown. Load into an inert template, retain
+  // document and math elements, and resolve links before attaching any nodes.
+  const allowed=new Set(("h1 h2 h3 h4 h5 h6 p br hr ol ul li a blockquote em del strong code pre span sub sup img "+
+    "table thead tbody tr th td colgroup col caption math mtd semantics annotation mfrac msqrt mroot mi mn ms mo "+
+    "mspace munder munderover mtext mtable mtr msub mover mrow msup msubsup mstyle").split(" "));
+  const attributes=new Set(("start colspan rowspan mathvariant columnalign stretchy encoding display displaystyle "+
+    "minsize maxsize form width accent").split(" "));
+  function resolve(link,path){
+    if(!link)return;
+    try{
+      const url=new URL(link,base+path);
+      if(["https:","http:"].includes(url.protocol))return url.href;
+    }catch{}
+  }
+  async function render(path){
+    const bytes=Uint8Array.from(atob(pages[path]),c=>c.charCodeAt(0));
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+    return format(await new Response(stream).text(),path);
+  }
+  function format(html,path){
+    const template=document.createElement("template");
+    template.innerHTML=html;
+    const page=template.content;
+    for(const node of page.querySelectorAll("*")){
+      const tag=node.localName;
+      if(!allowed.has(tag)){node.remove();continue}
+      const url=resolve(node.getAttribute(tag==="img"?"src":"href"),path);
+      const alt=node.getAttribute("alt"),id=node.id;
+      for(const attr of node.getAttributeNames())if(!attributes.has(attr))node.removeAttribute(attr);
+      if(id)node.dataset.heading=id;
+      if(tag==="img"){
+        const svg=url?.startsWith(base)&&figures[url.slice(base.length)];
+        if(!svg){node.replaceWith(alt||"");continue}
+        if(path==="writeup.md")node.dataset.source=url.slice(base.length);
+        node.alt=alt||"";
+        const box=svg.match(/viewBox="[^ ]+ [^ ]+ ([.0-9]+) ([.0-9]+)"/);
+        if(box)node.style.aspectRatio=box[1]+"/"+box[2];
+        node.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+      }
+      if(tag==="a"&&url){
+        if(path==="writeup.md"&&url.startsWith(base+path+"#")){
+          node.href=new URL(url).hash;
+        }else{
+          node.href=url;
+          if(!saved(url)){node.append(" ↗");node.target="_blank";node.rel="noopener"}
+        }
+      }
+      if(tag==="table"){
+        const box=document.createElement("div");
+        box.className="paper-table";box.tabIndex=0;
+        node.replaceWith(box);box.append(node);
+      }
+    }
+    return page;
+  }
+  let latest=0;
+  async function show(url,offset) {
+    const request=++latest;
     current=url;
     const path=url.slice(base.length).split("#")[0];
-    const raw=papers[path];
-    if(download) URL.revokeObjectURL(download);
-    download=URL.createObjectURL(new Blob([raw],{type:"text/markdown;charset=utf-8"}));
-    $("paper-download").href=download;
-    $("paper-download").download=path.split("/").pop();
     $("paper-url").href=url;
     $("paper-path").textContent=path;
     $("paper-back").hidden=!stack.length;
     const text=$("paper-text");
-    text.replaceChildren();
-    let start=0;
-    for(const m of raw.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)) {
-      let target;
-      try {target=new URL(m[2],base+path)} catch {continue}
-      if(target.protocol!=="https:") continue;
-      const a=document.createElement("a");
-      a.href=target.href;a.textContent=m[1]+(saved(a.href)?"":" ↗");a.target="_blank";a.rel="noopener";
-      text.append(raw.slice(start,m.index),a);
-      start=m.index+m[0].length;
+    text.textContent="Opening…";
+    if(!dialog.open)dialog.showModal();
+    try{
+      const page=await render(path);
+      if(request!==latest||!dialog.open)return;
+      text.replaceChildren(page);
+      const hash=decodeURIComponent(new URL(url).hash.slice(1));
+      const heading=hash&&Array.from(text.querySelectorAll("[data-heading]")).find(el=>el.dataset.heading===hash);
+      dialog.scrollTop=offset??0;
+      if(heading&&offset===undefined){
+        const top=heading.getBoundingClientRect().top-dialog.querySelector("form").getBoundingClientRect().bottom;
+        dialog.scrollTop+=top-12;
+      }
+    }catch(error){
+      if(request!==latest)return;
+      console.error(error);
+      text.textContent="Unable to display this document. Open the original on GitHub.";
     }
-    text.append(raw.slice(start));
-    if(!dialog.open) dialog.showModal();
-    dialog.scrollTop=offset;
   }
   $("paper-back").onclick=()=>show(...stack.pop());
   document.addEventListener("click",event=>{
@@ -299,4 +388,5 @@
     else stack.length=0;
     show(a.href);
   });
-})();
+  return format;
+}

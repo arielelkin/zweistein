@@ -7,6 +7,12 @@
     control: "Test case",
     "periodic-escape": "Repeat found"
   };
+  const explanations = {
+    open: "The test left a question unanswered. A patch that fits may still fail when we add more tiles.",
+    retired: "This approach failed. If one arrangement gets stuck, another arrangement might still work.",
+    control: "We used a comparison example to check what the search can detect and what it might miss.",
+    "periodic-escape": "The shapes can tile the plane in a repeating pattern. Even one such tiling rules the pair out."
+  };
   window.experimentStatus = record => statuses[record.status];
   const evidence = {exact: "Exact", heuristic: "Heuristic", mixed: "Exact + heuristic"};
   const fills = ["#df9f70", "#77a99a", "#aba3c5", "#e7ce85", "#91b5c3", "#b88276",
@@ -52,6 +58,13 @@
     const node = element("span", statuses[record.status], "experiment-state");
     node.dataset.state = record.status;
     return node;
+  }
+
+  for (const status of ["periodic-escape","retired","open","control"]) {
+    const group = document.createElement("div"),term = document.createElement("dt");
+    term.append(statusTag({status}));
+    group.append(term,element("dd",explanations[status]));
+    get("guide").append(group);
   }
 
   function fill(kind) {
@@ -208,6 +221,7 @@
     get("meta").replaceChildren(statusTag(record), element("span", evidence[record.evidence]),
       element("time", fmt.format(new Date(record.date))), element("span", record.mechanism));
     get("summary").textContent = record.summary;
+    get("gloss").textContent = statuses[record.status]+" · "+explanations[record.status];
     get("outcome").textContent = record.outcome;
     if(record.id==="y-pentagons"){
       const prior=anchor("https://arxiv.org/pdf/1708.00274#page=2","Rao’s analysis of one pentagon (§2) ↗");

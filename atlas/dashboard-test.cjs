@@ -3,6 +3,9 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 const html = fs.readFileSync(process.argv[2] || "dist/index.html", "utf8");
+// Check the public copy without matching mathematical floor functions.
+assert(!/\b(?:cover(?:ing)?|tile|across|of|with|on) (?:the(?: whole)?|an endless|a) floor\b/i.test(html),
+  "Use the plane for the surface being tiled");
 assert(html.includes("<title>The Zweistein Project · Two convex tiles</title>"));
 assert(html.includes('rel="canonical" href="https://zweistein.arivibes.com/"'));
 assert(html.includes('class="repo" href="https://github.com/arielelkin/zweistein"'));
@@ -15,6 +18,50 @@ new vm.Script(html.match(/<script>([\s\S]+?)<\/script>/)[1]);
 function embedded(id) {
   const match = html.match(new RegExp('<script id="' + id + '" type="application/json">(.+?)</script>'));
   return JSON.parse(match[1]);
+}
+const story=embedded("story-page"),diagrams=embedded("story-figures");
+const markdown=fs.readFileSync("writeup.md","utf8");
+const navigation=html.match(/<nav aria-label="Research">([\s\S]*?)<\/nav>/)[1];
+assert(navigation.trimEnd().endsWith('<a id="nav-story" href="#search">The search</a>'));
+assert.deepEqual([...navigation.matchAll(/id="nav-([a-z]+)"/g)].map(m=>m[1]),
+  ["overview","explore","results","experiments","verified","story"]);
+assert(!navigation.includes("GitHub"));
+assert.equal((story.match(/<h1 /g)||[]).length,1);
+assert.equal((story.match(/<h2 /g)||[]).length,(markdown.match(/^## /gm)||[]).length);
+assert(!story.includes('href="https://zweistein.arivibes.com/#'));
+for(const [,hash] of markdown.matchAll(/\]\(https:\/\/zweistein\.arivibes\.com\/(#[^)]+)\)/g))
+  assert(story.includes('href="'+hash.replaceAll("&","&amp;")+'"'),hash);
+const illustrations=[...markdown.matchAll(/!\[[^\]]+\]\((research\/figures\/trajectory-[\w-]+\.svg)\)/g)];
+assert(illustrations.length>0);
+assert.equal((story.match(/<img /g)||[]).length,illustrations.length);
+for(const [,path] of illustrations){
+  assert(story.includes('src="'+path+'"'),path);
+  assert.equal(diagrams[path],fs.readFileSync(path,"utf8"));
+}
+// The article swaps two of the static figures for interactive SVGs.
+for(const kind of ["triangle","family"])assert(diagrams["research/figures/trajectory-"+kind+".svg"]);
+const demo=vm.runInNewContext(fs.readFileSync("atlas/zweistein.js","utf8")+"\n"+
+  fs.readFileSync("atlas/story-geometry.js","utf8")+"\n;StoryGeometry");
+const plainCoordinates=points=>JSON.parse(JSON.stringify(points));
+assert.deepEqual(plainCoordinates(demo.turn(0)),[[0,0],[5,0],[1,3]]);
+assert.deepEqual(plainCoordinates(demo.turn(.6)),[[6,3],[1,3],[5,0]]);
+for(const p of [.1,.3,.5,.6,1]){
+  const [a,b,c]=demo.turn(p);
+  assert(Math.abs(b[0]+c[0]-6)<1e-12 && Math.abs(b[1]+c[1]-3)<1e-12);
+  assert(Math.abs(Math.hypot(a[0]-b[0],a[1]-b[1])-5)<1e-12);
+}
+assert.deepEqual(plainCoordinates(demo.shift(1,1,.6)),[0,0]);
+assert.deepEqual(plainCoordinates(demo.shift(1,1,.8)),[5,0]);
+assert.deepEqual(plainCoordinates(demo.shift(1,1,1)),[6,3]);
+for(const b of [.45,41*Math.sqrt(3)/100,1,Math.sqrt(3),2]){
+  const points=demo.hat(b);
+  assert.equal(points.length,14);
+  // Directions in twelfths of a turn, including the closing edge.
+  [-5,-2,0,0,2,-1,1,4,6,3,5,-4,6,-3].forEach((heading,i)=>{
+    const [x,y]=points[i],[u,v]=points[(i+1)%points.length];
+    const length=heading%2?b:1,angle=heading*Math.PI/6;
+    assert(Math.hypot(u-x-length*Math.cos(angle),v-y-length*Math.sin(angle))<1e-12);
+  });
 }
 const data = embedded("snapshot");
 const verified = new Map(embedded("data").map(e => [e.id, e]));
@@ -144,7 +191,7 @@ assert.equal(experiments.get("cairo-shared-connectors").status,"retired");
 
 assert(ids.includes("results") && ids.includes("nav-results"));
 const chapters=[...html.matchAll(/^    \["(\w+)","[^"]+","[^"]+","[^"]+",$/gm)].map(m=>m[1]);
-assert.deepEqual(chapters,["pentagons","regular","hexagons","eight","period","rank","finite","sphinx"]);
+assert.deepEqual(chapters,["zweistein","contacts","pentagons","squares","hat","regular","hexagons","eight","period","rank","finite","sphinx"]);
 for(const [,path] of html.matchAll(/^      "((?:lemmas|searches)\/[^"]+\.md)", \w+\],?$/gm))
   assert(fs.existsSync("research/"+path), path);
 assert.equal([...verified.keys()].filter(k=>k.startsWith("oblique-lattice-")).length,85);
@@ -309,6 +356,53 @@ assert.equal(verified.get("regular-multiple").faces.length,
   JSON.parse(fs.readFileSync("research/certificates/regular-multiple.json")).drawing.faces.length);
 
 
+const hatData=embedded("hat-window");
+assert.deepEqual(hatData,JSON.parse(fs.readFileSync("research/certificates/switch-drawing.json")));
+const Hat=vm.runInNewContext(fs.readFileSync("atlas/hat.js","utf8")+"; hatWindow")(hatData);
+assert.equal(Hat.hats.length,1156);
+assert.equal(hatData.poses.filter(p=>p[3]).length,147);
+for(const zoom of [.04,1,8]){
+  const bounded=Hat.limit(360,275,zoom,[1e7,-1e7]);
+  const again=Hat.limit(360,275,zoom,bounded);
+  assert(bounded.every((v,i)=>Math.abs(v)<1e5&&Math.abs(v-again[i])<1e-7));
+}
+const repeatH3=verified.get("switch-h3");
+assert.equal(repeatH3.faces.length,3);
+const hatScale=diameter({faces:Hat.record.faces.slice(2)})/diameter(repeatH3);
+const unitH3=1/Math.sqrt(21*Math.sqrt(3)/2);
+repeatH3.faces.forEach((face,i)=>{
+  const move=i===0?repeatH3.basis:[[0,0]];
+  for(const [j,z] of face.entries())for(const k of [0,1]){
+    const lifted=z[k]+move.reduce((a,b)=>a+b[k],0);
+    assert(Math.abs(lifted-unitH3*Hat.record.faces[i+2][j][k])<1e-8);
+  }
+});
+for(const [i,p] of Hat.hats.entries()){
+  const [a,b,k,m]=hatData.poses[i];
+  for(const [j,[u,v]] of hatData.points.entries()){
+    const x=u+v/2,y=v*Math.sqrt(3)/2*(m?-1:1),t=k*Math.PI/3;
+    assert(Math.abs(p[j][0]-a-b/2-x*Math.cos(t)+y*Math.sin(t))<1e-10);
+    assert(Math.abs(p[j][1]-b*Math.sqrt(3)/2-x*Math.sin(t)-y*Math.cos(t))<1e-10);
+  }
+  for(const [j,face] of repeatH3.faces.entries()){
+    const expected=distances(face).flat();
+    assert(distances(hatData.pieces[j+2].map(n=>p[n])).flat().every((d,k)=>Math.abs(d-hatScale*expected[k])<1e-7));
+  }
+}
+const square=verified.get("quarter-notch-square");
+assert.equal(square.faces.length,12);
+assert.deepEqual(square.basis,[[1,0],[0,1]]);
+assert.deepEqual(square.kinds,[0,0,1,0,0,1,0,0,1,0,0,1]);
+assert.equal(verified.get("quarter-notch-checkerboard").faces.length,24);
+const seam=y=>[...new Set(square.faces.flat().filter(p=>p[1]===y).map(p=>Math.round(1680*p[0])))].sort((a,b)=>a-b);
+assert.deepEqual(seam(0),[0,585,960,1680]);
+assert.deepEqual(seam(1),[0,720,1095,1680]);
+for(let i=0;i<12;i+=3){
+  const [a,,,,b]=square.faces[i];
+  assert(Math.abs(Math.hypot(a[0]-b[0],a[1]-b[1])*1680-250)<1e-6);
+  assert(square.faces[i+1].some(p=>p[0]===a[0]&&p[1]===a[1]));
+  assert(square.faces[i+1].some(p=>p[0]===b[0]&&p[1]===b[1]));
+}
 const credits=vm.runInNewContext(fs.readFileSync("atlas/attribution.js","utf8")+"; Attribution");
 assert.deepEqual(Object.keys(credits).sort(),[...chapters].sort());
 for(const [chapter,{credit,note,works}] of Object.entries(credits)){
@@ -327,6 +421,9 @@ for(const n of [3,6,9,12]){
 assert.equal(verified.get("sphinx-legal-star-periodic").faces.length,2);
 console.log("Dashboard geometry, sources, evidence, and cohort counts passed.");
 const audit=embedded("source-audit");
+assert(html.includes('href="#results=contacts"'));
+assert(audit.chapters["Lengths and contacts"].includes("distinct-whole.md"));
+assert(audit.chapters["Forced squares"].includes("quarter-notch.md"));
 assert.equal(audit.update,fs.readFileSync("research/literature/website-2026-12-19.md","utf8"));
 for(const name of ["Pentagons","Hexagons","Nine independent lengths"])
   assert(audit.chapters[name].includes("19 December 2026"));
@@ -390,11 +487,73 @@ for(let j=1;j<=35;j++){
   close(side(faces[0],0)-side(faces[2],6),d);
   assert.equal(new Set([faces[0],faces[2]].flatMap(f=>f.map((_,i)=>side(f,i).toFixed(8)))).size,10);
 }
-const papers=embedded("documents");
+const digests=embedded("paper-digests");
+const papers={};
+for(const [path,digest] of Object.entries(digests)){
+  const text=fs.readFileSync(path,"utf8");
+  assert.equal(require("node:crypto").createHash("sha256").update(text).digest("hex"),digest,path);
+  papers[path]=text;
+}
+assert(!html.includes("Save Markdown")&&!ids.includes("paper-download"));
+assert(!ids.includes("e-groups")&&!html.includes('get("groups")'));
+assert(html.indexOf('id="e-description"')<html.indexOf('id="e-key"'));
+assert(!/href="#explore|Explore the infinite tiling/.test(fs.readFileSync("atlas/body.html","utf8")));
+assert(!ids.includes("zweistein-link")&&!html.includes("Zweistein chapter"));
+assert(audit.chapters["Pentagon + heptagon"].includes("Bayly"));
+assert(ids.includes("experiment-guide")&&ids.includes("experiment-gloss"));
+assert(html.includes('class="project-credit"'));
+assert(html.includes('A project by <a href="https://arivibes.com/">Ariel Elkin</a> and his AI collaborators.'));
+{
+  // Exercise the same metadata and special entries as the rendered viewer.
+  const source=["fibonacci","golden","sphinx","multiplier","hat","view"].map(file=>
+    fs.readFileSync("atlas/"+file+".js","utf8")).join("\n");
+  const document={getElementById:id=>({textContent:JSON.stringify(embedded(id))})};
+  const {entries,collectionOrder,current}=vm.runInNewContext(
+    source.split("function setup(c)")[0]+";({entries,collectionOrder,current})",{document});
+  assert.equal(current,collectionOrder[0]);
+  assert.equal(collectionOrder.length,entries.length);
+  assert.equal(new Set(collectionOrder).size,entries.length);
+  const keys=entries.map((record,i)=>{
+    const sides=Array.from(new Set(record.kinds),kind=>record.faces[record.kinds.indexOf(kind)].length).sort((x,y)=>x-y);
+    const count=record.id==="golden-stripe-hexagons"?100:sides.length;
+    return [count===1?101:count,...sides,i];
+  });
+  const sequence=Array.from(collectionOrder,i=>keys[i]);
+  assert.equal(sequence[0][0],2);
+  assert.equal(sequence.at(-1)[0],101);
+  assert.equal(sequence.findIndex(key=>key[0]===100)+1,sequence.findIndex(key=>key[0]===101));
+  for(let i=1;i<sequence.length;i++){
+    const a=sequence[i-1],b=sequence[i];
+    const j=a.findIndex((value,k)=>value!==b[k]);
+    assert(a[j]<b[j],"numeric side order, stable on ties: "+a+" before "+b);
+  }
+}
+assert(!ids.includes("documents"));
+assert(!/zenodo|andrewbayly/i.test(html.slice(html.indexOf('<div id="overview">'),html.indexOf('<section id="results"'))));
+for(const id of ["picks","tiling-highlights","infinite-preview"])assert(ids.includes(id),id);
+const pickViews=vm.runInNewContext(html.match(/const picks=(\[[\s\S]*?\])\.map\(\(\[slug/)[1]);
+assert.equal(pickViews.length,14);
+assert.equal(pickViews.map(p=>p[0]).join(","),[
+  "right-pentagon-isolated-angle","cairo-ring-759","obtuse-three-267",
+  "sphinx-triangle-trapezoid-plane","adjacent-corner-octagon-chains",
+  "oblique-lattice-511bde448085","cairo-repeat-522-8-0","cairo-ring-46",
+  "affine-mirror-hexagons","penrose-spoke-36-pentagon-alone","obtuse-octagon-12",
+  "cairo-orbit7-flat459-2","exceptional-flank","crown-3"
+].join(","));
+assert.equal(pickViews.map(p=>p[1]+"@"+p[2]).join(","),"garden@0.33,blue@0.235,garden@0.42,clay@0.83,garden@0.42,blue@0.44,clay@0.28,blue@0.27,blue@0.43,graph@0.47,blue@0.36,clay@0.32,garden@0.405,clay@0.355");
+assert.equal(pickViews.filter(p=>verified.has(p[0])).length,13);
+
 assert.equal(papers["research-protocol.md"],fs.readFileSync("research-protocol.md","utf8"));
 for(const name of ["structural","constructions"])
   assert.equal(papers["research/literature/priority-"+name+"-2026-12-19.md"],audit[name]);
-assert(html.includes('id="paper-note"'));
+assert(!html.includes('id="paper-note"'));
+const pages=embedded("paper-pages");
+assert.deepEqual(Object.keys(pages),Object.keys(papers));
+const renderPaper=path=>require("node:zlib").gunzipSync(Buffer.from(pages[path],"base64")).toString();
+const proofPage=renderPaper("research/proofs/zweistein.md");
+assert(proofPage.includes('<h2 id="2-exact-construction">'));
+for(const feature of ["<strong>", "<table", "<a href=", "<pre><code", "<img "])assert(proofPage.includes(feature),feature);
+assert(renderPaper("discovery-log.md").includes("<math "));
 assert(html.includes("#tiling=obtuse-binary-00001-0001011&cell=1"));
 for(const name of ["lemmas/golden-filler-partial","reviews/golden-filler-realization",
   "reviews/opposite-cut-mixed-contact-filter","reviews/opposite-cut-symbolic-hexagonal-reduction",
@@ -404,7 +563,7 @@ for(const name of ["lemmas/golden-filler-partial","reviews/golden-filler-realiza
 }
 for(const [,path] of html.matchAll(/^      "((?:lemmas|searches)\/[^"]+\.md)", \w+\],?$/gm))
   assert.equal(papers["research/"+path], fs.readFileSync("research/"+path,"utf8"));
-for(const path of ["lemmas/obtuse-three-final.md","lemmas/obtuse-four.md","lemmas/sphinx-periodic-approximants.md",
+for(const path of ["lemmas/quarter-notch.md","reviews/quarter-notch.md","lemmas/obtuse-three-final.md","lemmas/obtuse-four.md","lemmas/sphinx-periodic-approximants.md",
   "reviews/sphinx-approximants-equality-review.md"]) assert(papers["research/"+path]);
 
 const bee=experiments.get("a2-labels");
@@ -482,7 +641,11 @@ for(const path of [data.q6.review, "research/discovery/smith-refinement-2026-12-
 for(const excerpt of Object.values(audit.chapters))
   for(const [,path] of excerpt.matchAll(/arielelkin\/zweistein\/blob\/main\/([\w./-]+\.md)/g))
     assert(papers[path],path);
-const [turn,shifted]=experiments.get("penrose-moving-chords").patches;
+const penroseChords=experiments.get("penrose-moving-chords");
+assert.equal(penroseChords.status,"retired");
+assert.match(penroseChords.caption,/comparison pentagon.*no candidate/i);
+assert(!html.includes("Attempt ruled out"));
+const [turn,shifted]=penroseChords.patches;
 assert.equal(shifted.repeat,"split-hexagon-a-alone");
 assert.equal(shifted.faces.length,18);
 assert.equal(turn.joint.length,2);
@@ -503,6 +666,16 @@ function interior(f,j){
   const a=ray(j-1),b=ray(j+1);
   return Math.acos((a[0]*b[0]+a[1]*b[1])/(Math.hypot(...a)*Math.hypot(...b)))*180/Math.PI;
 }
+{
+  const {faces,kinds}=verified.get("regular-needle-pair");
+  assert.deepEqual(kinds,[0,1,0,1]);
+  faces.forEach((face,i)=>{
+    assert.equal(face.length,5);
+    assert(face.every((_,j)=>Math.abs(side(face,j)-side(faces[0],0))<1e-8));
+    if(kinds[i]===1)assert(face.every((_,j)=>Math.abs(interior(face,j)-108)<1e-6));
+    else assert(Math.abs(interior(face,0)-36)<1e-6);
+  });
+}
 for(const [id,n,angles,units,equal] of [
   ["regular-multiple",4,[126,144,144,126,120,120,120],[0,1,2],[3,6]],
   ["regular-heptagon-partner-abbccbc",8,[144,124,124,128,128,124,128],[0,2,4,6],[1,3]]
@@ -513,20 +686,48 @@ for(const [id,n,angles,units,equal] of [
   assert.deepEqual(h.flatMap((_,j)=>Math.abs(side(h,j)-side(faces[0],0))<1e-6?[j]:[]),units);
   assert(Math.abs(side(h,equal[0])-side(h,equal[1]))<1e-6);
 }
-for(const [id,counts] of [["resonant-honeycomb",[6,3]],["hexagon-weave-32",[5,5]]]){
+for(const [id,counts] of [["hexagon-weave-1",[2,3]],["hexagon-weave-15",[3,3]],["resonant-honeycomb",[6,3]],["hexagon-weave-32",[5,5]]]){
   const {faces,kinds}=verified.get(id);
   const lengths=counts.map((_,i)=>{
     const f=faces[kinds.indexOf(i)];
     return new Set(f.map((_,j)=>side(f,j).toFixed(6)));
   });
   assert.deepEqual(lengths.map(s=>s.size),counts);
-  assert.equal([...lengths[0]].filter(x=>lengths[1].has(x)).length,id==="resonant-honeycomb"?3:4);
+  assert.equal([...lengths[0]].filter(x=>lengths[1].has(x)).length,["hexagon-weave-1","hexagon-weave-15"].includes(id)?2:id==="resonant-honeycomb"?3:4);
 }
 // The actual split is 19/42 measured from vertex 2 of face 0.
 {
   const {faces,basis:[u,v]}=verified.get("sphinx-sliding-slot"),[a,b]=faces[0].slice(2,4);
   for(const [i,j,k] of [[1,0,1],[2,4,0]])for(const d of [0,1])
     assert(Math.abs(faces[i][j][d]-u[d]+k*v[d]-a[d]-(b[d]-a[d])*19/42)<1e-8);
+}
+// The contacts chapter uses a whole-edge witness and a Cairo pair
+// satisfying the hypotheses of the independent whole-edge obstruction.
+{
+  const {faces,basis:[u,v]}=verified.get("hexagon-weave-57");
+  const unit=side(faces[0],0);
+  for(const [i,word] of [[0,[1,4,5,2,3,6]],[1,[1,5,6,2,4,7]]])
+    assert(word.every((n,j)=>Math.abs(side(faces[i],j)/unit-n)<1e-7));
+  const edges=faces.flatMap(f=>f.map((a,j)=>[a,f[(j+1)%6]]));
+  const det=(a,b)=>a[0]*b[1]-a[1]*b[0];
+  const sub=(a,b)=>a.map((x,i)=>x-b[i]);
+  for(const [a,b] of edges)assert(edges.some(([c,d])=>{
+    const t=sub(a,d),delta=sub(t,sub(b,c));
+    return Math.hypot(...delta)<1e-8&&[u,v].every(z=>{
+      const n=det(t,z)/det(u,v);
+      return Math.abs(n-Math.round(n))<1e-8;
+    });
+  }));
+  const cairo=verified.get("cairo-swapped-arms");
+  assert.equal(cairo.faces.length,4);
+  for(const f of cairo.faces){
+    const angles=f.map((_,j)=>Math.round(interior(f,j)));
+    assert(angles.concat(angles).join(",").includes("90,120,90,120,120"));
+    assert.equal(new Set(f.map((_,j)=>side(f,j).toFixed(6))).size,5);
+  }
+  for(const doc of ["lemmas/distinct-whole","reviews/distinct-whole",
+    "lemmas/cairo-distinct-side-edge-obstruction","lemmas/partial-contact-cairo-swapped-arms-periodic"])
+    assert(papers["research/"+doc+".md"]);
 }
 const yPair=experiments.get("y-pentagons");
 assert.equal(yPair.patches.length,4);
@@ -546,4 +747,174 @@ for(const [i,p] of yPair.patches.entries()){
     }
   }
   if(i)assert(p.endpointAngles.some(v=>v<135));
+}
+
+// Independently project all parent placements and check the external T.
+{
+  const data=embedded("heptagon-window");
+  const source=JSON.parse(fs.readFileSync("research/certificates/switch-heptagon.json"));
+  assert.deepEqual(data,JSON.parse(fs.readFileSync("research/certificates/heptagon-window.json")));
+  for(const key of ["pieces","points"])assert.deepEqual(data[key],source[key]);
+  const model=vm.runInNewContext(fs.readFileSync("atlas/hat.js","utf8")+"; hatWindow")(data,true);
+  assert.equal(model.record.id,source.id);
+  assert.deepEqual([...model.record.kinds],source.kinds);
+  assert.equal(model.hats.length,1156);
+  assert.equal(data.poses.filter(p=>p[3]).length,147);
+  for(const [i,hat] of model.hats.entries()){
+    const [u,v,k,m]=data.poses[i],t=k*Math.PI/3;
+    for(const [j,[X,Y]] of data.points.entries()){
+      const a=X/200,y=Y*Math.sqrt(3)/200*(m?-1:1);
+      assert(Math.abs(hat[j][0]-u/200-a*Math.cos(t)+y*Math.sin(t))<1e-10);
+      assert(Math.abs(hat[j][1]-v*Math.sqrt(3)/200-a*Math.sin(t)-y*Math.cos(t))<1e-10);
+    }
+  }
+  const outside=vm.runInNewContext(fs.readFileSync("atlas/zweistein.js","utf8")+"; outsidePentagon")(model);
+  const gap=([x,y],[a,b])=>Math.hypot(x-a,y-b);
+  for(const [j,i] of [[1,9],[2,8],[3,7]])assert(gap(outside[j],model.reference[i])<1e-10);
+  assert(Math.abs(gap(outside[2],model.reference[14])-13/25)<1e-10);
+  assert(Math.abs(gap(outside[3],model.reference[14])-12/25)<1e-10);
+  assert(model.seams.length===4);
+  for(const [a,b] of model.seams){
+    assert(Math.abs(gap(model.reference[a],model.reference[b])-Math.sqrt(13)/4)<1e-10);
+    assert.deepEqual(data.pieces.filter(f=>f.includes(a)&&f.includes(b)).map(f=>f.length),[5,7]);
+  }
+  assert(papers["research/proofs/zweistein.md"]);
+  assert(html.includes('href="#results=zweistein"'));
+  assert(credits.zweistein.works.some(w=>w[0]==="Andrew Bayly"));
+}
+{
+  const figures=embedded("proof-figures");
+  const manuscript=papers["research/proofs/zweistein.md"];
+  assert.equal(Object.keys(figures).length,5);
+  for(const [name,svg] of Object.entries(figures)){
+    assert.equal(svg,fs.readFileSync(name,"utf8"));
+    const parent=name.includes("multiplier")?papers["research/searches/multiplier-junctions.md"]:manuscript;
+    assert(parent.includes("../"+name.slice("research/".length)));
+  }
+  for(const name of ["reviews/heptagon-family","reviews/heptagon-75","reviews/heptagon-entire",
+      "literature/zweistein-2026-12-20","lemmas/pentagons-five-short","reviews/pentagons-five-short"]){
+    const path="research/"+name+".md";
+    assert.equal(papers[path],fs.readFileSync(path,"utf8"));
+  }
+  const geometry=vm.runInNewContext(fs.readFileSync("atlas/zweistein.js","utf8")+"; familyGeometry");
+  const fixed=geometry(.48,.25);
+  const close=(a,b)=>assert(Math.abs(a-b)<1e-10);
+  const z=Math.sqrt(3);
+  for(const [i,[u,v]] of embedded("heptagon-window").points.entries()){
+    close(fixed.points[i][0],u/200);
+    close(fixed.points[i][1],v*z/200);
+  }
+  close(geometry(208/299,(240*z-357.5)/299).b,240/299);
+  for(const t of [66,67.5,70,72,75,80,82.5,84]){
+    const c=z/(2*Math.tan(t*Math.PI/180));
+    for(const x of [.01,.48,.99]){
+      const {points,b,t:angle}=geometry(x,c);
+      const d=(i,j)=>Math.hypot(...points[i].map((v,k)=>v-points[j][k]));
+      close(t,angle);
+      close(d(14,7),x);
+      close(d(14,8),1-x);
+      close(d(0,12),b);
+      for(const [i,j] of [[15,13],[4,14],[8,16],[16,15]])close(d(i,j),Math.hypot(c,z/2));
+    }
+  }
+}
+
+// The explorer uses an infinite nested substitution. Test actual camera
+// windows well outside the saved illustration and compare the center to it.
+{
+  const moduleSource=fs.readFileSync("research/searches/infinite-hat.js","utf8");
+  assert(html.includes(moduleSource));
+  const patch=vm.runInNewContext(moduleSource+"; InfiniteHat.create()");
+  const family=vm.runInNewContext(fs.readFileSync("atlas/zweistein.js","utf8")+"; familyGeometry");
+  const original=embedded("heptagon-window");
+  const key=([x,y,k,m])=>[Math.round(x*1e7),Math.round(y*1e7),k,m].join(",");
+  const scaled=original.poses.map(([u,v,k,m])=>[u/200,v*Math.sqrt(3)/200,k,m]);
+  const radius=Math.ceil(Math.max(...scaled.flatMap(([x,y])=>[Math.abs(x),Math.abs(y)])));
+  const poses=patch.query(-radius,-radius,radius,radius,.48,.25);
+  const known=new Set(poses.map(key));
+  assert.equal(known.size,poses.length);
+  assert(scaled.every(p=>known.has(key(p))));
+  for(const [x,c] of [[.01,.01],[.48,.25],[.99,.49]]){
+    const {points,b,angles,sides}=family(x,c);
+    assert(b!==1);
+    // Compare every displayed angle with the actual adjacent edge vectors.
+    angles.forEach((list,k)=>{
+      const polygon=original.pieces[k?4:1].map(j=>points[j]);
+      assert.equal(list.length,polygon.length);
+      list.forEach((degrees,i)=>{
+        const [u,v]=polygon[i];
+        const ray=j=>{const [a,b]=polygon[(j+list.length)%list.length];return [a-u,b-v]};
+        const [a,b]=ray(i-1),[c,d]=ray(i+1);
+        close(degrees,Math.atan2(Math.abs(a*d-b*c),a*c+b*d)*180/Math.PI);
+        if(k)close(sides[i],Math.hypot(c,d));
+      });
+    });
+    for(const [cx,cy] of [[-1244.23,500.86],[310457.41,-987653.72]]){
+      const box=[cx-6,cy-4,cx+6,cy+4,x,c];
+      const tiles=patch.query(...box);
+      const near=patch.query(cx-4,cy-3,cx+4,cy+3,x,c);
+      const full=new Set(tiles.map(key));
+      assert(near.length&&near.every(p=>full.has(key(p))));
+      const polygons=tiles.flatMap(([u,v,k,m])=>{
+        const a=Math.cos(k*Math.PI/3),d=Math.sin(k*Math.PI/3);
+        const vertices=points.map(([X,Y])=>[u-cx+a*X-d*Y*(m?-1:1),v-cy+d*X+a*Y*(m?-1:1)]);
+        return original.pieces.map(f=>f.map(i=>vertices[i]));
+      });
+      for(let i=0;i<80;i++){
+        const sx=12*((i*.61803398875+.391)%1)-6,sy=8*((i*.41421356237+.217)%1)-4;
+        const hits=polygons.filter(f=>{
+          const signs=f.map(([a,b],j)=>{
+            const [u,v]=f[(j+1)%f.length];
+            return (u-a)*(sy-b)-(v-b)*(sx-a)>0;
+          });
+          return signs.every(z=>z===signs[0]);
+        });
+        assert.equal(hits.length,1,"world point must belong to one piece");
+      }
+    }
+  }
+  const colorsSource=fs.readFileSync("research/searches/hat-colors.js","utf8");
+  assert(html.includes(colorsSource));
+  const colors=vm.runInNewContext(colorsSource+"; HatColors");
+  assert.equal(colors.modes.map(m=>m.id).join(","),"shape,position,hand,axis,metatile,supertile,strips");
+  assert.equal(colors.palettes.map(p=>p.id).join(","),"original,lagoon,ember,iris,ink");
+  const strips=patch.query(-radius,-radius,radius,radius,.48,.25,true,true);
+  assert(strips.some(p=>p[6]!==3));
+  assert(strips.every(p=>Number.isInteger(p[6])&&p[6]>=0&&p[6]<=3));
+  for(const {id:palette} of colors.palettes){
+    for(const {id} of colors.modes){
+      const legend=colors.legend(id,palette);
+      for(const [,,k,m,b,t,i] of strips.slice(0,120)){
+        const row=colors.colors(id,k,m,b,t,palette,i);
+        assert(row.every(hex=>legend.some(pair=>pair[1]===hex)));
+        if(id==="strips")assert(row.every(hex=>hex===legend[i][1]));
+      }
+    }
+  }
+  const fit=vm.runInNewContext(fs.readFileSync("atlas/explore.js","utf8").split("const Explorer=")[0]+";explorerModeZoom");
+  for(const {id,description} of colors.modes){
+    assert(description.length>50);
+    for(const scale of [52,100,150]){
+      const ceiling={metatile:.32,supertile:.13,strips:7/scale}[id];
+      assert.equal(fit(id,2,scale),ceiling??2);
+      assert.equal(fit(id,.04,scale),.04);
+    }
+  }
+  const annotated=patch.query(-radius,-radius,radius,radius,.48,.25,true);
+  assert.equal(annotated.length,known.size);
+  for(const p of annotated){
+    assert(known.has(key(p)));
+    const [,,k,m,base,supertype]=p;
+    for(const n of [base,supertype])assert(Number.isInteger(n)&&n>=0&&n<4);
+    for(const {id,legend} of colors.modes){
+      const fills=colors.colors(id,k,m,base,supertype);
+      assert.equal(fills.length,5);
+      assert(fills.every(hex=>legend.some(row=>row[1]===hex)));
+      if(id==="shape")assert(fills.every((hex,i)=>hex===legend[i===4?1:0][1]));
+    }
+  }
+  for(const id of ["e-hue","e-var","e-light","e-layer","e-line"])assert(!ids.includes(id));
+  for(const id of ["nav-explore","explore","e-plane","e-x","e-c","e-shapes","e-corners","e-angles","e-locate","e-inspect","e-palettes","e-corner-hint","e-parents","e-seams","e-key","e-description"])
+    assert(ids.includes(id),id);
+  assert(html.includes('href="#explore"'));
 }

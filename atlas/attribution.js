@@ -1,11 +1,44 @@
 // Each note separates published antecedents from this repository's proof or adaptation.
 const Attribution = {
+  zweistein: {
+    credit:"Hat relatives and convex dissections",
+    note:"Bayly introduced the two-parameter cut. His October preprint gives a computer-assisted argument at x = 208/299 and b = 240/299. Our proof establishes forced grouping and aperiodicity throughout the region above. It leaves open whether the counts of surviving local neighborhoods in his computation stay constant. Bayly announced a hand proof in December. We could not verify its scope and claim no priority. Smith and coauthors supply the Hat and its change of side ratio. Sugimoto’s earlier Tile(1,1) cut uses two pentagon types and a heptagon and excludes reflections.",
+    works:[
+      ["Andrew Bayly","An Aperiodic Set of Two Convex Polygons","October 2026","https://doi.org/10.5281/zenodo.23845916"],
+      ["Smith, Myers, Kaplan and Goodman-Strauss","An aperiodic monotile","§§1.3 and 6, Theorems 1.1, 2.1 and 6.1","https://arxiv.org/html/2303.10798v3#S6"],
+      ["Teruhisa Sugimoto","Aperiodic sets of three types of convex polygons","§2.2, Figure 15","https://arxiv.org/pdf/2404.00534#page=14"]
+    ]
+  },
+  contacts: {
+    credit:"Whole sides and a repeating alternative",
+    note:"Sugimoto establishes a periodic alternative when a single convex polygon tiles edge to edge. Zhu, Wang and Yan classify the hexagons that tile alone under their vertex condition. The project handles two convex shapes of any side counts when lengths are distinct within each one.",
+    works:[
+      ["Teruhisa Sugimoto","Convex Polygons for Aperiodic Tiling","Theorem 1 and §3","https://arxiv.org/pdf/1602.06372"],
+      ["Ze Zhu, Erxiao Wang and Min Yan","Hexagonal Tiling of the Plane","Main Theorem","https://arxiv.org/pdf/2508.01404"]
+    ]
+  },
   pentagons: {
     credit:"Related work · one pentagon or two fixed pentagons",
     note:"Zhu and Wang classify symmetries of repeating mixtures of two specific pentagons. The project proves a repeat always exists for tileable two-angle pairs, across all side lengths. The three-angle reduction also uses Rao’s classification.",
     works:[
       ["Jie Zhu and Erxiao Wang", "The Full Wallpaper Groups of Doubly Periodic Mixed Cairo–Prismatic Tilings", "Theorem 1.1 and Lemma 2.1, pp. 2–3", "https://arxiv.org/pdf/2612.10328#page=2"],
       ["Michaël Rao", "Exhaustive search of convex pentagons which tile the plane", "§§2–4 and Table 2", "https://arxiv.org/pdf/1708.00274"]
+    ]
+  },
+  hat: {
+    credit:"The Hat family and its dissections",
+    note:"Smith and coauthors established existence and aperiodicity for this Hat. Jowers and Moat connect vertices in related tilings to make several polygon types. Here each Hat splits into five pieces of just two shapes. The project transfers nonrepetition through the cut by matching groups. The separate repeat belongs to Reinhardt’s classical H3 family.",
+    works:[
+      ["Smith, Myers, Kaplan and Goodman-Strauss","An aperiodic monotile","Theorems 2.1 and 6.1","https://arxiv.org/pdf/2303.10798"],
+      ["Jowers and Moat","What Lies Beneath a Family of Aperiodic Monotilings","Bridges 2025","https://www.archive.bridgesmathart.org/2025/bridges2025-169.pdf"]
+    ]
+  },
+  squares: {
+    credit:"Forced assemblies",
+    note:"Sugimoto cuts a nonconvex tile into convex pieces of three types and restricts reflections to obtain aperiodicity. Here two types suffice to force a larger shape even with reflections. That shape is a square, so the pair can repeat. The project proves both minimum counts for this pair and a separate length criterion for pentagon pairs with an edge-to-edge tiling.",
+    works:[
+      ["Teruhisa Sugimoto","Aperiodic sets of three types of convex polygons","§§1–2","https://arxiv.org/abs/2404.00534"],
+      ["David Eppstein","Dissection gallery","Rearranging pieces at prescribed densities","https://ics.uci.edu/~eppstein/junkyard/distile/"]
     ]
   },
   regular: {
@@ -26,7 +59,7 @@ const Attribution = {
   },
   hexagons: {
     credit:"Related work · partial contacts and single hexagons",
-    note:"Frettlöh, Glazyrin and Lángi proved that normal hexagon tilings have only finitely many T-junctions. Zhu, Wang and Yan study congruent hexagons. The project bounds the repeat size for two shapes with opposite right angles and separately proves repetition from the counts of side lengths.",
+    note:"Frettlöh, Glazyrin and Lángi proved that normal hexagon tilings have only finitely many T-junctions. Zhu, Wang and Yan study congruent hexagons. The project bounds the repeat size for two shapes with opposite right angles and separately proves repetition from three or more distinct lengths across both shapes.",
     works:[
       ["Dirk Frettlöh, Alexey Glazyrin and Zsolt Lángi", "Hexagon tilings of the plane that are not edge-to-edge", "Corollary 1, p. 2", "https://arxiv.org/pdf/1911.12752#page=2"],
       ["Ze Zhu, Erxiao Wang and Min Yan", "Hexagonal Tiling of the Plane", "Main Theorem, p. 4", "https://arxiv.org/pdf/2508.01404#page=4"]

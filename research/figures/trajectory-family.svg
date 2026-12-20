@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 295" role="img" aria-labelledby="title desc">
+<title id="title">Three members of the Hat family</title>
+<desc id="desc">Green steps have length one. Orange steps have lengths √3, 1 and ½ respectively. The turns are identical in all three outlines. The bottom horizontal side consists of two steps.</desc>
+<rect width="960" height="295" fill="#fffdf5"/>
+<g stroke-linejoin="round" stroke-linecap="round" font-family="Helvetica Neue,Arial,sans-serif" font-weight="600">
+<polygon points="100.5,147.49 33,186.46 55.5,225.43 100.5,225.43 145.5,225.43 168,186.46 235.5,225.43 303,186.46 280.5,147.49 235.5,147.49 235.5,69.54 168,30.57 145.5,69.54 100.5,69.54" fill="#f4f0e2" stroke="none" stroke-width="0"/>
+<polyline points="100.5,147.49 33,186.46" fill="none" stroke="#b65b29" stroke-width="7"/>
+<polyline points="33,186.46 55.5,225.43" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="55.5,225.43 100.5,225.43" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="100.5,225.43 145.5,225.43" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="145.5,225.43 168,186.46" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="168,186.46 235.5,225.43" fill="none" stroke="#b65b29" stroke-width="7"/>
+<polyline points="235.5,225.43 303,186.46" fill="none" stroke="#b65b29" stroke-width="7"/>
+<polyline points="303,186.46 280.5,147.49" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="280.5,147.49 235.5,147.49" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="235.5,147.49 235.5,69.54" fill="none" stroke="#b65b29" stroke-width="7"/>
+<polyline points="235.5,69.54 168,30.57" fill="none" stroke="#b65b29" stroke-width="7"/>
+<polyline points="168,30.57 145.5,69.54" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="145.5,69.54 100.5,69.54" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="100.5,69.54 100.5,147.49" fill="none" stroke="#b65b29" stroke-width="7"/>
+<circle cx="100.5" cy="147.49" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="33" cy="186.46" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="55.5" cy="225.43" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="100.5" cy="225.43" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="145.5" cy="225.43" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="168" cy="186.46" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="235.5" cy="225.43" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="303" cy="186.46" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="280.5" cy="147.49" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="235.5" cy="147.49" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="235.5" cy="69.54" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="168" cy="30.57" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="145.5" cy="69.54" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="100.5" cy="69.54" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<text x="168" y="264" text-anchor="middle" fill="#21453d" font-size="25">Hat · 1 and √3</text>
+<polygon points="412.5,139.25 373.53,161.75 396.03,200.72 441.03,200.72 486.03,200.72 508.53,161.75 547.5,184.25 586.47,161.75 563.97,122.78 518.97,122.78 518.97,77.78 480,55.28 457.5,94.25 412.5,94.25" fill="#f4f0e2" stroke="none" stroke-width="0"/>
+<polyline points="412.5,139.25 373.53,161.75" fill="none" stroke="#b65b29" stroke-width="7"/>
+<polyline points="373.53,161.75 396.03,200.72" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="396.03,200.72 441.03,200.72" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="441.03,200.72 486.03,200.72" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="486.03,200.72 508.53,161.75" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="508.53,161.75 547.5,184.25" fill="none" stroke="#b65b29" stroke-width="7"/>
+<polyline points="547.5,184.25 586.47,161.75" fill="none" stroke="#b65b29" stroke-width="7"/>
+<polyline points="586.47,161.75 563.97,122.78" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="563.97,122.78 518.97,122.78" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="518.97,122.78 518.97,77.78" fill="none" stroke="#b65b29" stroke-width="7"/>
+<polyline points="518.97,77.78 480,55.28" fill="none" stroke="#b65b29" stroke-width="7"/>
+<polyline points="480,55.28 457.5,94.25" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="457.5,94.25 412.5,94.25" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="412.5,94.25 412.5,139.25" fill="none" stroke="#b65b29" stroke-width="7"/>
+<circle cx="412.5" cy="139.25" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="373.53" cy="161.75" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="396.03" cy="200.72" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="441.03" cy="200.72" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="486.03" cy="200.72" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="508.53" cy="161.75" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="547.5" cy="184.25" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="586.47" cy="161.75" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="563.97" cy="122.78" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="518.97" cy="122.78" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="518.97" cy="77.78" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="480" cy="55.28" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="457.5" cy="94.25" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="412.5" cy="94.25" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<text x="480" y="264" text-anchor="middle" fill="#21453d" font-size="25">Equal · 1 and 1</text>
+<polygon points="724.5,133.63 705.01,144.88 727.51,183.85 772.51,183.85 817.51,183.85 840.01,144.88 859.5,156.13 878.99,144.88 856.49,105.9 811.49,105.9 811.49,83.4 792,72.15 769.5,111.13 724.5,111.13" fill="#f4f0e2" stroke="none" stroke-width="0"/>
+<polyline points="724.5,133.63 705.01,144.88" fill="none" stroke="#b65b29" stroke-width="7"/>
+<polyline points="705.01,144.88 727.51,183.85" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="727.51,183.85 772.51,183.85" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="772.51,183.85 817.51,183.85" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="817.51,183.85 840.01,144.88" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="840.01,144.88 859.5,156.13" fill="none" stroke="#b65b29" stroke-width="7"/>
+<polyline points="859.5,156.13 878.99,144.88" fill="none" stroke="#b65b29" stroke-width="7"/>
+<polyline points="878.99,144.88 856.49,105.9" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="856.49,105.9 811.49,105.9" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="811.49,105.9 811.49,83.4" fill="none" stroke="#b65b29" stroke-width="7"/>
+<polyline points="811.49,83.4 792,72.15" fill="none" stroke="#b65b29" stroke-width="7"/>
+<polyline points="792,72.15 769.5,111.13" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="769.5,111.13 724.5,111.13" fill="none" stroke="#216352" stroke-width="7"/>
+<polyline points="724.5,111.13 724.5,133.63" fill="none" stroke="#b65b29" stroke-width="7"/>
+<circle cx="724.5" cy="133.63" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="705.01" cy="144.88" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="727.51" cy="183.85" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="772.51" cy="183.85" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="817.51" cy="183.85" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="840.01" cy="144.88" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="859.5" cy="156.13" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="878.99" cy="144.88" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="856.49" cy="105.9" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="811.49" cy="105.9" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="811.49" cy="83.4" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="792" cy="72.15" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="769.5" cy="111.13" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<circle cx="724.5" cy="111.13" r="3.8" fill="#21453d" stroke="#fffdf5" stroke-width="2.4"/>
+<text x="792" y="264" text-anchor="middle" fill="#21453d" font-size="25">Shorter · 1 and ½</text>
+</g>
+</svg>

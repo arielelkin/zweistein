@@ -162,4 +162,16 @@ def result_audit():
                     excerpt = body
                 chapters[name] = chapters.get(name, "") + "<h4>" + escape(title) + " · 19 December 2026</h4>" + "".join(
                     block(t) for t in excerpt.strip().split("\n\n"))
+    boundary = (REPO / source("research/literature/two-convex-primary-boundary-2026-10-19.md")).read_text()
+    comparison = (REPO / source("research/literature/zweistein-2026-12-20.md")).read_text()
+    chapters["Pentagon + heptagon"] = "".join(block(t) for t in comparison.split("## What was already public", 1)[1]
+                                    .split("## Exact identification", 1)[0].strip().split("\n\n"))
+    chapters["Lengths and contacts"] = "<h4>Whole sides · 19 December 2026</h4>" + "".join(
+        block(t) for t in boundary.split("\n\n") if t.startswith((
+            "The closest unrestricted in-project", "For partial contacts the", "Rechecked [Sugimoto,")))
+    for chapter, heading in (("Forced squares", "Forced assemblies and two minimum repeats"),
+                             ("Cutting the Hat", "Five-piece Hat dissection")):
+        title, body = boundary.split("### " + heading + ", ", 1)[1].split("\n", 1)
+        chapters[chapter] = "<h4>" + escape(heading + " · " + title) + "</h4>" + "".join(
+            block(t) for t in body.split("\n#", 1)[0].strip().split("\n\n"))
     return dict(raw=raw, update=update, chapters=chapters, **files)

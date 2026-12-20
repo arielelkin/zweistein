@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 396" role="img" aria-labelledby="title desc">
+<title id="title">The square and the Hat relative</title>
+<desc id="desc">On the left two pentagon shapes always group into squares of twelve. On the right a Hat relative is cut into two pentagons and three hexagons. Its hexagons can leave the group and tile alone.</desc>
+<rect width="960" height="396" rx="16" fill="#fffdf5"/>
+<g stroke-linejoin="round" stroke-linecap="round" font-family="Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="26">
+<polygon points="147.88,202.57 175.57,249.57 236.00,231.95 236.00,169.00 173.05,169.00" fill="#df9f70" stroke="#21453d" stroke-width="2.65"/>
+<polygon points="155.43,108.57 95.00,126.20 95.00,189.14 147.88,202.57 173.05,169.00" fill="#df9f70" stroke="#21453d" stroke-width="2.65"/>
+<polygon points="95.00,189.14 95.00,310.00 193.20,310.00 175.57,249.57 147.88,202.57" fill="#a796ca" stroke="#21453d" stroke-width="2.65"/>
+<polygon points="269.57,257.12 316.57,229.43 298.95,169.00 236.00,169.00 236.00,231.95" fill="#df9f70" stroke="#21453d" stroke-width="2.65"/>
+<polygon points="175.57,249.57 193.20,310.00 256.14,310.00 269.57,257.12 236.00,231.95" fill="#df9f70" stroke="#21453d" stroke-width="2.65"/>
+<polygon points="256.14,310.00 377.00,310.00 377.00,211.80 316.57,229.43 269.57,257.12" fill="#a796ca" stroke="#21453d" stroke-width="2.65"/>
+<polygon points="324.12,135.43 296.43,88.43 236.00,106.05 236.00,169.00 298.95,169.00" fill="#df9f70" stroke="#21453d" stroke-width="2.65"/>
+<polygon points="316.57,229.43 377.00,211.80 377.00,148.86 324.12,135.43 298.95,169.00" fill="#df9f70" stroke="#21453d" stroke-width="2.65"/>
+<polygon points="377.00,148.86 377.00,28.00 278.80,28.00 296.43,88.43 324.12,135.43" fill="#a796ca" stroke="#21453d" stroke-width="2.65"/>
+<polygon points="202.43,80.88 155.43,108.57 173.05,169.00 236.00,169.00 236.00,106.05" fill="#df9f70" stroke="#21453d" stroke-width="2.65"/>
+<polygon points="296.43,88.43 278.80,28.00 215.86,28.00 202.43,80.88 236.00,106.05" fill="#df9f70" stroke="#21453d" stroke-width="2.65"/>
+<polygon points="215.86,28.00 95.00,28.00 95.00,126.20 155.43,108.57 202.43,80.88" fill="#a796ca" stroke="#21453d" stroke-width="2.65"/>
+<polygon points="95.00,310.00 95.00,28.00 377.00,28.00 377.00,310.00" fill="none" stroke="#21453d" stroke-width="4"/>
+<polygon points="578.33,189.01 509.00,229.04 555.22,309.10 647.67,309.10 647.67,229.04" fill="#df9f70" stroke="#21453d" stroke-width="2.65"/>
+<polygon points="578.33,108.96 578.33,189.01 647.67,229.04 717.00,189.01 670.78,108.96" fill="#df9f70" stroke="#21453d" stroke-width="2.65"/>
+<polygon points="925.00,229.04 878.78,148.99 786.33,148.99 763.22,189.01 786.33,229.04 855.67,269.07" fill="#77a99a" stroke="#21453d" stroke-width="2.65"/>
+<polygon points="717.00,28.90 670.78,108.96 717.00,189.01 763.22,189.01 786.33,148.99 786.33,68.93" fill="#77a99a" stroke="#21453d" stroke-width="2.65"/>
+<polygon points="786.33,229.04 763.22,189.01 717.00,189.01 647.67,229.04 647.67,309.10 740.11,309.10" fill="#77a99a" stroke="#21453d" stroke-width="2.65"/>
+<polygon points="578.33,189.01 509.00,229.04 555.22,309.10 647.67,309.10 740.11,309.10 786.33,229.04 855.67,269.07 925.00,229.04 878.78,148.99 786.33,148.99 786.33,68.93 717.00,28.90 670.78,108.96 578.33,108.96" fill="none" stroke="#21453d" stroke-width="4"/>
+<text x="236" y="359" text-anchor="middle" fill="#172e29" font-size="26">Twelve make a square</text>
+<text x="717" y="359" text-anchor="middle" fill="#172e29" font-size="26">The hexagons tile alone</text>
+</g>
+</svg>

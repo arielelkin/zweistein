@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 388" role="img" aria-labelledby="title description">
+<title id="title">How the neighbor fixes the fourth pentagon</title>
+<desc id="description">A blue pentagon from the next group rests across the top of the green heptagon. Its straight edge extends past the red dot. The fourth pentagon fits under that overhang.</desc>
+<rect width="960" height="388" rx="16" fill="#fffdf5"/>
+<clipPath id="crop"><rect x="502" y="24" width="428" height="284" rx="12"/></clipPath>
+<g stroke="#21453d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<g>
+<polygon points="91.00,184.40 30.73,219.20 79.73,304.07 126.77,304.07 151.27,219.20" fill="#df9f70"/>
+<polygon points="212.52,155.54 298.27,134.32 298.27,64.73 238.00,29.93 189.00,114.80" fill="#df9f70"/>
+<polygon points="189.00,114.80 91.00,114.80 91.00,184.40 151.27,219.20 212.52,155.54" fill="#df9f70"/>
+<polygon points="151.27,219.20 126.77,304.07 275.73,304.07 324.73,219.20 349.23,134.32 298.27,134.32 212.52,155.54" fill="#77a99a"/>
+<polygon points="358.54,29.93 298.27,64.73 298.27,134.32 396.27,134.32 419.79,93.59" fill="#a7c7ed"/>
+<polyline points="298.27,134.32 396.27,134.32" fill="none" stroke="#21453d" stroke-width="4"/>
+<polyline points="349.23,134.32 396.27,134.32" fill="none" stroke="#9c2434" stroke-width="5"/>
+<circle cx="349.23" cy="134.32" r="8" fill="#9c2434" stroke="white" stroke-width="2"/>
+</g>
+<g clip-path="url(#crop)">
+<polygon points="167.92,271.28 40.00,345.13 144.00,525.27 243.84,525.27 295.84,345.13" fill="#df9f70"/>
+<polygon points="425.84,210.03 607.84,165.00 607.84,17.29 479.92,-56.56 375.92,123.57" fill="#df9f70"/>
+<polygon points="375.92,123.57 167.92,123.57 167.92,271.28 295.84,345.13 425.84,210.03" fill="#df9f70"/>
+<polygon points="295.84,345.13 243.84,525.27 560.00,525.27 664.00,345.13 716.00,165.00 607.84,165.00 425.84,210.03" fill="#77a99a"/>
+<polygon points="735.76,-56.56 607.84,17.29 607.84,165.00 815.84,165.00 865.76,78.54" fill="#a7c7ed"/>
+<polygon points="664.00,345.13 791.92,418.99 919.84,345.13 815.84,165.00 716.00,165.00" fill="#df9f70"/>
+<polyline points="664.00,345.13 716.00,165.00" fill="none" stroke="#9c2434" stroke-width="4"/>
+<polyline points="607.84,165.00 815.84,165.00" fill="none" stroke="#21453d" stroke-width="4"/>
+<polyline points="716.00,165.00 815.84,165.00" fill="none" stroke="#9c2434" stroke-width="5"/>
+<circle cx="716.00" cy="165.00" r="8" fill="#9c2434" stroke="white" stroke-width="2"/>
+</g>
+</g>
+<g fill="#172e29" text-anchor="middle" font-family="Helvetica Neue,Arial,sans-serif" font-weight="600" font-size="24">
+<text x="238" y="356">A neighbor reaches across</text>
+<text x="716" y="356">The fourth fits underneath</text>
+<text x="728" y="102">Neighbor</text>
+<text x="610" y="246" fill="#10251e">Heptagon</text>
+<text x="781" y="246">Fourth</text>
+</g>
+</svg>

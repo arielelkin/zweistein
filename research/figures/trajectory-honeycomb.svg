@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 366" role="img" aria-labelledby="title desc">
+<title id="title">Four for a Hat, three for a hexagon</title>
+<desc id="desc">The four pieces in the Hat are identical. In the honeycomb, each hexagon contains three copies of that same pentagon.</desc>
+<rect width="960" height="366" rx="16" fill="#fffdf5"/>
+<g stroke="#21453d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<polygon points="143.50,184.41 52.00,237.24 82.50,290.07 204.50,290.07 235.00,237.24" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="143.50,184.41 235.00,237.24 265.50,184.41 204.50,78.76 143.50,78.76" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="235.00,237.24 326.50,290.07 418.00,237.24 387.50,184.41 265.50,184.41" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="265.50,184.41 326.50,184.41 326.50,78.76 235.00,25.93 204.50,78.76" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="143.50,184.41 52.00,237.24 82.50,290.07 204.50,290.07 235.00,237.24 326.50,290.07 418.00,237.24 387.50,184.41 326.50,184.41 326.50,78.76 235.00,25.93 204.50,78.76 143.50,78.76" fill="none" stroke-width="4"/>
+<clipPath id="window"><rect x="506" y="26" width="424" height="264" rx="12"/></clipPath><g clip-path="url(#window)">
+<g opacity=".54">
+<polygon points="901.00,263.66 992.50,210.83 1023.00,263.66 962.00,369.31 901.00,369.31" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="901.00,263.66 901.00,369.31 840.00,369.31 779.00,263.66 809.50,210.83" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="901.00,263.66 809.50,210.83 840.00,158.00 962.00,158.00 992.50,210.83" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="1023.00,263.66 962.00,369.31 840.00,369.31 779.00,263.66 840.00,158.00 962.00,158.00" fill="none" stroke-width="4"/>
+<polygon points="718.00,369.31 809.50,316.48 840.00,369.31 779.00,474.97 718.00,474.97" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="718.00,369.31 718.00,474.97 657.00,474.97 596.00,369.31 626.50,316.48" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="718.00,369.31 626.50,316.48 657.00,263.66 779.00,263.66 809.50,316.48" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="840.00,369.31 779.00,474.97 657.00,474.97 596.00,369.31 657.00,263.66 779.00,263.66" fill="none" stroke-width="4"/>
+<polygon points="535.00,263.66 626.50,210.83 657.00,263.66 596.00,369.31 535.00,369.31" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="535.00,263.66 535.00,369.31 474.00,369.31 413.00,263.66 443.50,210.83" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="535.00,263.66 443.50,210.83 474.00,158.00 596.00,158.00 626.50,210.83" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="657.00,263.66 596.00,369.31 474.00,369.31 413.00,263.66 474.00,158.00 596.00,158.00" fill="none" stroke-width="4"/>
+<polygon points="535.00,52.34 626.50,-0.48 657.00,52.34 596.00,158.00 535.00,158.00" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="535.00,52.34 535.00,158.00 474.00,158.00 413.00,52.34 443.50,-0.48" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="535.00,52.34 443.50,-0.48 474.00,-53.31 596.00,-53.31 626.50,-0.48" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="657.00,52.34 596.00,158.00 474.00,158.00 413.00,52.34 474.00,-53.31 596.00,-53.31" fill="none" stroke-width="4"/>
+<polygon points="718.00,-53.31 809.50,-106.14 840.00,-53.31 779.00,52.34 718.00,52.34" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="718.00,-53.31 718.00,52.34 657.00,52.34 596.00,-53.31 626.50,-106.14" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="718.00,-53.31 626.50,-106.14 657.00,-158.97 779.00,-158.97 809.50,-106.14" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="840.00,-53.31 779.00,52.34 657.00,52.34 596.00,-53.31 657.00,-158.97 779.00,-158.97" fill="none" stroke-width="4"/>
+<polygon points="901.00,52.34 992.50,-0.48 1023.00,52.34 962.00,158.00 901.00,158.00" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="901.00,52.34 901.00,158.00 840.00,158.00 779.00,52.34 809.50,-0.48" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="901.00,52.34 809.50,-0.48 840.00,-53.31 962.00,-53.31 992.50,-0.48" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="1023.00,52.34 962.00,158.00 840.00,158.00 779.00,52.34 840.00,-53.31 962.00,-53.31" fill="none" stroke-width="4"/>
+</g>
+<polygon points="718.00,158.00 809.50,105.17 840.00,158.00 779.00,263.66 718.00,263.66" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="718.00,158.00 718.00,263.66 657.00,263.66 596.00,158.00 626.50,105.17" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="718.00,158.00 626.50,105.17 657.00,52.34 779.00,52.34 809.50,105.17" fill="#df9f70" stroke-width="2.6"/>
+<polygon points="840.00,158.00 779.00,263.66 657.00,263.66 596.00,158.00 657.00,52.34 779.00,52.34" fill="none" stroke-width="4"/>
+</g>
+<text x="235" y="341" text-anchor="middle" fill="#172e29" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" font-weight="600">Four make a Hat</text>
+<text x="718" y="341" text-anchor="middle" fill="#172e29" stroke="none" font-family="Helvetica Neue,Arial,sans-serif" font-size="24" font-weight="600">Three make a hexagon</text>
+</g>
+</svg>

@@ -1,0 +1,69 @@
+<section id="explore" aria-label="Infinite tiling explorer" hidden>
+  <canvas id="e-plane" tabindex="0" aria-label="Pentagons and heptagons. Drag or use arrow keys to pan. Pinch, scroll, double-click or press plus and minus to zoom. Home resets the view."></canvas>
+  <a class="e-home e-paper" href="#overview" aria-label="Back to Zweistein overview">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Zweistein
+  </a>
+  <details id="e-settings" class="e-paper">
+    <summary><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>Adjust <span aria-hidden="true"></span></summary>
+    <div class="e-scroll">
+      <fieldset><legend>Geometry</legend>
+        <label>Split x <input id="e-x" type="range" min="1" max="99" value="48"><output for="e-x"></output></label>
+        <label>Offset c <input id="e-c" type="range" min="1" max="49" value="25"><output for="e-c"></output></label>
+        <div class="e-measure" id="e-size"></div>
+        <canvas id="e-shapes" role="img" aria-label="Pentagon and heptagon drawn at the same scale"></canvas>
+        <div id="e-angles" aria-label="Interior angles" role="group">
+          <ol aria-label="Pentagon angles"></ol>
+          <ol aria-label="Heptagon angles"></ol>
+        </div>
+        <details id="e-inspect">
+          <summary>Inspect 7 sides</summary>
+          <button type="button" id="e-locate">Locate heptagon</button>
+          <p>The schematic exaggerates bends and short sides. The small drawings above stay to scale. The tiling may rotate or reflect this shape.</p>
+          <svg viewBox="0 0 240 148" role="img" aria-label="Heptagon schematic. Starting on the left edge, count toward the lower left, across the bottom and around to the top.">
+            <polygon points="47,74 24,130 163,130 199,81 216,18 153,18 92,36" fill="#d5dfd7"/>
+            <g id="e-indices"></g>
+          </svg>
+          <table>
+            <thead><tr><th>Corner</th><th>Angle</th><th>Next side</th><th>Length</th></tr></thead>
+            <tbody id="e-measures"></tbody>
+          </table>
+          <p>Rounded values in degrees and units of side 3–4. A straight angle would be 180°.</p>
+        </details>
+      </fieldset>
+      <fieldset id="e-highlights"><legend>Highlight</legend>
+        <div>
+          <label><input id="e-seams" type="checkbox">Four joins</label>
+          <label><input id="e-parents" type="checkbox">Hat outlines</label>
+          <label><input id="e-corners" type="checkbox" aria-describedby="e-corner-hint">Corners</label>
+        </div>
+        <p id="e-corner-hint" role="status" hidden>Zoom in to see corners on the tiling.</p>
+      </fieldset>
+      <fieldset><legend>Palette</legend><div id="e-palettes"></div></fieldset>
+      <fieldset><legend>Color by</legend>
+        <div class="e-colors"></div>
+        <div aria-live="polite"><p id="e-description"></p><div id="e-key"></div></div>
+      </fieldset>
+      <button id="e-defaults">Reset settings</button>
+      <details class="e-about"><summary>Controls and construction</summary>
+        <p>Drag or use arrow keys to pan. Pinch, scroll or double-click to zoom. Home recenters the view. Escape closes this panel.</p>
+        <p>Change x to split the unit side in a different place. The offset c changes the joining angle. The sliders move in hundredths and always avoid b = 1. The small drawings show both shapes at the same scale. In each drawing start at the middle corner on the left and count toward the bottom. Three heptagon angles approach 180° as c approaches ½, giving the appearance of a parallelogram. Turn on Corners to mark the vertices. Red rings mark heptagon angles within 10° of a straight angle.</p>
+        <p><a href="#results=zweistein">See the proof and parameter region →</a></p>
+        <p>Bayly’s <a href="https://doi.org/10.5281/zenodo.23845916">two-shape dissection ↗</a> on the <a href="https://arxiv.org/abs/2303.10798">Smith, Myers, Kaplan and Goodman-Strauss Hat substitution ↗</a>. The generator follows <a href="https://cs.uwaterloo.ca/~csk/hat/">Kaplan’s reference viewer ↗</a> through the project’s <a href="https://github.com/arielelkin/zweistein/blob/main/research/searches/source-decoration-hat-patch.py">earlier patch construction ↗</a>.</p>
+        <p><a href="https://github.com/arielelkin/zweistein/blob/main/research/searches/infinite-hat.md">How the infinite tiling is generated</a></p>
+        <p><a href="https://github.com/arielelkin/zweistein/blob/main/research/searches/infinite-hat.py">Exact derivation ↗</a> · <a href="https://github.com/arielelkin/zweistein/blob/main/research/searches/infinite-hat.js">JavaScript generator ↗</a></p>
+      </details>
+    </div>
+  </details>
+  <div class="e-dock e-paper" role="group" aria-label="View controls">
+    <button id="e-out" aria-label="Zoom out" title="Zoom out">−</button>
+    <button id="e-zoom" aria-label="Reset zoom" title="Reset zoom">100%</button>
+    <button id="e-in" aria-label="Zoom in" title="Zoom in">+</button>
+    <button id="e-center" aria-label="Reset view" title="Reset view">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1"/></svg>
+    </button>
+    <button id="e-full" aria-label="Full screen" title="Full screen" aria-pressed="false">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+    </button>
+  </div>
+  <div id="e-message" role="status" hidden></div>
+</section>

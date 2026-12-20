@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 244" role="img">
+<title>The two possible extra coincidences of pentagon lengths at 75 degrees</title><rect x="-1000" y="-1000" width="3000" height="3000" fill="#ffffff"/><g stroke-linejoin="round" stroke-linecap="round">
+<polygon points="62.000,155.000 159.718,211.417 257.435,155.000 197.435,51.077 89.846,51.077" stroke="#172d38" stroke-width="1.7" fill="#ffe7c6"/>
+<polyline points="197.435,51.077 89.846,51.077" stroke="#963841" stroke-width="3.7" fill="none"/>
+<polyline points="89.846,51.077 62.000,155.000" stroke="#963841" stroke-width="3.7" fill="none"/>
+<text x="157.00" y="22.30" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#172d38">x = r</text>
+<text x="47.00" y="162.90" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#172d38">A</text>
+<text x="159.72" y="233.32" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#172d38">U</text>
+<text x="271.44" y="162.90" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#172d38">R</text>
+<text x="207.44" y="45.98" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#172d38">U</text>
+<text x="76.85" y="45.98" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#172d38">B</text>
+<text x="106.86" y="203.11" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#172d38">b</text>
+<text x="213.58" y="203.11" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#172d38">b</text>
+<text x="241.44" y="105.94" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#172d38">1</text>
+<text x="143.64" y="43.98" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#963841">x</text>
+<text x="62.92" y="107.94" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#963841">r</text>
+<polygon points="382.000,155.000 475.175,208.795 568.350,155.000 508.350,51.077 409.846,51.077" stroke="#172d38" stroke-width="1.7" fill="#ffe7c6"/>
+<polyline points="409.846,51.077 382.000,155.000" stroke="#963841" stroke-width="3.7" fill="none"/>
+<polyline points="382.000,155.000 475.175,208.795" stroke="#963841" stroke-width="3.7" fill="none"/>
+<polyline points="475.175,208.795 568.350,155.000" stroke="#963841" stroke-width="3.7" fill="none"/>
+<text x="477.00" y="22.30" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#172d38">b = r</text>
+<text x="367.00" y="162.90" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#172d38">A</text>
+<text x="475.17" y="230.69" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#172d38">U</text>
+<text x="582.35" y="162.90" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#172d38">R</text>
+<text x="518.35" y="45.98" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#172d38">U</text>
+<text x="396.85" y="45.98" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#172d38">B</text>
+<text x="424.59" y="201.80" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#963841">b</text>
+<text x="526.76" y="201.80" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#963841">b</text>
+<text x="552.35" y="105.94" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#172d38">1</text>
+<text x="459.10" y="43.98" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#172d38">x</text>
+<text x="382.92" y="107.94" font-family="Source Sans 3, Noto Sans, sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#963841">r</text>
+</g></svg>

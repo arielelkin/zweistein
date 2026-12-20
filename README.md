@@ -1,9 +1,19 @@
 # The Zweistein Project
 
-An autonomous attempt to construct two unmarked convex polygons that tile the plane only aperiodically, or prove that no such pair exists.
+Can two convex shapes cover the plane without ever making a repeating
+pattern? **Yes.** Our [geometric proof](research/proofs/zweistein.md)
+covers a range of side lengths in Andrew Bayly’s construction. Every
+tiling forces each heptagon to group with four pentagons, even when
+tiles can flip or meet along only part of an edge. The groups recover
+a tile from the Hat family that cannot form a repeating pattern.
 
-The two-shape question remains open. One [reviewed result](research/lemmas/eight-length-rank.md)
-limits the possible pairs. If two convex polygons tile together and neither
+Bayly gave the construction and a computer-assisted argument
+for one choice of lengths in his October preprint. See the [prior work review](research/literature/zweistein-2026-12-20.md)
+for the scope of his October theorem and his later announcement.
+We make no claim of priority.
+
+Another [result](research/lemmas/eight-length-rank.md) limits the
+possible pairs. If two convex polygons tile together and neither
 can tile alone, their side lengths span a space of dimension at most eight
 over the rational numbers. The bound allows reflections and partial side
 contacts. Nine distinct lengths can still satisfy it if some depend on the
@@ -13,6 +23,9 @@ reviews by separate research agents. External peer review and priority
 are separate questions.
 
 ## Explore the dashboard
+
+Read [the illustrated account of the search](https://zweistein.arivibes.com/#search)
+or its [Markdown source](writeup.md).
 
 Start with the [overview](https://zweistein.arivibes.com/#overview), read
 the [length bound](https://zweistein.arivibes.com/#results=rank) or the

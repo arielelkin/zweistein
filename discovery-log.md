@@ -1,5 +1,684 @@
 # Current research state for two convex tiles
 
+## Resolution · 20 December 2026
+
+**Yes.** A convex pentagon and a convex heptagon force aperiodicity.
+The [proof](research/proofs/zweistein.md) gives the exact pair and a
+uniform reconstruction theorem for a family of cuts. It uses the
+published Hat theorem for the parent shape. The [illustrated history](writeup.md)
+traces the search from August to December.
+
+### Aperiodicity by forced dissection
+
+* **Family.** Normalize the reference side to 1. Take 0 < x < 1,
+  1/2+x < √3 b < 1+x, b ≠ 1. The cut of Tile(1,b) always gives four
+  congruent pentagons and one heptagon. Every unrestricted plane tiling
+  by the two shapes canonically recovers these groups. Smith, Myers,
+  Kaplan and Goodman-Strauss, [Theorems 1.1, 2.1 and 6.1](https://arxiv.org/abs/2303.10798),
+  supply existence and exclusion of even a single translation for
+  the parent. See §§2–8 for the proof including every exceptional angle.
+* **Provenance.** The [corrected search pilot](research/certificates/switch-outer-full.txt)
+  suggested row 817. The proof uses no completeness property of that
+  pilot. The elementary [specific example](research/lemmas/switch-heptagon.md)
+  has x = 12/25 and b = 41√3/100. The outside right-angle pentagon
+  spans the split at 14 and forces the fourth join. Both repeated
+  lengths and an unavoidable partial contact occur.
+* **Why the earlier searches missed it.** The [October 12 deformation](research/searches/hat-four-pentagon-deformation-gate.md)
+  varied the parent ratio with a fixed four-piece cut. The [October 19
+  Sugimoto case](research/searches/sugimoto-method3-two-class-first-gate-2026-10-19.md)
+  had four pentagons and a heptagon, but used a different dissection
+  of the equal-sided parent. Only three of those pentagons agree.
+  The [two-junction search](research/searches/hat-two-junction-incidence-gate-2026-10-19.md)
+  allowed only pentagons and hexagons and only four specified boundary
+  endpoints. The [successful search](research/searches/switch-checkpoint.md)
+  allowed a heptagon, a variable side ratio and cuts ending inside
+  straight sides, including 13 on 2–3 and 14 on 7–8. The earlier
+  exclusions were specific to their models.
+* **Prior work.** After reconstructing the example, the citation search
+  found [Andrew Bayly's October preprint](https://doi.org/10.5281/zenodo.23845916).
+  His §2 describes the same cut. His Theorem 1 treats the point
+  x = 208/299, b = 240/299. The two-dimensional theorem here goes
+  beyond that text. His later announcement of a hand proof has
+  unverified scope. See the [audit](research/literature/zweistein-2026-12-20.md).
+  No claim of priority for the construction or the first hand proof.
+* **Adversarially reviewed.** [Individual pair](research/reviews/heptagon-attack.md),
+  [family away from 75°](research/reviews/heptagon-family.md),
+  [75°](research/reviews/heptagon-75.md), [complete solution](research/reviews/heptagon-entire.md).
+  Review found omissions of ADDU and DFU at 13 and ADDU at the later
+  A–U comparison. Another review invalidated the claim that 13 must
+  be full. Only an overrun along 15–13 is excluded. The [whole review](research/reviews/heptagon-entire.md#partial-contacts-and-the-defect-at-point-13)
+  gives a counterexample to the discarded assertion. Independent checks
+  passed on all repairs. The alternate [coefficient test](research/lemmas/heptagon-special.md)
+  is unnecessary for this proof.
+* **Exact checks.** See §9 of the report for the commands. Replayed the
+  [integer data](research/certificates/switch-heptagon.json), the
+  [1,278 angle multisets](research/certificates/heptagon-angles.json),
+  6,175 indexed multisets, 271,440 ordered lists and 65 nonconsecutive
+  parent side pairs. At 75° the independent geometric comparison
+  covered 22 interior breakpoints and 23 open intervals. The
+  [window](research/certificates/heptagon-window.json) is a drawing of
+  1,156 parents and 5,780 children with 28,585 separation checks.
+  The four SVG figures replay via research/searches/zweistein-figures.py.
+* **Presentation.** The [interactive result](https://zweistein.arivibes.com/#results=zweistein)
+  includes both exact examples and angle coincidences. The atlas ID
+  is `switch-heptagon`. The [article](https://zweistein.arivibes.com/#search)
+  illustrates the half-turn construction, the Hat family and the
+  partial contact that forces the last pentagon.
+
+### Explorer and verification
+
+* The [tiling explorer](https://zweistein.arivibes.com/#explore)
+  uses a [nested Hat generator](research/searches/infinite-hat.md).
+  The previous finite drawing stays embedded with all 1,156 placements.
+  Higher levels follow the reference substitution. Offsets in four
+  integer coordinates allow changes in the length ratio. The browser
+  descends only the visible portions and preserves location in the URL.
+  Saved link centers are limited to ±2⁴⁰ units per axis.
+* The [seven colorings](research/searches/hat-colors.js) show congruence,
+  placement in each Hat, handedness, unit-edge direction, two levels
+  of the substitution and [long strips](https://zweistein.arivibes.com/#explore&mode=strips&zoom=0.065).
+  The last view follows corner 3 into notch 11, coloring chains of
+  at least 16 Hats by direction. [Vertex matching](research/reviews/hat-strips.cjs)
+  independently recovered the classification of 8,058 Hats. The
+  [palette check](research/reviews/hat-colors.cjs) covers five palettes.
+* The angle lists follow the two reference polygons. At the [nearly
+  flat example](https://zweistein.arivibes.com/#explore&x=99&c=49&inspect=1)
+  the inspector locates the short edge between 5 and 6. The numbered
+  schematic exaggerates the bends. The main canvas retains the actual
+  shape. Corner highlighting is opt-in. The local reader typesets the
+  embedded Markdown during the build, including tables and math.
+* The [exact check](research/searches/infinite-hat.py) verified
+  levels 0 through 34, 617 symbolic contacts and the absence of an
+  exterior edge in every reachable camera box. The [independent
+  browser geometry test](research/reviews/infinite-hat.cjs) checked 145
+  views, including far positions, angle exceptions and repeated visits.
+  This rendering work supplies no premise of the mathematical proof.
+* The atlas includes 723 verified tilings and 33 experiments.
+  The offline build includes the article, its figures and the
+  linked results. External references require a connection.
+
+### Independent exclusion work
+
+* [Hexagons](research/lemmas/hexall-rest.md). All 298 remaining cases
+  for three lengths passed independent review. The [binary checkpoint](research/searches/hexall-binary-checkpoint.md)
+  has 21 of 46 producer decisions, 25 open. These exclusions are
+  unnecessary for the construction. No assertion for all hexagon pairs.
+* [Pentagons](research/lemmas/pentagons-five-short.md). The five-shard
+  replay passed all 128 master checks and the [review](research/reviews/pentagons-five-short.md)
+  verified the keys and successful exits. See the [replay notes](research/searches/pentagon-discovery-notes.md)
+  for the distinction between discovery scripts and the saved certificate.
+  The argument relies on Z3
+  without independently checked proof traces. One edge-to-edge tiling
+  with at least five lengths implies a periodic alternative.
+* Earlier pause instructions and unresolved statuses below are historical.
+  Nothing in the older portfolio is required to infer the positive answer.
+
+## Research checkpoint · 20 December 2026, 00:59 Madrid
+
+**Unresolved at this checkpoint.** The following notes describe the
+search before the pentagon and heptagon construction was verified.
+
+1. For the two-hexagon question, [binary checkpoint](research/searches/hexall-binary-checkpoint.md).
+   Eighteen of 46 families have producer decisions, not a proof of
+   all binary inputs. The [remaining three-length proof](research/lemmas/hexall-rest.md)
+   completed its author's 298 checks. The [independent audit](research/reviews/hexall-rest.md)
+   checked all 4697 gluings and 6835 failed disks but its separate
+   arithmetic run was interrupted at 262 lines by the pause.
+   Finish the last 36 entries in saved JSON order and check the
+   actual solver command exit status, or rerun the full checker.
+2. First review the [new cut argument](research/lemmas/one-short-side.md).
+   It may eliminate every equilateral longer partner altogether under
+   size separation and absence of π lists on A. The preceding
+   [patch](research/lemmas/shorter-islands.md) and [pentagon consequence](research/lemmas/shorter-partner.md)
+   passed review. The latter forces B to have five sides and an
+   angle at most 72°. The natural remaining case is a finite block
+   with one A side against unequal B totals, including a+b=c.
+3. [Five-length pentagons](research/lemmas/pentagons-five-short.md)
+   passed the individual component checks including 0001200034.
+   The combined rerun of the final bundled checker was paused after
+   21 of 128 inputs. Repeat the command in the note, check all 128,
+   and commission a fresh independent synthesis and certificate
+   audit. Exploratory pentagon scripts, in particular the old pricing,
+   projection and spurious-model pilots, are not evidence. Keep only
+   the proof dependencies once the final review passes.
+4. Resume the independent [positive dissection route](research/searches/switch-checkpoint.md).
+   The reviewed [five-piece example](research/lemmas/switch-hat.md)
+   gives a tiling without a period, but the hexagon tiles periodically
+   on its own. There is still no forced pair.
+5. The local offline artifact is `dist/index.html`. The new Results
+   chapter `#results=contacts` and Overview comparison explain
+   [the disjunction](research/lemmas/distinct-whole.md). Website
+   and atlas checks passed before pause. Fresh website review and
+   publication are deferred. The live site still has the older build.
+
+## Evening research · 19 December 2026
+
+**Unresolved.** Resume the unrestricted problem. [Source boundary](research/literature/two-convex-primary-boundary-2026-10-19.md).
+Test a change to the 430-rhomb construction that removes selected contacts
+before splitting vertices. Test a separate enforced source and the
+two-species obstruction to periodic quotients independently. The older
+handoff below is the pre-run state. No candidate accepted.
+
+* [Heptagon equality case](research/lemmas/quotient-rewire.md) in review.
+  With mixed totals in multiples of π/2 and native angles above π/4,
+  the 408 nonempty word sets give 401 small quotients and seven open
+  failures. No general bounded-island hypothesis.
+* [Collapsed directions](research/lemmas/ratio-force-collapsed-directions.md)
+  in review. Tests forced handedness for whole-edge tilings. The
+  illustrative metric also fails a local test.
+* [Regrouping](research/searches/regroup-diagonals.md) in review.
+  The radius-five core gives no diameter-four pair from unions of
+  quarter-rhombs after singleton exclusions. Diameter six discarded.
+* Deleting monochrome contacts at triples and then re-expanding
+  gives some finite degree assignments. The first run used frozen
+  boundary conditions and is discarded. Test uniform dissections
+  with boundary freedom. Separately test rows arising from two
+  nonconsecutive selected contacts per pentagon.
+
+### First independent checks and row development
+
+The [seven-sided review](research/reviews/quotient-rewire.md),
+[handedness audit](research/reviews/ratio-force-collapsed-directions.md)
+and [regrouping check](research/reviews/regroup-diagonals.md) passed.
+The [new contact test](research/searches/penrose-exchange.md) and
+[review](research/reviews/penrose-exchange.md) give the 420 versus
+430 counting contradiction for the fixed deletion rule, and eight
+degree-only passes but no uniform dissections in the finite tests.
+No geometric pair follows from these passes.
+
+[Two selected contacts](research/lemmas/pentagon-two-rail.md)
+give a periodic escape in monochrome rows for three distinct other
+lengths. [Review](research/reviews/pentagon-two-rail.md) passed.
+[Exchanging species](research/lemmas/pentagon-rail-exchange.md) and
+[imbalance bounds](research/lemmas/zigzag-transducer.md) are under
+review. [Drifting pairs](research/lemmas/pentagon-rail-drift.md)
+address a crossed equality. The three arguments need an X/Y
+whole-edge witness. No such assumption is known for general pairs.
+
+### Distinct lengths on pentagons
+
+The [mixed-row review](research/reviews/zigzag-transducer.md)
+and [drift review](research/reviews/pentagon-rail-drift.md) passed.
+[Distinct bank lengths](research/lemmas/pentagon-rail-distinct.md)
+now gives a periodic alternative for three pairwise distinct Y lengths
+within each pentagon, allowing changes of species across either group.
+[Independent review](research/reviews/pentagon-rail-distinct.md) passed,
+including the unmixed, changing parity and consecutive roof arguments.
+
+[Complementary cycles](research/lemmas/pentagon-complementary-whole.md)
+and the [five-distinct synthesis](research/lemmas/pentagons-distinct-whole.md)
+are ready for review. They address every pair of pentagons with five
+different lengths each having a whole-edge witness. Exploratory SMT
+incidence probes discarded. The four-face gluing and counts are
+direct, with no computation needed in the proof. Partial contacts
+and repeated lengths remain open outside the cited results.
+
+### All side counts with distinct lengths and the seven-length census
+
+[Review of the complementary case](research/reviews/pentagons-distinct-whole.md)
+passed and includes an independent eight-face gluing. The
+[general distinct-length theorem](research/lemmas/distinct-whole.md)
+extends this to any side counts under a whole-edge witness, with each
+species having distinct lengths internally. The core new computation
+is the [pentagon-partner search](research/searches/pentagon_high_partner.py)
+and [transcript](research/certificates/pentagon-high-partner.txt).
+It covers 48 and 86 orbits, with nine minimal supports needing maps.
+[Independent checker](research/reviews/distinct-whole.py) passed.
+No metrics are newly asserted. The preliminary gluing and orbit probes
+were discarded.
+
+[Four private sides and the census](research/lemmas/pentagon-rail-palette.md)
+and [fixed block sizes](research/lemmas/row-carry-size.md) await review.
+The [seven-length argument](research/lemmas/pentagons-seven-lengths.md)
+addresses all thirteen remaining seven-length pentagon words from
+that census. It needs independent review. An exploratory fractional
+cover probe under searches has no proof status. Next test choosing
+one corner per pentagon to meet all possible trivalent stars, then
+prune quadruples and triples by simultaneous support. Other efforts
+must address essential subdivisions and an independent construction.
+No live exact candidate.
+
+### Repeated lengths, partial contacts and new constructions
+
+Independent audits passed for [all side counts](research/reviews/distinct-whole.md),
+[the numerical census](research/reviews/pentagon-rail-palette.md),
+[the thirteen remaining cases](research/reviews/pentagons-seven-lengths.md)
+and [row codes](research/reviews/row-carry-size.md). Thus two pentagons
+with at least seven lengths in total admit a periodic alternative
+if they have a whole-edge witness. The census categories use the
+first successful test on each canonical input.
+
+Next test the six-length and smaller cases by angle and contact
+balance plus explicit finite maps. The angle-free simultaneous
+marks are a restriction and their absence does not preclude the
+tiling. In parallel test partial banks and constructions outside
+the aligned code and convex dissection hypotheses.
+
+### Six numerical lengths over two pentagons
+
+The [six-length draft](research/lemmas/pentagons-six-lengths.md)
+uses [linear star balances](research/searches/pentagon_six_lengths.py)
+including free ray counts at high vertices. The [certificate](research/certificates/pentagon-six-lengths.json)
+records 29 conditional cells on 20 of the 127 remaining words. The
+rest fail the relaxation directly. Awaiting independent verification.
+No realizability claims. The earlier exploratory weighted marks,
+misindexed ray attempt and threshold probes are discarded. The
+retained test uses the two **different** ends of each sector and
+has no angular thresholds for the unbounded-valence variables.
+Smaller palettes remain active. Initial tests for five lengths
+include solver timeouts and spurious supports. Work on partial
+banks and irregular boundaries continues in parallel.
+
+### Unrestricted contacts and additional construction checks
+
+[Independent verification](research/reviews/pentagons-six-lengths.md)
+confirmed all six-length implications and checked 29 cells. For
+five lengths the whole-edge case with simultaneous marks has a
+completed preliminary run. Tighten this to a certificate. No
+metric realization follows from these cells.
+
+[Aligned slots](research/lemmas/bank-marks.md) with no one-against-two
+or one-against-three sums and index-preserving two-against-two sums
+give a periodic alternative even with partial contacts. [Review](research/reviews/bank-marks.md)
+passed, including triangle-free equivalence. For 01234 with 01562
+a coherent orientation test and small gluing census is in progress.
+Investigate different parities of the three shared paths separately.
+
+[Persistent anchors in a seven-child hexagon tower](research/lemmas/jagged-gosper.md)
+force an affine-regular member by differentiability. [Review](research/reviews/jagged-gosper.md)
+passed. Changing anchors would evade the present proof.
+[Nonaligned multipliers](research/lemmas/phase-multiplier.md) and
+[review](research/reviews/phase-multiplier.md) bound offsets in one
+stack unless a periodic alternative exists. Direct additive codes
+need simultaneous angular and length conditions. Order codes remain open.
+
+### Marked corners and short permutation blocks
+
+[The marked corner test](research/lemmas/pentagon-marks.md) covers
+the 154 remaining five-length whole-edge words admitting simultaneous
+marks. [Review](research/reviews/pentagon-marks.md) passed, including
+the early deletions and all 164 cells. Unmarked words with repeated
+sides are still active. Test consistency of consecutive neighbours
+around any proposed tile, especially near vertices of high valence.
+
+[Displaced triple](research/lemmas/pentagon-bank-coherent.md) and
+[review](research/reviews/pentagon-bank-coherent.md) give six minimal
+supports in the coherent case. Corrected the prose count of nontrivial
+blocks to six. [Mixed parity](research/lemmas/bank-parities.md)
+gives 31 conditional cells, now in review. Early discovery probes
+allowing a whole side to fold on itself are discarded. The retained
+checker explicitly forbids this. The [monochrome repeated-length
+argument](research/lemmas/rail-low-monochrome.md) awaits review.
+
+For four or five shared sides test the signed equations, plus balance
+of exact two-by-two swaps and counts of interior joins on larger
+blocks. The two largest systems have 889 and 2110 stars before
+projection. The complementary five-cycle pair lacks the same signed
+constraints. These are exploratory computations. No claim follows
+from a timeout, a local support or a conditional gluing alone.
+
+### Four and five shared lengths, whole edges on smaller alphabets
+
+[Monochrome rows](research/reviews/rail-low-monochrome.md) and
+[mixed parities](research/reviews/bank-parities.md) passed independent
+review. [Seven more short-sum cases](research/lemmas/pentagon-bank-more.md)
+give 119 conditional cells and seven exact coverage results, in
+review. The slowest case used separate support and frequency solvers.
+The independent proof does not need the exploratory timeouts or the
+method of selecting supports. For 01234 / 02415 the analogous search
+found four supports inconsistent by a reflected vector-sum argument
+and others with maps. Replay in progress. This case needs control of
+unbounded banks, including faults with no mismatched ends. For
+01234 / 02413 no ordinary four-change sign survives.
+
+[Five lengths with four or more on each pentagon](research/lemmas/pentagons-five-more.md)
+and [the pair inequality](research/lemmas/five-1134.md) now give
+a full internal coverage check on the 19 remaining cases, pending
+independent review. This uses a whole-edge witness. The other
+five-length unmarked cases and the four-length analogues are open.
+Test a first pass over all remaining five-length words with a
+short timeout for discovery, then recheck candidate coverage without
+heuristic limits.
+
+[Variable roles](research/lemmas/fan-variable.md) in regular fans
+is in review. A new search with a Penrose rhombus coarse map is
+active. Explore a construction where the angle and length rank drops
+allow a genuine two-dimensional interaction, with its own extension
+proof. The unrestricted problem is still open.
+
+### Completion of partial cases and the three-contact approach
+
+The [seven overlap systems](research/reviews/pentagon-bank-more.md)
+and [single-sign system](research/reviews/pentagon-bank-one.md)
+passed independent review. The latter includes 39 maps, four
+geometric exclusions and [mismatch density](research/reviews/mismatch-density.md).
+These results cover every four-shared overlap under the respective
+short-permutation bounds. One bound is computable but unevaluated.
+The five-shared complementary case remains. Try transferred parity
+signs under a weight-two discrepancy. Extra short equalities remain
+outside the argument.
+
+The [five pooled length review](research/reviews/pentagons-five-more.md)
+and [paired corner review](research/reviews/five-1134.md) confirmed
+all 83 final conditional cells. This covers at least four distinct
+lengths per pentagon and five pooled, given one whole-edge witness.
+The separate [three consecutive private slots](research/lemmas/three-private-outer.md)
+and [variable fans](research/lemmas/private-wedges.md) give the
+periodic implication for all angles in that scope. Both
+[outer](research/reviews/three-private-outer.md) and
+[variable](research/reviews/private-wedges.md) checks passed.
+
+[Three nonparallel selected slots](research/lemmas/three-nonparallel.md)
+now gives a periodic alternative for a uniformly present species in
+any finite family, when all their positive-length contacts are
+with the same respective slots of that species. [Review](research/reviews/three-nonparallel.md)
+passed, including transfer of the physical fillings. This removes
+the old exceptional-heading restrictions except for parallelism.
+The proof uses [triangle stars](research/lemmas/triangle-right.md)
+and [the equilateral case](research/lemmas/rainbow.md). Independent
+[triangle](research/reviews/triangle-right.md) and
+[lattice](research/reviews/rainbow.md) checks verified 35 maps and
+all 16384 oriented lists. The [parallel argument](research/lemmas/parallel-three.md)
+is in review. Try selected contacts that allow index changes across
+a repeated length. The 140-word five-length pilot had 78 candidate
+passes, nine local survivors and 53 timeouts. Discard these counts
+as proof. Rerun with new structural restrictions and verify the
+coverage from scratch. One early separate-solver probe missed
+linking the active flags to corresponding angle equations and was
+discarded before use.
+
+[Fans with variable roles](research/reviews/fan-variable.md),
+[Penrose hubs](research/reviews/penrose-hubs.md) and
+[diagonal choices](research/reviews/flip-dual.md) passed their
+checks. For omitted diagonals the pentagon with a heptagon or
+octagon may meet the finite degree conditions, but an aperiodic
+pair would need more than two angles in at least one species.
+No extension is claimed. A new construction attempt uses two
+species with equilateral selected directions.
+
+### Any three matching indices and four consecutive slots
+
+[Parallel sides](research/reviews/parallel-three.md) passed review.
+The [three-index synthesis](research/lemmas/three-selected.md)
+has no heading restriction. For any two polygons in a whole-edge
+counterexample, in every limiting distribution at most two indices
+per species may have only themselves as positive-frequency mates.
+The [four-slot path](research/lemmas/four-private-path.md) rules out
+a pentagon with four consecutive sides matching only within that
+path and no consecutive repetition in it. [Review](research/reviews/four-private-path.md)
+passed. Added the explicit singleton reference.
+
+[Two sharp corners at different labels](research/lemmas/color-triangle.md)
+passed [review](research/reviews/color-triangle.md). The same-label
+case is under review. The [weight-two parity test](research/lemmas/parity-five.md)
+on the remaining five-shared arrangement has a complete first run
+under its own hypothesis, in review. Singleton parity and unrestricted
+contacts remain open. Next strengthen the five-length relaxation by
+forcing high-frequency matches and using convexity. Discard earlier
+separate and direct solver passes as evidence. Retain their proposed
+cells only if they pass a new complete checker.
+
+### All nonzero parity discrepancies and whole pentagon links
+
+[Two discrepant labels](research/reviews/parity-five.md) and
+[one discrepant label](research/reviews/parity-five-one.md) passed
+independent verification. For complementary cycles 01234 / 02413
+any nonzero discrepancy space gives a periodic escape with no
+nonpermutation identities through the stated bounds, 2500 for
+weight two and 2^(10^7) for a singleton. The latter is a coarse
+bound from a rational polyhedron, independent of physical lengths.
+The zero space and short identities remain. [The same sharp corner](research/reviews/color-triangle-same.md)
+also passed. Two sharp gaps on a single species remain open.
+[Row order](research/lemmas/row-order.md) is in review. The
+rotating triangle source is active with variable incidence.
+
+Of 140 unmarked five-length whole-edge words with fewer than
+four lengths on one pentagon, three matching indices cover 12.
+A first no-timeout pass with the six-length method on 96 others
+checked 80 proposed maps. Consolidation, further search and
+independent review remain. Test the remaining 32 with necessary
+inequalities from triangles on the five vertices, actual cyclic
+arrangements of neighbors, and high-valence constraints. The
+short runs with timeout and the exploratory separate solver
+are discarded as evidence. In particular 00112 / 00314 and
+00012 / 03044 admit small supports in a relaxation. No plane
+tiling follows. A modular angular test that assigns positive
+corner weights summing to one on each pentagon and integral
+on all stars yields an immediate contradiction by star count,
+but a full star count relaxation already detects this.
+
+### Endpoint consistency and the rotating triangle dual
+
+[Independent verification](research/reviews/sparse-tori.md) confirmed
+[the two-endpoint test](research/lemmas/sparse-tori.md) on both sparse
+examples and its use of one high ray at a time. Two individually
+impossible lists can have a union forcing a ten-face torus. Thus
+checking only separate lists can miss a periodic alternative.
+The [order-code review](research/reviews/row-order.md) passed,
+including the two-pentagon case. A four-pentagon block remains open.
+
+The [rotating dual](research/lemmas/rotating-dual.md) and its
+[review](research/reviews/rotating-dual.md) rule out uniform straight
+dissections under the stated degree assumptions. The nonuniform
+197 + 175 example is an incidence witness only. Test its metric fit
+and possible extension. The complementary zero-discrepancy case
+is active via matching and mismatch counts.
+
+For the other 32 whole-edge inputs, tentative passes on 15 await
+rechecking, including the anchor constraints. An early replay omitted
+the anchor on five inputs, yielding SAT on 00012 / 01344 in the
+weaker relaxation. That run and the version missing a Python import
+are discarded. No claim follows from a high-valence pricing attempt
+or any capped run. The latter is testing corner weights of at least
+1/K at high stars, requiring total weight at least one unless a
+shorter cyclic multiset passes its angle test.
+
+### A forced square, 19 December, late evening
+
+[Quarter notch](research/lemmas/quarter-notch.md) and its [two exact
+drawings](research/certificates/quarter-notch.json) give an explicit
+rational pair of pentagons with a 12-tile unrestricted repeat and
+a 24-tile whole-side repeat. Both witnesses pass the [exact
+check](research/searches/quarter_notch.py). The forcing and sharp
+minimum proofs are in independent review. The tilings have IDs
+`quarter-notch-square` and `quarter-notch-checkerboard`. Neither sorted
+side-length list, normalized to its longest side, matches any pentagon
+in the 712 earlier lattice records to within 0.00001 on each component.
+The five special records use other shapes or non-lattice rules. The
+example arose from a 24-face quotient for 00012 / 01134. Exploratory
+rotation quotients, placements and numerical gap tests discarded.
+A possible construction direction is to change the concave parent so
+that it enforces a hierarchy. These squares themselves repeat freely.
+
+[Zero discrepancy](research/lemmas/zero-g.md) and [equal outside
+pair](research/lemmas/zero-g-equal.md) passed their [first
+review](research/reviews/zero-g.md), with an index typo corrected.
+The extra hand argument and [two join types](research/lemmas/zero-g-two.md)
+await review. [Fitting the rotating dual](research/lemmas/rotating-fit.md)
+and [an explicit partner bound](research/lemmas/partner-bound.md)
+also await review. No pair accepted. The five-length search is still
+in progress, with nine cases left for discovery or verification in the
+smaller pentagon alphabet branch. A solver timeout has no force.
+
+The [independent square audit](research/reviews/quarter-notch.md) passed
+including both minima, all isometries, partial contacts and independent
+flips. Both atlas records build and the new chapter is in preparation.
+The [partner review](research/reviews/partner-bound.md) also passed,
+including the 14,894 angle cells, eight exceptions and 96 ray tables.
+Thus an unavoidable convex partner of a pentagon has at most 78 sides
+even without contact restrictions. This is a necessary bound, with no
+sharpness claim. The five-length work now tests projection of the link
+equations onto aggregated angle counts.
+
+[Two supplement types](research/reviews/zero-g-two.md) and
+[the rotating fit](research/reviews/rotating-fit.md) passed independent
+checks. There are 18 possible center supports in the two-join
+projection. The rotating triangulation cannot be realized with at most
+three angles overall or at most two on each shape. More angles and other
+triangulations are open. Next test the dimension of remaining angle
+variation with two or more L joins and zero discrepancy.
+
+### Correcting the five-length test · 23:53 Madrid
+
+The [five-length replay](research/searches/pentagon_five_short.py)
+exposed a numbering error in the extensions beyond the earlier 96
+unmarked short-alphabet cases. The underlying model assigns the high
+ray variables in sorted order. The extension had rebuilt their names
+in insertion order, including for the extra three-slot constraints.
+An exploratory LP clause on 00012 / 00334 failed exactly on recheck.
+Discard **all** outcomes relying on that extension. The model now
+exports its ray dictionary directly. Anchor constraints generated
+internally and using that dictionary now agree exactly. Recheck all
+32 words, including any suggested cells and pricing clauses, from
+the corrected model. The six-length and previous independent
+five-length proofs do not use that reconstruction. The [square
+proof](research/lemmas/quarter-notch.md) is entirely geometric.
+
+[Common tips](research/lemmas/ammann-common-tip.md) gives a hand
+obstruction for 17 faces with one indexed corner at all E and G
+positions. In review. The common tip is slot 0. Earlier exploratory
+comments identifying it as opposite c were wrong. Fixing slot 1
+instead keeps c, tested separately on ten faces. The [changed
+Hat orientations](research/lemmas/newparent.md) and [two pairs of
+pieces](research/lemmas/newparent-four.md) are in review. Tests of
+the general hexagon pair and complementary pentagon case are advancing.
+Neither gives an answer for all polygon pairs.
+
+### Dissections and exclusions · 20 December, 00:04 Madrid
+
+[Four pooled lengths for hexagons](research/lemmas/hexall.md) passed
+[independent review](research/reviews/hexall.md), including 2496
+systems, 4091 conditional gluings, 239 patch exclusions and an analytic
+case. The three-length investigation continues. This is unrestricted
+in the tiling witness.
+
+[Complementary pentagons](research/lemmas/zero-metric.md) passed the
+[separate review](research/reviews/zero-metric.md), including all 370
+linear combinations and 75 supports. The [synthesis for every overlap
+order](research/lemmas/pentagons-short-permutations.md) is in review.
+It requires five different lengths on each pentagon and forbids
+nonpermutation identities through an absolute computable cutoff.
+There is no gap from unknown real rank at larger cutoffs.
+
+The [fresh second review](research/reviews/rereview-parents.md) passed for
+the three repaired Hat and Ammann arguments. The fixed-slot solver on
+the 80-face patch returned UNSAT in each of 25 assignments. Convert
+that run to a self-contained test and free more positions. The two
+independent search priorities are changing the forced parent assembly
+and changing the hexagon length and angle orders.
+
+The five-length checker rejected the old extension on 00102 / 00334.
+The corrected search found a replacement with six maps. Retest it and
+all other survivors. For 00012 / 01304 and 00012 / 01341 the projection
+keeps reporting essentially identical multisets, with putative sixfold
+corners. Test the actual five-sector links. Check separately the
+18-face proposed cyclic gluing for 00112 / 02234. No conclusion yet
+from these jobs or from failure to find gluings in small cyclic lifts.
+
+### Preserving a nonperiodic tiling after a five-piece cut
+
+[The new cut](research/lemmas/switch-hat.md) of Tile(2,√3) consists
+of two congruent pentagons and three congruent hexagons. Its
+[1156-parent drawing](research/searches/switch-drawing.md) has 5780
+convex pieces, checked by 471648 triangles. Joining the middle
+√3 sides and the unit sides respectively recovers dimers and triples.
+A matching argument in the quotient by one period would turn any
+period of the dissected tiling into a period of a Hat tiling. The
+hexagon also tiles alone, with an explicit three-copy repeat. Thus
+there is an aperiodic tiling in the ordinary sense of a tiling with
+no period, but this pair is **not an aperiodic set**. [Fitting the
+three hexagons](research/lemmas/switch-fit.md) appears to force this
+escape even with free registrations. In review. No normalized length
+list for either shape in the prior 714 lattice records. Pending
+atlas IDs switch-hat and switch-h3. See [the comparison with
+Jowers and Moat](research/literature/two-convex-primary-boundary-2026-10-19.md).
+
+[Every pentagon overlap](research/reviews/pentagons-short-permutations.md)
+passed the combined review. The cutoff is independent of geometry.
+The [new projection](research/searches/pentagon_counts.py) has exact
+passes for 13 five-length inputs, including the three for which the
+old extension gave spurious passes, 0010200334, 0011203144 and
+0012313134. All 13 together use 7631 count exclusions, some verified
+by exact Z3 directly and the rest by integer combinations. The
+remaining hard word is 0001200034. The fully unrestricted 128-input
+claim is **not** established. The replay here only concerns whole-edge
+witnesses. The other 114 are in a fresh replay. Earlier capped
+active-support runs and affected pre-repair suggestions are discarded.
+
+[The 80-face test](research/searches/ammann-register.py) also passed
+for the ten-face case preserving c and all 25 fixed corner choices.
+With each P2 free and any one P1 corner fixed, four cases passed a
+time-limited probe, and the remaining slot 2 is being tested longer.
+Allowing all P1 positions is a separate problem. No claim follows
+from the timeouts. [Variable aligned strip blocks](research/lemmas/equimix-strip.md)
+await review. [Three lengths](research/lemmas/hexall-three.md)
+and [ordered turns](research/lemmas/hexall-equilateral.md) are in
+development with independent audits to schedule.
+
+### The regular pentagon and new vertex tests · 20 December, 00:40 Madrid
+
+[Regular and equilateral pentagons](research/lemmas/regular-needle.md)
+passed [independent review](research/reviews/regular-needle.md) including
+a separate polyhedral test. With Q unable to tile alone, the only way
+to tile with a regular pentagon and an equilateral Q is with equal
+side lengths and Q the specified 36° tip pentagon. It has a four-face
+rectangular repeat. Different scales, reflections and partial contacts
+are included. The [exact drawing](research/certificates/regular-needle.json)
+is in the atlas as regular-needle-pair. The Hat dissection and fitting
+proofs passed review. The square, Hat and regular-pentagon additions
+bring the local preview to 722 tilings and 33 experiments. The [necessary disjunction](research/lemmas/distinct-whole.md)
+was selected for Overview and Results.
+
+[Equilateral hexagons](research/reviews/hexall-equilateral.md) and
+[three lengths on each](research/reviews/hexall-three.md) passed.
+The remaining three-length inputs are in a separate replay.
+The [free P2 test](research/lemmas/ammann-register.md) passed
+including slot 2. A limited probe fixing P2 and freeing P1 left four
+timeouts, without implications. The fixed P1 result and
+[roof](research/lemmas/equimix-roof.md) and [strip](research/lemmas/equimix-strip.md)
+tests are under review. The discarded numerical fitting attempts
+supply no witness.
+
+For the 128 five-length inputs the corrected direct replay passed
+114 and the conditional projections another 13. For 0001200034
+one symmetry run crashed inside Z3 and is discarded. Two fresh
+discoveries produced UNSAT with 22 proposed cells each. Replay the
+weaker system with only reversal and exchange symmetry, using
+independently checked integer combinations for the count implications
+where available. No conclusion yet for that last case.
+
+### Smaller-side patches and the final five-length word · 00:53 Madrid
+
+[Mixed T junctions](research/lemmas/mixed-half.md) and
+[convex patches of the smaller shape](research/lemmas/shorter-islands.md)
+passed [separate](research/reviews/mixed-half.md)
+[checks](research/reviews/shorter-islands.md). The first forces a
+three-term mixed side equality when all T fans consist of one A
+and one B and the lengths are disjoint. The second assumes only
+that all A sides are shorter than all B sides and that no list of
+A angles sums to π, allowing repetitions. With neither singleton
+tiling, B needs a corner ≤72° and an equilateral B needs a length
+equal to two A lengths added together. The proof uses directed
+arrows, convex components and the established block deformation.
+Next investigate B angles in those convex components, especially
+for B equilateral. [Ammann](research/reviews/ammann-register.md)
+and [alternating roof](research/reviews/equimix-roof.md) and
+[strip](research/reviews/equimix-strip.md) reviews passed.
+
+The last five-length word 0001200034 passed the corrected exact
+projection with 22 conditional gluings and 3180 exclusions, including
+3173 integer combinations and three conditional tests of high
+valence. The unnormalized pilot stopped at its cap and supplies no
+evidence. The [proof and replay](research/lemmas/pentagons-five-short.md)
+for all 128 words, with [certificate](research/certificates/pentagon-five-short.json.gz),
+are in a combined rerun. Arithmetic replay and fresh independent review
+of the complete synthesis are still needed. Use the existing discovery
+log for older counts only in light of the corrected model.
+
+The [lengths and contacts result](https://zweistein.arivibes.com/#results=contacts)
+illustrates the necessary disjunction with a seam comparison. Cairo example and chapter checked on mobile and desktop,
+source links and build tests passed.
+
 ## Handoff · 19 December 2026
 
 **Unresolved.** All research sweeps are stopped. Resume at
