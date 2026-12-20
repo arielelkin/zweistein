@@ -1,5 +1,5 @@
 """Audit edge contacts in the plane lift and prepare proper periodic graph colors."""
-import hashlib, json, math, re, sys
+import hashlib, json, math, re, shutil, sys
 from pathlib import Path
 import numpy as np
 from itertools import product
@@ -79,6 +79,11 @@ def audited(e):
     return e
 
 def main(output):
+    source = ROOT / "zweistein-preview.png"
+    preview = output.with_name(source.name)
+    # A custom HTML target may sit beside the source image itself.
+    if output.resolve() == preview.resolve() or (output.exists() and output.samefile(source)):
+        raise ValueError("Choose separate paths for the page and preview image")
     entries = []
     ids = {"switch-heptagon", "switch-hat", "multiplier-junctions", "sphinx-substitution-plane", "sphinx-triangle-trapezoid-plane", "staggered-fibonacci-voronoi", "golden-stripe-hexagons"}
     catalogs = sorted((ROOT / "catalog").glob("*.json"))
@@ -355,6 +360,10 @@ def main(output):
         + "<script>\n" + scripts + "\n</script></body></html>"
     )
     output.parent.mkdir(parents=True, exist_ok=True)
+    if not preview.exists() or not preview.samefile(source):
+        if preview.is_symlink() or (preview.exists() and preview.stat().st_nlink > 1):
+            raise ValueError("Preview output would overwrite a linked file")
+        shutil.copyfile(source, preview)
     output.write_text(html)
     print(f"Built {len(ids)} verified tilings and {len(experiments)} experiments in {output}")
 

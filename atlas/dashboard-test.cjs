@@ -2,12 +2,39 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
-const html = fs.readFileSync(process.argv[2] || "dist/index.html", "utf8");
+const path = require("node:path");
+const target = process.argv[2] || "dist/index.html";
+const html = fs.readFileSync(target, "utf8");
 // Check the public copy without matching mathematical floor functions.
 assert(!/\b(?:cover(?:ing)?|tile|across|of|with|on) (?:the(?: whole)?|an endless|a) floor\b/i.test(html),
   "Use the plane for the surface being tiled");
 assert(html.includes("<title>The Zweistein Project · Two convex tiles</title>"));
 assert(html.includes('rel="canonical" href="https://zweistein.arivibes.com/"'));
+// Link unfurlers read the initial HTML without executing JavaScript.
+const earlyHead=html.slice(0,html.indexOf("<style>"));
+const meta=Object.fromEntries([...earlyHead.matchAll(/<meta (?:name|property)="([^"]+)" content="([^"]+)">/g)]
+  .map(([,name,value])=>[name,value]));
+assert.equal(meta["og:type"],"website");
+assert.equal(meta["og:url"],"https://zweistein.arivibes.com/");
+assert.equal(meta["og:site_name"],"The Zweistein Project");
+assert.equal(meta["og:title"],meta["og:site_name"]);
+assert.equal(meta["og:description"],meta.description);
+assert.match(meta.description,/pentagon and heptagon/);
+assert.match(meta["og:image:alt"],/pentagons and green heptagons.*five-piece Hat relative outlined/);
+assert.equal(meta["twitter:card"],"summary_large_image");
+for(const key of ["title","description","image","image:alt"])
+  assert.equal(meta["twitter:"+key],meta["og:"+key]);
+const previewName="zweistein-preview.png";
+assert.equal(meta["og:image"],meta["og:url"]+previewName);
+assert.equal(meta["og:image:type"],"image/png");
+const preview=fs.readFileSync(path.join(path.dirname(target),previewName));
+assert(preview.length < 600000, "Keep the share image below 600,000 bytes");
+assert(preview.equals(fs.readFileSync(path.join("atlas",previewName))));
+assert.equal(preview.subarray(0,8).toString("hex"),"89504e470d0a1a0a");
+for(const [dimension,offset,size] of [["width",16,1200],["height",20,630]]){
+  assert.equal(preview.readUInt32BE(offset),size);
+  assert.equal(meta["og:image:"+dimension],String(size));
+}
 assert(html.includes('class="repo" href="https://github.com/arielelkin/zweistein"'));
 assert(html.includes('aria-label="The Zweistein Project home"'));
 assert(html.includes('endsWith("/zweistein-results.html")'));
