@@ -37,9 +37,7 @@ traces the search from August to December.
 * **Prior work.** After reconstructing the example, the citation search
   found [Andrew Bayly's October preprint](https://doi.org/10.5281/zenodo.23845916).
   His §2 describes the same cut. His Theorem 1 treats the point
-  x = 208/299, b = 240/299. The two-dimensional theorem here goes
-  beyond that text. His later announcement of a hand proof has
-  unverified scope. See the [audit](research/literature/zweistein-2026-12-20.md).
+  x = 208/299, b = 240/299. His [December revision](https://doi.org/10.5281/zenodo.25464560) gives a geometric proof for x = 1/2, b = 3/4. Our theorem covers both points. See the [audit](research/literature/zweistein-2026-12-20.md).
   No claim of priority for the construction or the first hand proof.
 * **Adversarially reviewed.** [Individual pair](research/reviews/heptagon-attack.md),
   [family away from 75°](research/reviews/heptagon-family.md),

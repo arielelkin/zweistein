@@ -2,8 +2,9 @@
 const Attribution = {
   zweistein: {
     credit:"Hat relatives and convex dissections",
-    note:"Bayly introduced the two-parameter cut. His October preprint gives a computer-assisted argument at x = 208/299 and b = 240/299. Our proof establishes forced grouping and aperiodicity throughout the region above. It leaves open whether the counts of surviving local neighborhoods in his computation stay constant. Bayly announced a hand proof in December. We could not verify its scope and claim no priority. Smith and coauthors supply the Hat and its change of side ratio. Sugimoto’s earlier Tile(1,1) cut uses two pentagon types and a heptagon and excludes reflections.",
+    note:"Andrew Bayly introduced this cut in October 2026 with a computer-assisted argument for Tile(299, 240), where x = 208/299 and b = 240/299. His December revision gives a geometric proof for Tile(4, 3), where x = 1/2 and b = 3/4. Section 8 of the revision cites this project for the two-parameter result. Our theorem proves forced grouping and aperiodicity across the region. Whether the October computation gives the same neighborhood counts throughout remains open. Smith and coauthors supply the Hat family. Sugimoto’s earlier Tile(1,1) cut uses two pentagon types and a heptagon and excludes reflections.",
     works:[
+      ["Andrew Bayly","An Aperiodic Set of Two Convex Polygons","20 December 2026 · §§5, 8","https://doi.org/10.5281/zenodo.25464560"],
       ["Andrew Bayly","An Aperiodic Set of Two Convex Polygons","October 2026","https://doi.org/10.5281/zenodo.23845916"],
       ["Smith, Myers, Kaplan and Goodman-Strauss","An aperiodic monotile","§§1.3 and 6, Theorems 1.1, 2.1 and 6.1","https://arxiv.org/html/2303.10798v3#S6"],
       ["Teruhisa Sugimoto","Aperiodic sets of three types of convex polygons","§2.2, Figure 15","https://arxiv.org/pdf/2404.00534#page=14"]

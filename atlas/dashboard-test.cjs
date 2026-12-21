@@ -807,7 +807,9 @@ for(const [i,p] of yPair.patches.entries()){
   }
   assert(papers["research/proofs/zweistein.md"]);
   assert(html.includes('href="#results=zweistein"'));
-  assert(credits.zweistein.works.some(w=>w[0]==="Andrew Bayly"));
+  for(const record of ["23845916","25464560"]){
+    assert(credits.zweistein.works.some(w=>w[0]==="Andrew Bayly" && w[3]==="https://doi.org/10.5281/zenodo."+record));
+  }
 }
 {
   const figures=embedded("proof-figures");
@@ -831,6 +833,7 @@ for(const [i,p] of yPair.patches.entries()){
     close(fixed.points[i][0],u/200);
     close(fixed.points[i][1],v*z/200);
   }
+  close(geometry(1/2,3*z/4-1).b,3/4);
   close(geometry(208/299,(240*z-357.5)/299).b,240/299);
   for(const t of [66,67.5,70,72,75,80,82.5,84]){
     const c=z/(2*Math.tan(t*Math.PI/180));

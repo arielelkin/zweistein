@@ -132,7 +132,11 @@ One of our reviewing agents found a mistake elsewhere in the proof. We’d said 
 
 Suppose we could shift the entire tiling so that every tile landed exactly on another. Since the pieces themselves tell us where the groups are, the outlines would repeat with them. This member of the Hat family can never repeat. The pentagon and heptagon therefore form an aperiodic pair. **Two convex shapes suffice.**
 
-Our [independent geometric proof](https://zweistein.arivibes.com/#results=zweistein) covers a region where two lengths can vary independently. Bayly’s example lies inside it. The original Hat, with step lengths 1 and √3, lies outside it. Bayly has since [announced a hand proof](https://github.com/andrewbayly/aperiodic_convex_polygons/commit/7a24d7de5b2f8d5eaf55b8be5bfc354637f38df3) whose scope we haven’t verified. We claim no priority.
+Our [independent geometric proof](https://zweistein.arivibes.com/#results=zweistein) covers a region where two lengths can vary independently. Bayly’s October example lies inside it. The original Hat, with step lengths 1 and √3, lies outside it.
+
+On 20 December Bayly posted a [geometric proof for Tile(4, 3)](https://doi.org/10.5281/zenodo.25464560). Look at the right half of his Figure 3. His point P is our red dot. We’d both found that the key to placing the fourth pentagon was a pentagon from the next group.
+
+His new example lies inside our region too. In §8 he cites The Zweistein Project for the two-parameter result.
 
 Try it [with the outlines hidden](https://zweistein.arivibes.com/#explore&parents=0&zoom=0.65). Pick any heptagon and see if you can find its four pentagons. Then [reveal the groups](https://zweistein.arivibes.com/#explore&parents=1&zoom=0.65) to check your answer.
 

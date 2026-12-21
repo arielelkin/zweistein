@@ -6,7 +6,7 @@ The Zweistein Project · 20 December 2026 · Research manuscript
 
 Copies may be translated, rotated or reflected independently. A tiling covers the plane with pairwise disjoint interiors. We allow partial side contacts and impose no requirement that both shapes occur. A single translation in any direction counts as a period.
 
-**Prior work.** [Andrew Bayly's October preprint](https://doi.org/10.5281/zenodo.23845916) gives this dissection family and a computer-assisted argument for one example. We give an independent proof and a uniform theorem over a two-dimensional region. Bayly has since [announced a hand proof](https://github.com/andrewbayly/aperiodic_convex_polygons/commit/7a24d7de5b2f8d5eaf55b8be5bfc354637f38df3). We could not verify the scope of that revision. We claim no priority for the construction, the positive answer or a hand proof.
+**Prior work.** [Andrew Bayly's October preprint](https://doi.org/10.5281/zenodo.23845916) gives this dissection family and a computer-assisted argument for Tile(299, 240). His [December revision](https://doi.org/10.5281/zenodo.25464560) gives a geometric proof for Tile(4, 3). Our independent proof covers a two-dimensional region containing both examples. We claim no priority for the construction, the positive answer or a hand proof.
 
 ## 1. Strategy
 
@@ -35,7 +35,7 @@ For each row let vᵢ = (X/200, Y√3/200). Use the positive square roots throug
 
     x = 12/25,    s = 13/25,    b = 41√3/100,    r = √13/4.
 
-The following generalization also includes Bayly's example.
+The following generalization includes both of Bayly's examples.
 
 **Theorem 2.** Choose real parameters 0 < x < 1 and 0 < c < 1/2. Define
 
@@ -325,4 +325,6 @@ The [integer checker](../searches/switch-heptagon.py) verifies the [coordinates]
 
 Andrew Bayly's [*An Aperiodic Set of Two Convex Polygons*](https://doi.org/10.5281/zenodo.23845916), October 2026, §2, introduces the same two-parameter dissection. His P,Q,R,S correspond to our 14,16,15,13. Normalize his parameters by taking x = d/a and b = b′/a, where b′ denotes his second side length. Theorem 2 treats the open region 0 < x < 1 and 1/2+x < √3 b < 1+x with b ≠ 1. This includes his October example. His Theorem 1 uses a computer enumeration at that point. Sections 6 and 7 ask about uniformity. Our proof establishes the grouping and aperiodicity conclusions across this region. It does not assert identical counts of the surviving finite neighborhoods in his computation.
 
-The [literature record](../literature/zweistein-2026-12-20.md) documents the search, the exact identification of the pieces and the unresolved scope of Bayly's December revision. The comparison here is with the October text. The mathematical checks received independent project review, which is distinct from journal peer review.
+In [Bayly's December revision](https://doi.org/10.5281/zenodo.25464560), §2 takes a = 4, b′ = 3 and d = 2. Thus x = 1/2, b = 3/4 and c = 3√3/4 − 1 lies strictly between 0 and 1/2. In §5 his neighbor E has incident sides of lengths 3 and 4. Either extends past P (our point 14), just 2 units away. In our family b can be shorter than 1 − x, so §5 here first determines which side follows 8–14. His §8 cites this project's two-parameter result.
+
+The [literature record](../literature/zweistein-2026-12-20.md) compares both versions and identifies the pieces. The mathematical checks received independent project review, which is distinct from journal peer review.

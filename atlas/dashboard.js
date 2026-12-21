@@ -266,6 +266,7 @@
     else if (page === "experiments") window.showExperiments(q);
     else drawOverview();
     if (entering && page !== "experiments" && page !== "story") window.scrollTo(0, 0);
+    if(page==="results" && q.get("results")==="zweistein" && q.get("preset")==="december") Results.showDecember();
     if(returnPick&&raw==="tiling"){
       returnPick.scrollIntoView({block:"center"});
       returnPick.focus({preventScroll:true});

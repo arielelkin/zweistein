@@ -1,7 +1,7 @@
 const Results = (() => {
   const chapters = [
-    ["zweistein","Pentagon + heptagon","Two parameters · Theorem 2","Where does Bayly’s construction force aperiodicity?",
-      "Andrew Bayly gave this construction. His October preprint gives a computer-assisted argument for one choice of lengths. Our independent argument covers the region shown below. Bayly has since announced a hand proof whose scope we could not verify. Start with one example, then vary the side lengths.",
+    ["zweistein","Pentagon + heptagon","Two parameters · Theorem 2","Why is every tiling by these two shapes aperiodic?",
+      "The key is that every heptagon must group with four pentagons, even if you flip the tiles or match only part of an edge. Step through one example, then vary two lengths to see how far the proof extends.",
       "Start with a tiling of the plane by this relative of the Hat. Cut each tile into five pieces as shown. Now the two shapes cover the plane. Could you rearrange the pieces to make a repeating pattern? The angles force both shapes to appear. Every heptagon locks four pentagons into place, and each pentagon belongs to exactly one group. Any repeat would carry the groups along with it. The Hat theorem rules that out.",
       "proofs/zweistein.md", zweistein],
     ["contacts","Lengths and contacts","Necessary condition · any two convex polygons","What must a pair do to rule out every repeat?",
@@ -132,6 +132,15 @@ const Results = (() => {
     get("explain").append(more,name);
     const fixed=walkthrough(c,controls,get("readout"));
     const family=familyExplorer(get("explain"));
+    const jump=link("#results=zweistein&preset=december","Jump to Bayly’s December 2026 example · Tile(4, 3) →");
+    jump.className="preset-jump";
+    jump.onclick=event=>{
+      if(location.hash===jump.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey){
+        event.preventDefault();
+        showDecember();
+      }
+    };
+    get("intro").append(" ",jump);
     return ()=>{fixed();family()};
 
   }
@@ -810,7 +819,7 @@ const Results = (() => {
   });
   get("select").onchange=()=>location.hash="results="+get("select").value;
   const implications = {
-    zweistein:"Throughout a two-dimensional region, every tiling by the pentagon and heptagon breaks into the same five-piece groups. None can repeat, even with flips and partial contacts.",
+    zweistein:"The same five-tile groups recur throughout the plane. Yet no nonzero translation maps the entire tiling onto itself. Our proof shows that this holds for every arrangement of the two shapes that tiles the plane.",
     contacts:"To force aperiodicity, two shapes must tile the plane and pass at least one of these two tests.",
     pentagons:"To force aperiodicity with two pentagons, we need at least three angle values. A single repeating arrangement disqualifies a pair.",
     hat:"This earlier dissection gives a nonrepeating arrangement, but the hexagon alone also repeats. Compare the pair in the Pentagon + heptagon chapter.",
@@ -838,8 +847,10 @@ const Results = (() => {
       section.append(row);
     }
     if(key==="zweistein"){
-      section.append(link(repo+"literature/zweistein-2026-12-20.md","Read the project’s comparison with Bayly"),
-        " · ",link("https://github.com/andrewbayly/aperiodic_convex_polygons/commit/7a24d7de5b2f8d5eaf55b8be5bfc354637f38df3","December announcement ↗"));
+      section.append(link(repo+"literature/zweistein-2026-12-20.md","Read the project’s comparison with Bayly"));
+      const question=document.createElement("p");
+      question.append("Every tiling by Bayly’s pair uses both orientations of each shape. In §8 he asks whether two convex polygons can force aperiodicity using only rotations and translations.");
+      section.append(question);
       get("why").textContent=implications[key];
       return;
     }
@@ -871,5 +882,12 @@ const Results = (() => {
     get("next").href="#results="+next[0];get("next").textContent="Next · "+next[1]+" →";
     paint=start(mode);paint();window.scrollTo(0,0);
   }
-  return {open,paintSquare,paint:()=>paint()};
+  function showDecember(){
+    const button=get("explain").querySelector('[data-preset="december"]');
+    if(!button)return;
+    button.click();
+    button.focus({preventScroll:true});
+    button.scrollIntoView({block:"center"});
+  }
+  return {open,showDecember,paintSquare,paint:()=>paint()};
 })();

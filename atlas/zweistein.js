@@ -15,7 +15,7 @@ function walkthrough(canvas,controls,caption) {
     ["Two more joins","The angles and side lengths at 15 and 16 fix two more pentagons, one at each end of the first. Notice the square corner left open at 8."],
     ["An outside neighbor","Only a pentagon can fill that square corner. Its shorter adjoining edge runs from 8 to 9. Putting the longer edge there would leave 9 partway along it, which the angles at 9 forbid."],
     ["A T at point 14","Follow the blue tile’s edge from 8 to 7. It passes straight through 14. The green tile takes up 13/25 of that edge, leaving 12/25 for the last piece."],
-    ["The fourth join","The gap at 14 needs a pentagon. Its short edge fits exactly from 14 to 7. A longer edge would put 7 partway along it, which the angles at 7 forbid. The blue tile belongs to another group."],
+    ["The fourth join","The gap at 14 needs a pentagon. Its short edge fits exactly from 14 to 7. A longer edge would put 7 partway along it, which the angles at 7 forbid. The blue tile belongs to another group. In Bayly’s December proof, this is pentagon E and point 14 is P (Figure 3)."],
     ["One Hat relative","The four red edges show how the five pieces fit together. Each pentagon has only one matching edge, so it can’t belong to two groups. The proof also shows that no pieces are left over."],
     ["Zoom out","Can you find the group of four orange pentagons around each green heptagon?"],
     ["Trace the groups","If you could slide the whole pattern onto itself, the outlines would match up too. But this relative of the Hat can never make a repeating pattern. So neither can the pieces."]
@@ -116,23 +116,25 @@ function familyExplorer(host){
   const panel=document.createElement("section");
   panel.className="family-explorer";
   panel.innerHTML='<h3>How far can the cut move?</h3>'+
-    '<p>The split at point 14 divides a unit side into lengths 1 − x and x. The other step length around the parent is b. Theorem 2 covers the entire green region, excluding its boundary and the dashed line.</p>'+
+    '<p>Point 14 is where the red segment meets the green heptagon along the outline. It divides a unit side into lengths 1 − x and x. The other step length around the parent is b. Theorem 2 covers the entire green region, excluding its boundary and the dashed line.</p>'+
     '<p class="bounds">0 &lt; x &lt; 1 &nbsp; · &nbsp; ½ + x &lt; √3 b &lt; 1 + x &nbsp; · &nbsp; b ≠ 1</p>'+
     '<canvas role="img"></canvas><div class="examples"></div>'+
     '<div class="variables"><label>Split x <input type="range" min="1" max="99"></label>'+
     '<label>Offset c <input type="range" min="1" max="49"></label></div>'+
     '<output aria-live="polite"></output>'+
     '<p>Move x to shift the red segment. The offset c measures how far the dot sits above the lower boundary, so √3 b = ½ + x + c. The angle t is the angle at point 14 inside the heptagon. The sliders sample the interior in hundredths. The proof covers all real values in the region.</p>'+
+    '<p><strong>Try Bayly’s December example.</strong> In Figure 3 of his December 2026 proof, Bayly uses the same outside pentagon that appears in blue in step 6 above. In his original units, point 8 is 2 units from point 14. The pentagon’s sides at 8 have lengths 3 and 4, so either reaches past 14. The remaining corners there must add up to 180°. Bayly’s edge test then fixes the fourth pentagon. Elsewhere in the green region the side of length b can end before point 14, so we first use the angles at the far ends to determine which way the neighbor faces.</p>'+
     '<p>Even when lengths coincide, the four joins can be identified by their positions. Eight values of t allow extra corner sums, at 66°, 67.5°, 70°, 72°, 75°, 80°, 82.5° and 84°. At 75° two pairs of corner angles become equal, so the proof checks the possible exchanges separately. All eight cases still force the same grouping.</p>';
   host.append(panel);
   const cview=panel.querySelector("canvas"),out=panel.querySelector("output");
   const [cut,offset]=panel.querySelectorAll("input");
   const presets=[["Walkthrough",12/25,1/4],["Bayly · October",208/299,(240*Math.sqrt(3)-357.5)/299],
-    ["75° case",12/25,Math.sqrt(3)-1.5],["80° case",12/25,Math.sqrt(3)/(2*Math.tan(80*Math.PI/180))],["Above b = 1",.9,.45]];
+    ["Bayly · December",1/2,3*Math.sqrt(3)/4-1,"december"],["75° case",12/25,Math.sqrt(3)-1.5],["80° case",12/25,Math.sqrt(3)/(2*Math.tan(80*Math.PI/180))],["Above b = 1",.9,.45]];
   let x,c;
-  const buttons=presets.map(([name,u,v])=>{
+  const buttons=presets.map(([name,u,v,id])=>{
     const button=document.createElement("button");
     button.textContent=name;
+    if(id)button.dataset.preset=id;
     button.onclick=()=>{x=u;c=v;cut.value=100*x;offset.value=100*c;paint()};
     panel.querySelector(".examples").append(button);
     return button;

@@ -47,16 +47,11 @@ give the ranges of the scan at `b=1`. The paper claims a proof for
 **one parameter point**. Merely suggesting that there should be a
 continuum is also prior art.
 
-**Later revision unresolved.** On [18 December](https://github.com/andrewbayly/aperiodic_convex_polygons/commit/7a24d7de5b2f8d5eaf55b8be5bfc354637f38df3)
-Bayly added a notice saying his latest paper now uses a hand proof.
-The [paper-v2 code release](https://github.com/andrewbayly/aperiodic_convex_polygons/releases/tag/paper-v2)
-points to commit `59abedf006a92e3aed3bcad29e56ceaaea17a016` from
-19 October and lists no attached manuscript. The [Zenodo versions
-API](https://zenodo.org/api/records/23845916/versions) returned only
-record 23845916, the October computer-assisted paper. Neither the scope
-nor the method of the announced hand proof could be established from
-these records. The October text cannot settle what Bayly proves in his
-updated manuscript. There is no basis here to claim the first hand proof.
+**Update, 21 December 2026.** Bayly's [20 December revision](https://doi.org/10.5281/zenodo.25464560) replaces the computational example with a geometric proof for Tile(4, 3). In §2 the cut distance is 2. Dividing by 4 gives x = 1/2 and b = 3/4, hence c = 3√3/4 − 1 ≈ 0.299. This point satisfies Theorem 2.
+
+In §5, Figure 3, the neighboring pentagon E extends past P because either incident side (3 or 4) exceeds the distance from vertex 12 to P (2). The resulting straight angle and the edge test force D. These are our points 8 and 14 and our pentagon P₂. Our §5 first determines the orientation of the neighbor, since b need not exceed 1 − x.
+
+In §8 Bayly anticipates more examples, cites Elkin for the two-parameter region and asks whether two convex polygons can force aperiodicity without reflections.
 
 ## Exact identification of the cut
 
@@ -262,15 +257,6 @@ establish the scope of his later proof. The search also covered the
 [account's public Zenodo records including all versions](https://zenodo.org/api/records/?q=parent.access.owned_by.user:1630475&sort=mostrecent&allversions=true),
 the [DataCite concept record](https://api.datacite.org/dois/10.5281/zenodo.23845915),
 the author's websites, MathOverflow and Math Stack Exchange posts, OpenAIRE,
-HAL, zbMATH, OSF and November and December arXiv listings. No revision
-with a verifiable theorem statement was located.
+HAL, zbMATH, OSF and November and December arXiv listings. That search preceded the update above.
 
-**Bounded conclusion.** Attribute the positive answer and construction
-family to Bayly as a prior public claim. The [uniform theorem](../proofs/zweistein.md) on the explicit
-region 0 < x < 1 and 1/2+x < √3 b < 1+x with b ≠ 1 extends the
-scope of the October text. Its conclusion concerns the forced
-grouping and aperiodicity, without asserting constant corona counts. I did
-not find a proof of such a region in the checked material. Any statement
-of originality must acknowledge the December announcement and the
-unavailable scope of that revision. Indexing gaps, alternate titles,
-private work and unindexed revisions prevent a broader priority claim.
+**Bounded conclusion.** Credit Bayly for the construction and earlier positive answer. The [uniform theorem](../proofs/zweistein.md) on 0 < x < 1 and 1/2+x < √3 b < 1+x with b ≠ 1 covers both examples. It establishes forced grouping and aperiodicity throughout that region. Whether the October computation would yield constant corona counts remains separate. We make no priority claim.

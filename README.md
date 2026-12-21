@@ -7,9 +7,10 @@ tiling forces each heptagon to group with four pentagons, even when
 tiles can flip or meet along only part of an edge. The groups recover
 a tile from the Hat family that cannot form a repeating pattern.
 
-Bayly gave the construction and a computer-assisted argument
-for one choice of lengths in his October preprint. See the [prior work review](research/literature/zweistein-2026-12-20.md)
-for the scope of his October theorem and his later announcement.
+Bayly introduced the construction in [October](https://doi.org/10.5281/zenodo.23845916)
+with a computer-assisted argument for Tile(299, 240). His [December revision](https://doi.org/10.5281/zenodo.25464560)
+gives a geometric proof for Tile(4, 3). Our theorem covers both examples.
+See the [comparison](research/literature/zweistein-2026-12-20.md).
 We make no claim of priority.
 
 Another [result](research/lemmas/eight-length-rank.md) limits the
